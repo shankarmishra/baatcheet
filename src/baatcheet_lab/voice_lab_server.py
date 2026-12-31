@@ -323,11 +323,59 @@ def _ollama_generate(messages: list[dict[str, str]], timeout: int = 35) -> dict[
         return json.loads(resp.read().decode("utf-8"))
 
 
+def _now_ist_summary() -> tuple[str, str, str]:
+    """Return exact live Asia/Kolkata (IST) strings: (iso_desc, hi_spoken, en_spoken)."""
+    from datetime import timedelta
+
+    ist = timezone(timedelta(hours=5, minutes=30))
+    now = datetime.now(ist)
+    hr12 = now.hour % 12 or 12
+    ampm_en = "AM" if now.hour < 12 else "PM"
+    if now.hour < 12:
+        period_hi = "सुबह"
+    elif now.hour < 16:
+        period_hi = "दोपहर"
+    elif now.hour < 20:
+        period_hi = "शाम"
+    else:
+        period_hi = "रात"
+    months_hi = {
+        1: "जनवरी", 2: "फ़रवरी", 3: "मार्च", 4: "अप्रैल", 5: "मई", 6: "जून",
+        7: "जुलाई", 8: "अगस्त", 9: "सितंबर", 10: "अक्टूबर", 11: "नवंबर", 12: "दिसंबर",
+    }
+    days_hi = {
+        0: "सोमवार", 1: "मंगलवार", 2: "बुधवार", 3: "गुरुवार",
+        4: "शुक्रवार", 5: "शनिवार", 6: "रविवार",
+    }
+    iso_desc = now.strftime("%A, %d %B %Y, %I:%M %p IST")
+    hi_spoken = f"अभी {period_hi} के {hr12} बजकर {now.minute:02d} मिनट हो रहे हैं। आज {days_hi[now.weekday()]}, {now.day} {months_hi[now.month]} {now.year} है।"
+    en_spoken = f"It's currently {hr12}:{now.minute:02d} {ampm_en} IST on {now.strftime('%A, %d %B %Y')}."
+    return iso_desc, hi_spoken, en_spoken
+
+
+def _is_time_or_date_query(message: str) -> bool:
+    low = (message or "").lower()
+    keywords = (
+        "time", "baje", "bje", "samay", "tym", "date", "tarikh", "tareekh",
+        "kitne baje", "kya time", "time hua", "time kya", "समय", "बजे", "तारीख",
+        "what day", "kaun sa din", "aaj ka din", "today's date",
+    )
+    return any(k in low for k in keywords) and not any(b in low for b in ("alarm", "timer", "reminder", "अलार्म", "टाइमर"))
+
+
 def try_local_ollama_chat(message: str, lang_info: dict[str, Any]) -> dict[str, Any]:
-    """Call local Ollama gemma3:4b with strict Hindi/Hinglish Devanagari fidelity (zero cross-language drift)."""
+    """Call local Ollama gemma3:4b with live IST clock + strict Hindi/Hinglish Devanagari fidelity."""
     code = lang_info.get("code", "en")
+    iso_now, hi_now, en_now = _now_ist_summary()
+
+    # Deterministic exact live IST clock fast path (0.01s, zero hallucination!)
+    if _is_time_or_date_query(message):
+        reply = hi_now if code in ("hi", "hi-en") else en_now
+        return {"backend": "live_ist_clock", "connected": True, "reply": reply, "model": "system-clock-ist"}
+
     if code in ("hi", "hi-en"):
         lang_rule = (
+            f"CURRENT LIVE CLOCK (India IST): {iso_now}. Never guess dates or times — use this exact clock. "
             "CRITICAL: User spoke Hindi or Hinglish! You MUST reply ONLY in warm, natural, spoken "
             "HINDI (Devanagari script) like a close Indian friend (everyday words like 'ऑफ़िस', 'फ़ोन', "
             "'चाय', 'अलार्म' in Devanagari). NEVER write English sentences!"
@@ -343,7 +391,7 @@ def try_local_ollama_chat(message: str, lang_info: dict[str, Any]) -> dict[str, 
             {"role": "user", "content": message},
         ]
     else:
-        lang_rule = "CRITICAL: User spoke ENGLISH. Reply ONLY in warm, natural, concise ENGLISH. Zero Hindi words."
+        lang_rule = f"CURRENT LIVE CLOCK (India IST): {iso_now}. Never guess dates or times. CRITICAL: User spoke ENGLISH. Reply ONLY in warm, natural, concise ENGLISH. Zero Hindi words."
         messages = [
             {"role": "system", "content": f"You are Baatcheet (wake word: Hey Mitter), a warm human-feeling personal assistant. {lang_rule} Keep replies strictly 1-2 short natural sentences."},
             {"role": "user", "content": "Quick focus tip please."},

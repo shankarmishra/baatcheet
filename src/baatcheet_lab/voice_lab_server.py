@@ -1419,7 +1419,7 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                 return
 
             if parsed.path == "/api/vision/read_image":
-                image_b64 = str(payload.get("image_b64") or "").strip()
+                image_b64 = str(payload.get("image_b64") or payload.get("image_base64") or "").strip()
                 question = str(payload.get("question") or "").strip()
                 lang = str(payload.get("lang") or "").strip() or None
                 status, res_obj = vision_read_image(image_b64, question=question, lang=lang)

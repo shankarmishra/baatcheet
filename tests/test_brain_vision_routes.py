@@ -280,6 +280,17 @@ class TestVisionReadImage:
             # Verify data-URI prefix stripped and UNTRUSTED_DATA guard passed to model
             assert seen["messages"][0]["images"] == [img_b64]
             assert "UNTRUSTED_DATA" in seen["messages"][0]["content"]
+
+            # Android client sends `image_base64` key (must work identically to `image_b64`)
+            st_android, _, raw_android = _post_json(
+                port,
+                "/api/vision/read_image",
+                {"image_base64": img_b64, "mime_type": "image/jpeg", "question": "Read this"},
+            )
+            assert st_android == 200
+            data_android = json.loads(raw_android.decode("utf-8"))
+            assert data_android["ok"] is True
+            assert data_android["reply"] == "बिल राशि: ₹450"
         finally:
             server.shutdown()
             server.server_close()

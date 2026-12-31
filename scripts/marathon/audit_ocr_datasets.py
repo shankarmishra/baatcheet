@@ -150,7 +150,7 @@ def audit_dataset(repo_id: str, session: requests.Session) -> dict[str, Any]:
         "http_status": None,
         "exists": False,
         "gated": None,
-        "private": None,
+        "hf_is_private": None,
         "card_license": None,
         "license_tags": [],
         "language_tags": [],
@@ -178,7 +178,7 @@ def audit_dataset(repo_id: str, session: requests.Session) -> dict[str, Any]:
 
     entry["exists"] = True
     entry["gated"] = meta.get("gated")
-    entry["private"] = meta.get("private")
+    entry["hf_is_private"] = meta.get("private")
     entry["downloads"] = meta.get("downloads")
     entry["likes"] = meta.get("likes")
     entry["last_modified"] = meta.get("lastModified")

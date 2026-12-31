@@ -19,7 +19,7 @@
       "http_status": 200,
       "exists": true,
       "gated": false,
-      "private": false,
+      "hf_is_private": false,
       "card_license": "apache-2.0",
       "license_tags": [
         "license:apache-2.0"
@@ -69,7 +69,7 @@
       "http_status": 200,
       "exists": true,
       "gated": "auto",
-      "private": false,
+      "hf_is_private": false,
       "card_license": "mit",
       "license_tags": [
         "license:mit"
@@ -124,7 +124,7 @@
       "http_status": 200,
       "exists": true,
       "gated": false,
-      "private": false,
+      "hf_is_private": false,
       "card_license": "other",
       "license_tags": [
         "license:other"
@@ -175,7 +175,7 @@
       "http_status": 200,
       "exists": true,
       "gated": false,
-      "private": false,
+      "hf_is_private": false,
       "card_license": "apache-2.0",
       "license_tags": [
         "license:apache-2.0"

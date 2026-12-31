@@ -421,6 +421,10 @@ class WakeWordForegroundService : Service() {
     override fun onCreate() {
         super.onCreate()
         ensureNotificationChannel()
+        val ort = OrtWakeEngine(this)
+        if (ort.isAvailable) {
+            wakeEngine = ort
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

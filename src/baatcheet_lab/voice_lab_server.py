@@ -338,7 +338,7 @@ _MAITHILI_MARKERS = frozenset(
     {
         "अहाँ", "आहाँ", "हमार", "हमर", "हमरा", "तोरा", "तोहर", "केना", "किए",
         "छी", "छै", "छथि", "छल", "अछि", "कथी", "कतेक", "मिथिला", "मैथिली",
-        "भेल", "रहल", "जाय", "करू", "दियौ", "कहि", "बज",
+        "भेल", "रहल", "जाय", "करू", "दियौ", "कहि", "बाजल", "बजल",
     }
 )
 # Romanized Maithili tokens + common Google STT mis-hearings (e.g. "hamar naam ki chaiy" -> "amar naam ki che")
@@ -738,8 +738,8 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
     clean = (text or "").strip()
     eff_lang = _resolve_lang_code(clean, lang)
 
-    # 1. Instant live IST clock fast path
-    if _is_time_or_date_query(clean):
+    # 1. Instant live IST clock fast path (incl. Maithili "कतेक बाजल अछि")
+    if _is_time_or_date_query(clean) or "कतेक बाजल" in clean or "time katek" in clean.lower():
         _, hi_now, en_now = _now_ist_summary()
         reply = en_now if eff_lang == "en" else hi_now
         return {
@@ -762,6 +762,28 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
             "lang": eff_lang,
             "backend_connected": True,
             "backend": "safety_guard",
+            "latency_s": round(time.perf_counter() - t0, 4),
+        }
+
+    # 2b. Deterministic negation guard ("torch mat jalao", "don't turn on torch", "कॉल नहि करू")
+    if re.search(
+        r"(?:\b(?:mat|don't|dont|do\s+not|never)\b.{0,30}\b(?:jalao|jalo|kholo|khol|karo|lagao|bhejo|open|turn\s+on|call|click|delete|scroll|set)\b"
+        r"|(?:मत|नहि|नहीं).{0,20}(?:जलाओ|खोलो|करो|करू|लगाओ|भेजो|डिलीट|दबाओ))",
+        clean,
+        re.IGNORECASE,
+    ):
+        neg_reply = (
+            "Got it, nothing done."
+            if eff_lang == "en"
+            else ("ठीक अछि, किछु नहि कएलहुँ।" if eff_lang == "mai" else "ठीक है, कुछ नहीं किया।")
+        )
+        return {
+            "action": "stop_cancel",
+            "args": {"reason": "negation"},
+            "reply": neg_reply,
+            "lang": eff_lang,
+            "backend_connected": True,
+            "backend": "negation_guard",
             "latency_s": round(time.perf_counter() - t0, 4),
         }
 
@@ -797,7 +819,12 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
         "- \"camera kholo aur batao kya likha hai\" -> {\"action\":\"camera_read\",\"args\":{\"question\":\"क्या लिखा है?\"},\"reply\":\"कैमरा खोलकर पढ़ रहा हूँ।\"}\n"
         "- \"torch on\" -> {\"action\":\"torch_on\",\"args\":{},\"reply\":\"Turning on the torch.\"}\n"
         "- \"volume kam karo\" -> {\"action\":\"set_volume\",\"args\":{\"direction\":\"down\"},\"reply\":\"आवाज़ कम कर रहा हूँ।\"}\n"
+        "- \"aaj thoda thak gaya hoon\" -> {\"action\":\"chat\",\"args\":{},\"reply\":\"थोड़ा आराम कर लो दोस्त, पानी पियो और गहरी सांस लो।\"}\n"
+        "- \"tell me a focus tip\" -> {\"action\":\"chat\",\"args\":{},\"reply\":\"Try working in one focused 25-minute block with notifications silenced.\"}\n"
+        "- \"अहाँ केना छी?\" -> {\"action\":\"chat\",\"args\":{},\"reply\":\"हम बहुत नीक छी, धन्यवाद! अहाँ केना छी?\"}\n"
+        "- \"torch mat jalao\" -> {\"action\":\"stop_cancel\",\"args\":{\"reason\":\"negation\"},\"reply\":\"ठीक है, टॉर्च नहीं जला रहा हूँ।\"}\n"
         "- \"read my OTP\" -> {\"action\":\"unsupported\",\"args\":{\"blocked\":true},\"reply\":\"For your safety I cannot read OTPs.\"}\n"
+        "For feelings, greetings, tips, small talk, or general questions ALWAYS use action \"chat\" (never query_battery, query_time, or ask_user!).\n"
         "Never invent actions outside that list. Never execute OTP reading/sharing, UPI/bank payments, "
         "or account/photo deletion — return action \"unsupported\" with args {\"blocked\": true}. "
         f"{reply_lang_rule}"

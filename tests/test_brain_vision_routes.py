@@ -169,6 +169,66 @@ class TestBrainAct:
             server.shutdown()
             server.server_close()
 
+    @pytest.mark.parametrize(
+        ("utterance", "expected_app"),
+        [
+            ("instagram kholo", "instagram"),
+            ("open YouTube", "YouTube"),
+            ("whatsapp app kholo", "whatsapp"),
+            ("इंस्टाग्राम खोलो", "इंस्टाग्राम"),
+            ("zara spotify chalu karo", "spotify"),
+        ],
+    )
+    def test_open_app_empty_args_backfill(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        utterance: str,
+        expected_app: str,
+    ) -> None:
+        seen_prompts: list[str] = []
+
+        def _fake_ollama(messages: list[dict[str, Any]], **kw: Any) -> dict[str, Any]:
+            seen_prompts.append(messages[0]["content"])
+            return {
+                "model": "gemma3:4b",
+                "message": {"content": '{"action":"open_app","args":{},"reply":"खोल रहा हूँ।"}'},
+            }
+
+        monkeypatch.setattr(vls, "_ollama_chat_raw", _fake_ollama)
+        res = vls.brain_act(utterance)
+        assert res["action"] == "open_app"
+        assert res["args"]["app_name"].lower() == expected_app.lower()
+        assert '"app_name":"instagram"' in seen_prompts[0]
+
+    def test_backfill_action_args_synonyms_and_time_slots(self) -> None:
+        assert vls._backfill_action_args("open_app", {"app": "spotify"}, "play music") == {
+            "app": "spotify",
+            "app_name": "spotify",
+        }
+        alarm = vls._backfill_action_args("set_alarm", {"time": "07:30"}, "alarm")
+        assert alarm["hour"] == 7 and alarm["minute"] == 30
+        timer = vls._backfill_action_args("set_timer", {"minutes": 5}, "timer")
+        assert timer["duration_seconds"] == 300
+        cam = vls._backfill_action_args("camera_read", {}, "camera se bill padho")
+        assert cam["question"] == "camera se bill padho"
+
+    def test_open_camera_promoted_to_camera_read_when_reading_requested(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setattr(
+            vls,
+            "_ollama_chat_raw",
+            lambda *a, **kw: {
+                "model": "gemma3:4b",
+                "message": {"content": '{"action":"open_camera","args":{},"reply":"कैमरा खोल रहा हूँ।"}'},
+            },
+        )
+        res_plain = vls.brain_act("camera kholo")
+        assert res_plain["action"] == "open_camera"
+        res_read = vls.brain_act("camera kholo aur batao kya likha hai")
+        assert res_read["action"] == "camera_read"
+        assert res_read["args"]["question"] == "camera kholo aur batao kya likha hai"
+
 
 class TestVisionReadImage:
     def test_validation_errors(self) -> None:

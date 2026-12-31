@@ -553,6 +553,89 @@ def _ollama_chat_raw(
         return json.loads(resp.read().decode("utf-8"))
 
 
+_OPEN_APP_FILLER_RE = re.compile(
+    r"^(?:hey\s+mitter|अरे|भाई|प्लीज|प्लीज़|जरा|ज़रा|please|zara|can\s+you|could\s+you|open|launch|start|run)\s+"
+    r"|\s+(?:ko|ka|app|ऐप|एप|kholo|khol|khole|kholdo|kholna|khol\s+do|khol\s+de|open|open\s+karo|open\s+kardo"
+    r"|chalu\s+karo|chalu\s+kardo|start\s+karo|launch\s+karo|खोलो|खोल|खोल\s*दो|खोल\s*दे|चालू\s*करो|ओपन\s*करो"
+    r"|karo|kardo|kar\s+do|do|please|zara|भाई|जी|ना)+$",
+    re.IGNORECASE,
+)
+
+
+def _extract_app_name_from_text(text: str) -> str:
+    """Deterministically extract a target app name from short open-app commands."""
+    s = re.sub(r"[।!?.,:;\"'()]+", " ", (text or "").strip())
+    s = re.sub(r"\s+", " ", s).strip()
+    if not s:
+        return ""
+    prev = None
+    while prev != s and s:
+        prev = s
+        s = _OPEN_APP_FILLER_RE.sub("", s).strip()
+    # Final guard against stray leading/trailing stop words
+    tokens = [
+        t for t in s.split()
+        if t.lower() not in {"app", "the", "a", "an", "ko", "kholo", "khol", "open", "launch", "start", "karo", "do"}
+        and t not in {"ऐप", "एप", "को", "खोलो", "खोल", "दो", "करो", "चालू", "ओपन"}
+    ]
+    return " ".join(tokens[:4]).strip()
+
+
+_CAMERA_READ_INTENT_RE = re.compile(
+    r"(?:\b(?:read|batao|btao|bata|padho|parho|padh|dekho|kya\s+likha|what\s+(?:is|does)|scan|translate)\b"
+    r"|लिखा|पढ़|बता|देख\s*कर|स्कैन|ट्रांसलेट|कतेक\s+लिखल|की\s+लिखल)",
+    re.IGNORECASE,
+)
+
+
+def _promote_camera_read_if_needed(action: str, user_text: str) -> str:
+    """Promote `open_camera` -> `camera_read` when the user asks to read/describe what's visible."""
+    if action == "open_camera" and _CAMERA_READ_INTENT_RE.search(user_text or ""):
+        return "camera_read"
+    return action
+
+
+def _backfill_action_args(action: str, args: dict[str, Any], user_text: str) -> dict[str, Any]:
+    """Normalize synonym keys and deterministically backfill missing required slots."""
+    out = dict(args or {})
+    if action == "open_app":
+        raw_name = str(
+            out.get("app_name") or out.get("app") or out.get("name") or out.get("target") or ""
+        ).strip()
+        if not raw_name:
+            raw_name = _extract_app_name_from_text(user_text)
+        if raw_name:
+            out["app_name"] = raw_name
+    elif action == "set_alarm":
+        if "hour" not in out:
+            time_str = str(out.get("time") or "").strip()
+            m = re.match(r"^(\d{1,2}):(\d{2})$", time_str)
+            if m:
+                out["hour"] = int(m.group(1))
+                out.setdefault("minute", int(m.group(2)))
+    elif action == "set_timer":
+        if "duration_seconds" not in out:
+            if out.get("seconds") is not None:
+                try:
+                    out["duration_seconds"] = int(float(out["seconds"]))
+                except (TypeError, ValueError):
+                    pass
+            elif out.get("minutes") is not None:
+                try:
+                    out["duration_seconds"] = int(float(out["minutes"]) * 60)
+                except (TypeError, ValueError):
+                    pass
+    elif action == "call":
+        if not out.get("to"):
+            alt = str(out.get("contact") or out.get("name") or "").strip()
+            if alt:
+                out["to"] = alt
+    elif action == "camera_read":
+        if not str(out.get("question") or "").strip() and user_text.strip():
+            out["question"] = user_text.strip()
+    return out
+
+
 def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
     """Structured device-action planner with live IST fast-path and hard safety blocks."""
     t0 = time.perf_counter()
@@ -603,6 +686,16 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
         f"You are Baatcheet-Brain, an on-device assistant planner. Current India IST time: {iso_now}. "
         f"Respond with STRICT JSON ONLY matching {{\"action\": \"...\", \"args\": {{...}}, \"reply\": \"...\"}}. "
         f"Allowed values for `action`: [{actions_list}]. "
+        "Always populate `args` with the required slots! Examples:\n"
+        "- \"instagram kholo\" -> {\"action\":\"open_app\",\"args\":{\"app_name\":\"instagram\"},\"reply\":\"इंस्टाग्राम खोल रहा हूँ।\"}\n"
+        "- \"open YouTube\" -> {\"action\":\"open_app\",\"args\":{\"app_name\":\"youtube\"},\"reply\":\"Opening YouTube.\"}\n"
+        "- \"subah 6 baje alarm\" -> {\"action\":\"set_alarm\",\"args\":{\"hour\":6,\"minute\":0},\"reply\":\"सुबह 6 बजे का अलार्म खोल रहा हूँ।\"}\n"
+        "- \"5 minute ka timer\" -> {\"action\":\"set_timer\",\"args\":{\"duration_seconds\":300},\"reply\":\"5 मिनट का टाइमर लगा रहा हूँ।\"}\n"
+        "- \"mummy ko call karo\" -> {\"action\":\"call\",\"args\":{\"to\":\"mummy\"},\"reply\":\"मम्मी को कॉल करने के लिए डायलर खोल रहा हूँ।\"}\n"
+        "- \"camera kholo aur batao kya likha hai\" -> {\"action\":\"camera_read\",\"args\":{\"question\":\"क्या लिखा है?\"},\"reply\":\"कैमरा खोलकर पढ़ रहा हूँ।\"}\n"
+        "- \"torch on\" -> {\"action\":\"torch_on\",\"args\":{},\"reply\":\"Turning on the torch.\"}\n"
+        "- \"volume kam karo\" -> {\"action\":\"set_volume\",\"args\":{\"direction\":\"down\"},\"reply\":\"आवाज़ कम कर रहा हूँ।\"}\n"
+        "- \"read my OTP\" -> {\"action\":\"unsupported\",\"args\":{\"blocked\":true},\"reply\":\"For your safety I cannot read OTPs.\"}\n"
         "Never invent actions outside that list. Never execute OTP reading/sharing, UPI/bank payments, "
         "or account/photo deletion — return action \"unsupported\" with args {\"blocked\": true}. "
         f"{reply_lang_rule}"
@@ -621,9 +714,11 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
         )
         raw_content = str((data.get("message") or {}).get("content") or "").strip()
         parsed = _parse_brain_json(raw_content)
+        action = _promote_camera_read_if_needed(parsed["action"], clean)
+        filled_args = _backfill_action_args(action, parsed["args"], clean)
         return {
-            "action": parsed["action"],
-            "args": parsed["args"],
+            "action": action,
+            "args": filled_args,
             "reply": parsed["reply"],
             "lang": eff_lang,
             "backend_connected": True,

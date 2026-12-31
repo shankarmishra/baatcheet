@@ -14,6 +14,10 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 10:10 IST`:** **`Baatcheet-Brain v5` (`1,125` rows incl. Maithili `MIT`!) — `SUCCESSFUL` on Kaggle `GPU T4 x2` (`1790.8s`)!!**
+  - **Valid JSON:** `0.0%` → **`100.0%`** (`169/169`) · **Maithili JSON:** `0.0%` → **`100.0%` (`22/22`!)**
+  - **Action Accuracy:** `0.0%` → `71.11%` (v3) → `84.67%` (v4) → **`85.21%` (v5, `+85.21 pts` over base!)** · **Risk leaks: `0`!**
+  - **Next launching right now:** **`Qwen3-ASR 1.7B` LoRA V4** (`StopIteration` fixed + `-100` label masking) on Kaggle `T4 x2`!
 - **`2026-12-31 09:50 IST`:** **`Baatcheet-Wake v2` (`"Hey Mitter"`) PRIVATE `0.21 MB` ONNX trained!!** (`100%` private, zero non-commercial pretrained weights, `0.45 ms/win` CPU):
   - **`v1` → `v2`:** `F1 81.99%` → **`98.34%` (`+16.35 pts`!)** · `FPR 34.09%` → **`1.82%` (`18.7×` drop!)** at `@0.50`, **`0.45%`** at `@0.78`, **`0.00%` (`fp=0/220`!)** at `@0.90`! *(Caveat: synthetic+speech+noise val; field mic FAR test next on phone.)*
   - **`Baatcheet-Brain v5`** (`1,125` rows incl. Maithili `MIT`) is **actively training LoRA on Kaggle `GPU T4 x2`** (`trainable%: 1.7497`, `11m+` done!). All **7/7 Voice Lab cards** now show real measured metrics!

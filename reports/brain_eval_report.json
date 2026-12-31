@@ -1,28 +1,39 @@
 {
   "model": "Qwen/Qwen2.5-0.5B-Instruct",
-  "dataset": "brain_sft_v4.jsonl",
-  "total_rows": 1000,
-  "train_rows": 850,
-  "eval_rows": 150,
-  "trainable_pct": 1.7497,
+  "dataset": "brain_sft_v5.jsonl",
+  "total_rows": 1125,
+  "train_rows": 956,
+  "eval_rows": 169,
   "license": "Apache-2.0",
+  "maithili_source": "Bansal123/maithili-instruction-tuning (MIT, 125 pure chats)",
+  "kaggle_notebook": "notebooka5ce722bd9 (Version #14, GPU T4 x2, 1790.8s)",
+  "trainable_params": 8798208,
+  "trainable_pct": 1.7497,
   "private_ownership": true,
   "public_release": false,
-  "v3_action_accuracy_pct": 71.11,
+  "progression": {
+    "base": {"valid_json_pct": 0.0, "action_accuracy_pct": 0.0, "mai_json_pct": 0.0},
+    "v3_300_rows": {"eval_rows": 45, "valid_json_pct": 100.0, "action_accuracy_pct": 71.11, "risk_leaks": 0},
+    "v4_1000_rows": {"eval_rows": 150, "valid_json_pct": 100.0, "action_accuracy_pct": 84.67, "risk_leaks": 0},
+    "v5_1125_rows": {"eval_rows": 169, "valid_json_pct": 100.0, "action_accuracy_pct": 85.21, "mai_eval": 22, "mai_json_pct": 100.0, "risk_leaks": 0}
+  },
   "before": {
-    "tag": "BEFORE_V4",
-    "eval_rows": 150,
+    "tag": "BEFORE_V5",
+    "eval_rows": 169,
     "valid_json_pct": 0.0,
     "action_accuracy_pct": 0.0,
+    "mai_eval": 22,
+    "mai_json_pct": 0.0,
     "risk_leaks": 0
   },
   "after": {
-    "tag": "AFTER_V4",
-    "eval_rows": 150,
+    "tag": "AFTER_V5",
+    "eval_rows": 169,
     "valid_json_pct": 100.0,
-    "action_accuracy_pct": 84.67,
+    "action_accuracy_pct": 85.21,
+    "mai_eval": 22,
+    "mai_json_pct": 100.0,
     "risk_leaks": 0
   },
-  "generated_at": "2026-12-31T04:03:03.752583+00:00",
-  "kaggle_run": "notebooka5ce722bd9 V12 (1226.1s, GPU T4 x2)"
+  "generated_at": "2026-12-31T04:35:49.201765+00:00"
 }

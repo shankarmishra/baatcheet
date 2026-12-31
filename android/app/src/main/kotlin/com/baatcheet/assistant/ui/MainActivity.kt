@@ -19,6 +19,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
+import android.util.Log
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.KeyEvent
@@ -42,6 +43,9 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.baatcheet.assistant.R
 import com.baatcheet.assistant.actions.AndroidActionExecutor
 import com.baatcheet.assistant.assistant.AssistantController
+import com.baatcheet.assistant.assistant.BaatcheetAccessibilityService
+import com.baatcheet.assistant.core.router.ScreenAction
+import com.baatcheet.assistant.core.router.ScreenActionParser
 import com.baatcheet.assistant.assistant.AssistantUiState
 import com.baatcheet.assistant.core.model.ActionCard
 import com.baatcheet.assistant.core.model.ActionId
@@ -71,17 +75,19 @@ class MainActivity : AppCompatActivity() {
         const val EXTRA_FROM_ASSIST_GESTURE = "extra_from_assist_gesture"
         private const val PREFS_NAME = "baatcheet_v3_prefs"
         private const val PREF_LAB_URL = "pref_lab_url"
-        private const val PREF_WAKE_MODE = "pref_wake_mode_v2"
+        private const val PREF_WAKE_MODE = "pref_wake_mode_v3"
         private const val KEY_MIC_REQUESTED = "key_mic_requested"
         private const val KEY_USER_PAUSED = "key_user_paused"
-        private const val SILENCE_RESTART_DELAY_MS = 1200L
-        private const val POST_COMMAND_RESTART_DELAY_MS = 1000L
-        private const val POST_TTS_RESTART_DELAY_MS = 450L
-        private const val TTS_SAFETY_TIMEOUT_MS = 16000L
-        private const val ACTIVE_WAKE_WINDOW_MS = 8500L
+        private const val SILENCE_RESTART_DELAY_MS = 900L
+        private const val POST_COMMAND_RESTART_DELAY_MS = 700L
+        private const val POST_TTS_RESTART_DELAY_MS = 350L
+        private const val TTS_SAFETY_TIMEOUT_MS = 24000L
+        private const val ACTIVE_WAKE_WINDOW_MS = 30000L
         private const val TRANSIENT_ERROR_BASE_DELAY_MS = 850L
         private const val MAX_CONSECUTIVE_ERRORS = 4
-        private const val DEFAULT_NEURAL_VOICE = "parler_divya"
+        // Default "auto" -> fast crisp local Kokoro (<0.8s) for HI/EN/Hinglish + native SYSPIN for Maithili!
+        // Explicit Studio Indic-Parler-TTS (`parler_divya`/`parler_rohit`) stays live on RTX 3050 (:8790).
+        private const val DEFAULT_NEURAL_VOICE = "auto"
 
         private val CAMERA_READ_PATTERNS = listOf(
             Regex("""camera.*bata""", RegexOption.IGNORE_CASE),
@@ -365,8 +371,8 @@ class MainActivity : AppCompatActivity() {
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         labBaseUrl = prefs.getString(PREF_LAB_URL, VoiceLabClient.DEFAULT_BASE_URL)
             ?: VoiceLabClient.DEFAULT_BASE_URL
-        // Default false so Google SpeechRecognizer doesn't loop mic-on beeps in background.
-        wakeModeEnabled = prefs.getBoolean(PREF_WAKE_MODE, false)
+        // Continuous hands-free mode ON by default after first activation (zero repeated button clicks!).
+        wakeModeEnabled = prefs.getBoolean(PREF_WAKE_MODE, true)
         micPermissionRequested = savedInstanceState?.getBoolean(KEY_MIC_REQUESTED, false) ?: false
         userPaused = savedInstanceState?.getBoolean(KEY_USER_PAUSED, false) ?: false
 
@@ -721,9 +727,9 @@ class MainActivity : AppCompatActivity() {
     private fun handleRecognizedSpeech(rawText: String) {
         if (awaitingTtsCompletion || userPaused) return
 
-        // Direct mode (no wake gate) OR already inside an active wake window:
+        // Direct mode OR inside an active rolling 30s conversation window:
         if (!wakeModeEnabled || isAwakeWindowActive()) {
-            // Even if awake, strip optional leading "Hey Mitter" cleanly.
+            // Even if awake, strip optional leading "Hey Avi" cleanly.
             val cleaned = when (val m = wakeMatcher.match(rawText)) {
                 is WakeMatch.WakeOnly -> {
                     openActiveWakeWindow(playChime = true)
@@ -733,8 +739,10 @@ class MainActivity : AppCompatActivity() {
                 is WakeMatch.WakeWithCommand -> m.commandText
                 WakeMatch.None -> rawText
             }
-            awakeUntilMs = 0L
+            // Keep rolling 30s window alive so the user NEVER has to tap the button between turns!
+            awakeUntilMs = System.currentTimeMillis() + ACTIVE_WAKE_WINDOW_MS
             mainHandler.removeCallbacks(wakeWindowTimeoutRunnable)
+            mainHandler.postDelayed(wakeWindowTimeoutRunnable, ACTIVE_WAKE_WINDOW_MS)
             executeCommand(cleaned, Source.USER_VOICE)
             return
         }
@@ -1095,7 +1103,25 @@ class MainActivity : AppCompatActivity() {
 
         // Direct camera-read / photo-click intents go straight to the camera vision flow.
         if (isCameraReadIntent(rawText)) {
+            Log.i("BaatcheetAct", "camera_read_intent text='$rawText'")
             launchCameraReadFlow(rawText)
+            return
+        }
+
+        // Voice-Access-style on-screen actions ("click 7", "press 4", "scroll down", "go back", "type ...").
+        val screenAction = ScreenActionParser.parse(rawText)
+        if (screenAction != null) {
+            Log.i("BaatcheetAct", "screen_action=$screenAction text='$rawText'")
+            val (ok, replyMsg) = BaatcheetAccessibilityService.execute(screenAction)
+            val isBlocked = screenAction is ScreenAction.Blocked
+            showHeadline(replyMsg, getString(R.string.you_said_prefix, rawText), isBlocked = isBlocked, animateText = true)
+            if (!ok && !BaatcheetAccessibilityService.isConnected() && !isBlocked) {
+                runCatching {
+                    startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+            }
+            val spoke = controller.speakSafely(replyMsg)
+            resumeAfterFeedback(spoke)
             return
         }
 
@@ -1104,6 +1130,7 @@ class MainActivity : AppCompatActivity() {
             source = source,
             deviceState = readDeviceState()
         )
+        Log.i("BaatcheetAct", "w01 action=${ui.lastCard?.action} proof=${ui.proofStatus} msg='${ui.displayMessage}'")
         val isFallbackMiss = ui.lastCard?.action == ActionId.UNSUPPORTED ||
             ui.displayMessage == "I didn't quite catch that — say it another way?" ||
             ui.displayMessage == "समझ नहीं आया — दोबारा बोलेंगे?"

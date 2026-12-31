@@ -45,4 +45,6 @@
     <string name="wake_notif_action_pause">Pause</string>
     <string name="wake_notif_action_resume">Resume</string>
     <string name="wake_notif_action_stop">Stop</string>
+    <string name="a11y_service_label">Baatcheet Screen Control</string>
+    <string name="a11y_service_description">Opt-in voice tapping and scrolling (e.g. click 7, scroll down, go back). Never accesses banking, UPI, OTP, or password fields.</string>
 </resources>

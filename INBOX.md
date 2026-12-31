@@ -14,6 +14,16 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 18:35 IST`:** **Fixed ALL 4 Phone Regressions + Added Safe On-Screen Control + Built `Brain v7` (`1,689` rows)!**
+  1. **Why TTS regressed vs morning (`subah`) — FIXED:**
+     - Morning used fast crisp **`Kokoro-82M`** + native **`SYSPIN Maithili`**. Switching default to stock `parler_divya` added `4–6.5s` latency & `WinError 10053` aborts, AND `_MAITHILI_MARKERS` missed Romanized Maithili (`"hamar naam ki chaiy"` / `"amar naam ki che"`).
+     - **Restored `voice="auto"` fast routing** (`Kokoro` EN **`2.41s`** / HI **`2.17s`**, **Romanized + Devanagari Maithili → native `SYSPIN` `0.94s` warm!**), caught `WinError 10053` cleanly in `tts_gpu_server.py`, and added pure Maithili `reply_lang_rule` examples (`chaiy` ≠ tea!).
+  2. **Continuous Hands-Free Listening (`0` repeated button taps!) + `hi-IN` STT:**
+     - `pref_wake_mode_v3 = true` by default + **rolling `30s` active window** refreshed on every turn (never kills mic after 1 reply!) + `TTS_SAFETY_TIMEOUT_MS = 24s` + `EXTRA_LANGUAGE = "hi-IN"` primary.
+  3. **Opt-In On-Screen Control (`BaatcheetAccessibilityService` + `ScreenActionParser`):**
+     - Supports `"click 7"`, `"press 4"`, `"4 dabao"`, `"tap Call"`, `"scroll down"`, `"go back"`, `"type ..."` — with **hardcoded banking/UPI/OTP/PIN/password/delete blocks**!
+  4. **Active Training Prep:** Built **`data/manifests/brain_sft_v7.jsonl` (`1,689` rows, `negation=224` [2.3× v6!], `mai=236`, `0` leaks, wake `"Hey Avi"`)** ready for Kaggle `T4 x2` once signed in!
+  5. **Verified:** `57/57` Python pytest PASS + Android Gradle **`BUILD SUCCESSFUL`** (`32s`) + APK installed live on `Infinix X693`.
 - **`2026-12-31 18:01 IST`:** **`"Hey Avi"` Wake Word + Zero-Hardcode Dynamic Calling LIVE on `Infinix X693`!**
   1. **Wake renamed `"Hey Mitter"` → `"Hey Avi"` (`3` syllables: `Hey-A-vi`):**
      - Trained **`models/wake/hey_avi_v1.onnx` (`0.2051 MB`, `0.763 ms/window`, `max_diff 1e-07`, 100% private)** — **`AUC 0.9961`**, `@0.50: Acc 97.67%, Rec 99.31%, F1 97.61%, FPR 3.85%`, `@0.90: Prec 98.50%, FPR 1.28%`.

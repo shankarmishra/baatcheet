@@ -421,7 +421,7 @@ class TestOcrReadDocGraph:
 
 class TestTtsAutoAndParlerRouting:
     def test_resolve_tts_plan_matrix(self) -> None:
-        # auto + hi / hi-en / en -> try parler_divya, fallback kokoro hf_alpha
+        # auto + hi / hi-en / en -> fast crisp kokoro hf_alpha (<0.8s, matches morning baseline!)
         for text, expected_lang in (
             ("नमस्ते आप कैसे हैं", "hi"),
             ("kal subah 7 baje alarm laga dena", "hi-en"),
@@ -429,17 +429,21 @@ class TestTtsAutoAndParlerRouting:
         ):
             p = vls.resolve_tts_plan(text, "auto")
             assert p["effective_lang"] == expected_lang
-            assert p["try_parler"] is True
-            assert p["parler_voice"] == "parler_divya"
-            assert p["fallback_engine"] == "kokoro_onnx"
-            assert p["fallback_voice"] == "hf_alpha"
+            assert p["try_parler"] is False
+            assert p["primary_engine"] == "kokoro_onnx"
+            assert p["primary_voice"] == "hf_alpha"
 
-        # auto + Maithili (markers or explicit lang="mai") -> direct syspin_mai_female
-        p_mai_marker = vls.resolve_tts_plan("अहाँ केना छी? मिथिला में सब नीक अछि।", "auto")
-        assert p_mai_marker["effective_lang"] == "mai"
-        assert p_mai_marker["try_parler"] is False
-        assert p_mai_marker["fallback_engine"] == "syspin_maithili"
-        assert p_mai_marker["fallback_voice"] == "syspin_mai_female"
+        # auto + Maithili (Devanagari, Romanized, or STT quirk "amar naam ki che") -> direct syspin_mai_female
+        for mai_text in (
+            "अहाँ केना छी? मिथिला में सब नीक अछि।",
+            "hamar naam ki chaiy",
+            "amar naam ki che",
+        ):
+            p_mai_marker = vls.resolve_tts_plan(mai_text, "auto")
+            assert p_mai_marker["effective_lang"] == "mai"
+            assert p_mai_marker["try_parler"] is False
+            assert p_mai_marker["fallback_engine"] == "syspin_maithili"
+            assert p_mai_marker["fallback_voice"] == "syspin_mai_female"
 
         p_mai_explicit = vls.resolve_tts_plan("नमस्कार", "auto", lang="mai")
         assert p_mai_explicit["effective_lang"] == "mai"
@@ -510,7 +514,7 @@ class TestTtsAutoAndParlerRouting:
         monkeypatch.setattr(vls, "get_kokoro_tts", lambda: fake_kokoro)
         monkeypatch.setattr(vls, "get_syspin_maithili_tts", lambda: fake_syspin)
 
-        # 1. Parler proxy ONLINE
+        # 1. Explicit parler_divya uses Parler GPU proxy ONLINE
         monkeypatch.setattr(
             vls,
             "_try_parler_gpu_proxy",
@@ -527,13 +531,24 @@ class TestTtsAutoAndParlerRouting:
             st, hdrs, body = _post_json(
                 port,
                 "/api/tts/synthesize",
-                {"text": "नमस्ते दोस्त", "voice": "auto"},
+                {"text": "नमस्ते दोस्त", "voice": "parler_divya"},
             )
             assert st == 200
             assert body == b"RIFFparler"
             assert hdrs["x-baatcheet-tts-engine"] == "parler-tts-gpu"
             assert hdrs["x-baatcheet-tts-voice"] == "parler_divya"
             assert hdrs["x-baatcheet-tts-fallback"] == "false"
+
+            # 1b. voice="auto" for Hindi uses fast Kokoro directly (no 5s stall)
+            st_auto, hdrs_auto, body_auto = _post_json(
+                port,
+                "/api/tts/synthesize",
+                {"text": "नमस्ते दोस्त", "voice": "auto"},
+            )
+            assert st_auto == 200
+            assert body_auto == b"RIFFkokoro"
+            assert hdrs_auto["x-baatcheet-tts-engine"] == "kokoro-82m-onnx-cleanroom"
+            assert hdrs_auto["x-baatcheet-tts-voice"] == "hf_alpha"
 
             # 2. Pure Maithili with voice="auto" bypasses Parler proxy completely
             st_m, hdrs_m, body_m = _post_json(
@@ -570,7 +585,7 @@ class TestTtsAutoAndParlerRouting:
             assert body_male == b"RIFFkokoro"
             assert hdrs_male["x-baatcheet-tts-voice"] == "hm_omega"
             assert hdrs_male["x-baatcheet-tts-fallback"] == "true"
-            assert fake_kokoro.calls == ["hf_alpha", "hm_omega"]
+            assert fake_kokoro.calls == ["hf_alpha", "hf_alpha", "hm_omega"]
         finally:
             server.shutdown()
             server.server_close()

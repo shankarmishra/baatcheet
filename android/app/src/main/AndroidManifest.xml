@@ -94,7 +94,7 @@
             android:exported="false"
             android:foregroundServiceType="microphone" />
 
-        <!-- Quick Settings Tile ("Hey Mitter") -->
+        <!-- Quick Settings Tile ("Hey Avi") -->
         <service
             android:name=".assistant.BaatcheetTileService"
             android:exported="true"
@@ -104,6 +104,20 @@
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
+        </service>
+
+        <!-- Opt-in Safe Screen Control ("click 7", "press 4", "scroll down", "go back") -->
+        <service
+            android:name=".assistant.BaatcheetAccessibilityService"
+            android:exported="true"
+            android:label="@string/a11y_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/baatcheet_accessibility" />
         </service>
     </application>
 

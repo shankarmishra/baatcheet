@@ -557,7 +557,14 @@ def make_handler(engine: IndicParlerEngine):
             self.send_header("X-Baatcheet-Model", engine.model_id)
             self.send_header("X-Baatcheet-RTF", str(result["rtf"]))
             self.end_headers()
-            self.wfile.write(wav_bytes)
+            try:
+                self.wfile.write(wav_bytes)
+            except (ConnectionAbortedError, BrokenPipeError, ConnectionResetError):
+                print(
+                    f"[tts_gpu] CLIENT_ABORTED voice={result['voice']} infer={result['infer_s']:.2f}s",
+                    flush=True,
+                )
+                return
             print(
                 f"[tts_gpu] SYNTH voice={result['voice']} infer={result['infer_s']:.2f}s "
                 f"dur={result['audio_duration_s']:.2f}s rtf={result['rtf']:.2f} "

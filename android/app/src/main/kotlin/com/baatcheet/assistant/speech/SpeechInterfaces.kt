@@ -236,7 +236,11 @@ class AndroidTextToSpeechEngine(
                     Log.w("BaatcheetTTS", "neural_http_err code=$code url=$baseUrl")
                     return null
                 }
+                val eng = conn.getHeaderField("X-Baatcheet-TTS-Engine") ?: "unknown"
+                val lng = conn.getHeaderField("X-Baatcheet-TTS-Lang") ?: "auto"
+                val fb = conn.getHeaderField("X-Baatcheet-TTS-Fallback") ?: "false"
                 val bytes = conn.inputStream.use { it.readBytes() }
+                Log.i("BaatcheetTTS", "neural_hdr engine=$eng lang=$lng fallback=$fb bytes=${bytes.size}")
                 if (bytes.size > 44 && bytes[0] == 'R'.code.toByte() && bytes[1] == 'I'.code.toByte()) {
                     bytes
                 } else {
@@ -513,12 +517,13 @@ class AndroidSpeechRecognizerWrapper(
 
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            // Use en-IN primary with hi-IN preference + generous silence timeout for natural Hindi/Hinglish speech.
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN")
+            // Prefer hi-IN primary so Hindi, Hinglish, and Maithili transcribe accurately
+            // (en-IN caused severe mangling like "hamar naam ki chaiy" -> "amar naam ki che").
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN")
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "hi-IN")
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1800L)
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1400L)
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 1200L)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1500L)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1200L)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 900L)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, preferOffline)

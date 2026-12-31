@@ -341,6 +341,21 @@ _MAITHILI_MARKERS = frozenset(
         "भेल", "रहल", "जाय", "करू", "दियौ", "कहि", "बज",
     }
 )
+# Romanized Maithili tokens + common Google STT mis-hearings (e.g. "hamar naam ki chaiy" -> "amar naam ki che")
+_MAITHILI_ROMAN_MARKERS = frozenset(
+    {
+        "ahan", "ahaan", "hamar", "hamra", "tohar", "tora", "kena", "keena",
+        "chhi", "chhai", "chaiy", "chhe", "chhathi", "chhal", "achhi", "kathi",
+        "katek", "mithila", "maithili", "mathli", "mathili", "bhel", "karu", "diyo",
+        "baja", "apna", "ketek",
+    }
+)
+_MAITHILI_ROMAN_PHRASE_RE = re.compile(
+    r"(?:\b(?:hamar|amar|hamra)\s+naam\s+ki\s+(?:chai\w*|che|chhe|chhai|achhi)\b"
+    r"|\bnaam\s+ki\s+(?:chai\w*|chhe|chhai|achhi)\b"
+    r"|\b(?:ahan|ahaan)\s+(?:kena|keena|kaisa)\s+(?:chhi|chi|che)\b)",
+    re.IGNORECASE,
+)
 
 ALLOWED_BRAIN_ACTIONS: tuple[str, ...] = (
     "open_app",
@@ -433,7 +448,13 @@ def _is_maithili_text(text: str) -> bool:
     clean = (text or "").strip()
     if not clean:
         return False
-    return any(marker in clean for marker in _MAITHILI_MARKERS)
+    if any(marker in clean for marker in _MAITHILI_MARKERS):
+        return True
+    if _MAITHILI_ROMAN_PHRASE_RE.search(clean):
+        return True
+    latin_tokens = [w.lower() for w in re.findall(r"[A-Za-z]+", clean)]
+    hits = sum(1 for w in latin_tokens if w in _MAITHILI_ROMAN_MARKERS)
+    return hits >= 2 or (hits >= 1 and any(w in {"maithili", "mithila", "mathli", "mathili", "achhi", "chhathi", "chhal", "chaiy"} for w in latin_tokens))
 
 
 def _resolve_lang_code(text: str, requested_lang: str | None = None) -> str:
@@ -749,7 +770,13 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
     if eff_lang == "en":
         reply_lang_rule = "Write `reply` in warm, concise ENGLISH only (1 short sentence)."
     elif eff_lang == "mai":
-        reply_lang_rule = "Write `reply` in natural Maithili (Devanagari script, 1 short sentence)."
+        reply_lang_rule = (
+            "IMPORTANT: The user is speaking MAITHILI (even if written in Roman letters — "
+            "'chaiy/chhe/che/chhai/achhi' means Maithili 'is', NOT Hindi tea 'chai'!). "
+            "Write `reply` in PURE natural Maithili (Devanagari script only, 1 short sentence, "
+            "use Maithili words like अहाँ, हम, छी, अछि, की, कहू — NEVER Hindi words like आप, मैं, है, हूँ, क्या). "
+            "Example: \"hamar naam ki chaiy\" -> {\"action\":\"chat\",\"args\":{},\"reply\":\"अहाँ अपन नाम पूछि रहल छी वा हमर? हमर नाम एवी अछि।\"}."
+        )
     else:
         reply_lang_rule = (
             "Write `reply` in natural spoken Hindi (Devanagari script only, warm Indian tone, "
@@ -1035,12 +1062,15 @@ def resolve_tts_plan(text: str, voice: str, lang: str | None = None) -> dict[str
                 "fallback_engine": "syspin_maithili",
                 "fallback_voice": "syspin_mai_female",
             }
+        # Default "auto" uses fast, crisp, low-latency (<0.8s) local Kokoro-82M for EN/HI/Hinglish
+        # (matching the fast, clear morning baseline!). Studio Indic-Parler-TTS (4-6s) is used
+        # explicitly when the user selects a `parler_*` voice.
         return {
             "effective_lang": eff_lang,
-            "try_parler": True,
-            "parler_voice": "parler_divya",
-            "primary_engine": "parler_gpu_proxy",
-            "primary_voice": "parler_divya",
+            "try_parler": False,
+            "parler_voice": None,
+            "primary_engine": "kokoro_onnx",
+            "primary_voice": "hf_alpha",
             "fallback_engine": "kokoro_onnx",
             "fallback_voice": "hf_alpha",
         }

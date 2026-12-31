@@ -1,5 +1,5 @@
-"""Private Baatcheet wake-word configuration & manifest scaffold (M7: 'Hey Mitter')."""
+"""Baatcheet-Wake ('Hey Mitter') private on-device ONNX detector package."""
 
-from .config import WAKE_WORD_SPEC, WakeWordSpec, validate_wake_spec
+from baatcheet_wake.onnx_detector import HeyMitterWakeDetector, get_wake_detector
 
-__all__ = ["WAKE_WORD_SPEC", "WakeWordSpec", "validate_wake_spec"]
+__all__ = ["HeyMitterWakeDetector", "get_wake_detector"]

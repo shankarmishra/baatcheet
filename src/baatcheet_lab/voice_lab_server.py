@@ -22,6 +22,7 @@ from baatcheet_tts import DEFAULT_SEED_PATH, normalize_for_tts
 from baatcheet_tts.indic_tiny import INDIC_VOICE_MAP, get_indic_tiny_tts
 from baatcheet_tts.kokoro_ipa import DEFAULT_VOICE as KOKORO_DEFAULT_VOICE, get_kokoro_tts
 from baatcheet_tts.syspin_maithili import SYSPIN_VOICE_MAP, get_syspin_maithili_tts
+from baatcheet_wake import get_wake_detector
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -661,6 +662,29 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
             length = int(self.headers.get("Content-Length") or "0")
             body_bytes = self.rfile.read(length) if length > 0 else b"{}"
             ctype = (self.headers.get("Content-Type") or "").lower()
+
+            if parsed.path == "/api/wake/score":
+                det = get_wake_detector()
+                if not det.is_available():
+                    self._send_json({"error": "Wake ONNX model not trained yet"}, 503)
+                    return
+                try:
+                    qs = urllib.parse.parse_qs(parsed.query)
+                    tts_sp = (qs.get("tts_speaking") or ["0"])[0] in ("1", "true", "yes")
+                    if ctype.startswith("application/json"):
+                        req_obj = json.loads(body_bytes.decode("utf-8"))
+                        b64 = str(req_obj.get("audio_b64") or "").strip()
+                        tts_sp = bool(req_obj.get("tts_speaking", tts_sp))
+                        raw_audio = base64.b64decode(b64) if b64 else b""
+                    else:
+                        raw_audio = body_bytes
+                    if not raw_audio:
+                        self._send_json({"error": "Empty audio payload"}, 400)
+                        return
+                    self._send_json(det.score_bytes(raw_audio, tts_speaking=tts_sp))
+                except Exception as exc:
+                    self._send_json({"error": f"Wake score failed: {exc}"}, 400)
+                return
 
             if parsed.path == "/api/stt/transcribe":
                 qs = urllib.parse.parse_qs(parsed.query)

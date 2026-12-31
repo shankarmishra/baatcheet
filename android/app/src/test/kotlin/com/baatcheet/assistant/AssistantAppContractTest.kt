@@ -14,6 +14,8 @@ import com.baatcheet.assistant.core.model.DeviceState
 import com.baatcheet.assistant.core.model.ErrorCode
 import com.baatcheet.assistant.core.model.Source
 import com.baatcheet.assistant.core.router.W01CommandRouter
+import com.baatcheet.assistant.lab.VoiceLabClient
+import com.baatcheet.assistant.lab.WakeScoreResult
 import com.baatcheet.assistant.power.EditionCapabilities
 import com.baatcheet.assistant.speech.LocalStubSttEngine
 import com.baatcheet.assistant.speech.ModelSpec
@@ -175,5 +177,61 @@ class AssistantAppContractTest {
         assertEquals("kal 6 baje alarm", (events[1] as SttEvent.Final).transcript.text)
         stt.close()
         assertFalse(stt.isLoaded.value)
+    }
+
+    @Test
+    fun `wake score URL and threshold handling enforces stricter TTS barge-in gate`() {
+        assertEquals(
+            "http://192.168.1.22:8787/api/wake/score?tts_speaking=0",
+            VoiceLabClient.buildWakeScoreUrl(" http://192.168.1.22:8787/ ", ttsSpeaking = false)
+        )
+        assertEquals(
+            "http://192.168.1.99:8787/api/wake/score?tts_speaking=1",
+            VoiceLabClient.buildWakeScoreUrl("http://192.168.1.99:8787///", ttsSpeaking = true)
+        )
+        assertEquals(0.50, VoiceLabClient.effectiveWakeThreshold(ttsSpeaking = false), 0.0001)
+        assertEquals(0.78, VoiceLabClient.effectiveWakeThreshold(ttsSpeaking = true), 0.0001)
+    }
+
+    @Test
+    fun `WakeScoreResult parses server responses and rejects empty or malformed payloads`() {
+        val detectedJson = """
+            {"phrase":"Hey Mitter","detected":true,"probability":0.91342,"threshold":0.5,"tts_speaking":false,"infer_ms":3.42,"model":"baatcheet_wake_hey_mitter_v2"}
+        """.trimIndent()
+        val okRes: WakeScoreResult = VoiceLabClient.parseWakeScoreResponse(detectedJson)
+        assertTrue(okRes.ok)
+        assertEquals("Hey Mitter", okRes.phrase)
+        assertTrue(okRes.detected)
+        assertEquals(0.91342, okRes.probability, 0.00001)
+        assertEquals(0.50, okRes.threshold, 0.00001)
+        assertFalse(okRes.ttsSpeaking)
+        assertEquals(3.42, okRes.inferMs, 0.001)
+        assertEquals("baatcheet_wake_hey_mitter_v2", okRes.model)
+
+        // TTS speaking barge-in gate: 0.65 < 0.78 so not detected
+        val gatedJson = """
+            {"phrase":"Hey Mitter","detected":false,"probability":0.65,"threshold":0.78,"tts_speaking":true,"infer_ms":2.1,"model":"baatcheet_wake_hey_mitter_v2"}
+        """.trimIndent()
+        val gatedRes = VoiceLabClient.parseWakeScoreResponse(gatedJson, ttsSpeakingFallback = true)
+        assertTrue(gatedRes.ok)
+        assertFalse(gatedRes.detected)
+        assertTrue(gatedRes.ttsSpeaking)
+        assertEquals(0.78, gatedRes.threshold, 0.00001)
+
+        // Server error JSON & malformed body
+        val errRes = VoiceLabClient.parseWakeScoreResponse("""{"error":"Wake ONNX model not trained yet"}""")
+        assertFalse(errRes.ok)
+        assertEquals("Wake ONNX model not trained yet", errRes.error)
+
+        val badRes = VoiceLabClient.parseWakeScoreResponse("not-json", ttsSpeakingFallback = true)
+        assertFalse(badRes.ok)
+        assertEquals(0.78, badRes.threshold, 0.00001)
+        assertTrue(badRes.ttsSpeaking)
+
+        // Empty audio fails fast without hitting network
+        val emptyRes = VoiceLabClient().scoreWakeAudio(ByteArray(0), ttsSpeaking = true)
+        assertFalse(emptyRes.ok)
+        assertEquals(0.78, emptyRes.threshold, 0.00001)
+        assertEquals("Empty audio buffer", emptyRes.error)
     }
 }

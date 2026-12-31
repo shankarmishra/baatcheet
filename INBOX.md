@@ -14,6 +14,12 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 17:08 IST`:** **3 parallel agents + 5 new v2 Blueprint PDFs (`78` pages) DONE & pushed!**
+  - **5 New PDFs Copied & Audited** (`docs/v2_blueprints/` + `docs/V2_BLUEPRINTS_MASTER_GAP_ANALYSIS.md`): new pillars identified = **Offline OCR (`PaddleOCR PP-OCRv5` vs `Tesseract Apache-2.0`)**, **General-Purpose `CapabilityDescriptor` Agent Engine & Verifier**, **4-tier Memory**, **Strict Data Rights Gate (`ALLOW/HOLD/REJECT`, zero YT ripping)**.
+  - **Agent #1 (`TTS Fine-Tune & Maithili`):** Built syntax-verified `baatcheet_tts_kaggle_indic_parler_finetune.ipynb` (`CC-BY-4.0` `hi_F/hi_M/en_lim_F/en_lim_M`, `<35m` T4!) + real Maithili STT error analysis: **`62` dropped spaces** before postpositions + **`ं→्` (`25×`) panchama-varna conjuncts** → normalized **`WER 0.4892 → 0.4007` (`-8.85 pts`!)**, nospace **CER `0.1005` (`89.95%` char acc!)**.
+  - **Agent #2 (`Android Wake`):** Added `VoiceLabClient.scoreWakeAudio()` + `WakeScoreResult` (`7/7` Android unit tests PASS, `6.32 MB` APK rebuilt & **installed live on `Infinix X693`**, `0` crashes!).
+  - **Agent #3 (`Brain v6`):** Built `brain_sft_v6.jsonl` (**`1,541` rows**, `+416` targeted rows: live cmds, negations, pure Maithili, safety refusals, **`0` leaks**) + `baatcheet_brain_kaggle_v6.ipynb` (`164.69 KB`, `-100` masked loss, `4/4` tests PASS!).
+  - **Next:** Building **Offline OCR vertical slice (`src/baatcheet_ocr/`)**, **`DATA_RIGHTS_REGISTER.md` + `PROJECT_STATUS.md`**, and pulling **Kaggle `Qwen3-ASR 1.7B` LoRA V5** once you sign back into Kaggle Chrome!
 - **`2026-12-31 10:49 IST`:** **HUGE WIN — `Qwen3-ASR 1.7B` LoRA V5 ACTUALLY TRAINING (`skipped=0`!!):**
   - Live Kaggle `GPU T4 x2` console: **`step ok=200/600 opt=25 avg_loss=0.2328 skipped=0`** (`8m` in!).
   - Full `206`-clip `AFTER_V5_LORA` eval vs **`88.13%`** baseline lands in **~20–24 min**!

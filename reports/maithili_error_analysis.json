@@ -1,0 +1,759 @@
+{
+  "generated_at": "2026-12-31T11:32:42.315148+00:00",
+  "manifest": "data/manifests/maithili_benchmark.jsonl",
+  "model": "IndicConformer-Mai 120M int8 ONNX (MIT)",
+  "dataset": "Firoj112/maithili_syspin_female_tts_22050 (shard 0)",
+  "license": "CC-BY-4.0",
+  "clips": 60,
+  "total_ref_words": 784,
+  "a_raw_exact": {
+    "repo_metrics_macro_wer": 0.4892,
+    "repo_metrics_macro_word_acc_pct": 51.08,
+    "repo_metrics_macro_cer": 0.121,
+    "repo_metrics_macro_char_acc_pct": 87.9,
+    "pre_nfc_raw_unicode_wer": {
+      "macro_rate": 0.4941,
+      "macro_acc_pct": 50.59,
+      "micro_rate": 0.4974,
+      "micro_acc_pct": 50.26,
+      "total_edits": 390,
+      "total_ref_units": 784
+    },
+    "pre_nfc_raw_unicode_cer": {
+      "macro_rate": 0.1249,
+      "macro_acc_pct": 87.51,
+      "micro_rate": 0.1187,
+      "micro_acc_pct": 88.13,
+      "total_edits": 498,
+      "total_ref_units": 4194
+    },
+    "nfc_nukta_wer": {
+      "macro_rate": 0.4892,
+      "macro_acc_pct": 51.08,
+      "micro_rate": 0.4923,
+      "micro_acc_pct": 50.77,
+      "total_edits": 386,
+      "total_ref_units": 784
+    },
+    "nfc_nukta_cer": {
+      "macro_rate": 0.121,
+      "macro_acc_pct": 87.9,
+      "micro_rate": 0.1146,
+      "micro_acc_pct": 88.54,
+      "total_edits": 480,
+      "total_ref_units": 4187
+    }
+  },
+  "b_nfc_and_doubled_matra": {
+    "nfc_plus_collapsed_same_matra_wer": {
+      "macro_rate": 0.484,
+      "macro_acc_pct": 51.6,
+      "micro_rate": 0.4872,
+      "micro_acc_pct": 51.28,
+      "total_edits": 382,
+      "total_ref_units": 784
+    },
+    "nfc_plus_collapsed_same_matra_cer": {
+      "macro_rate": 0.1186,
+      "macro_acc_pct": 88.14,
+      "micro_rate": 0.112,
+      "micro_acc_pct": 88.8,
+      "total_edits": 469,
+      "total_ref_units": 4187
+    },
+    "nfc_plus_collapsed_same_matra_and_stacked_i_wer": {
+      "macro_rate": 0.4813,
+      "macro_acc_pct": 51.87,
+      "micro_rate": 0.4847,
+      "micro_acc_pct": 51.53,
+      "total_edits": 380,
+      "total_ref_units": 784
+    },
+    "nfc_plus_collapsed_same_matra_and_stacked_i_cer": {
+      "macro_rate": 0.1182,
+      "macro_acc_pct": 88.18,
+      "micro_rate": 0.1115,
+      "micro_acc_pct": 88.85,
+      "total_edits": 467,
+      "total_ref_units": 4187
+    },
+    "ctc_doubled_matra_occurrences_in_hyp": {
+      "ाा": 8,
+      "ीी": 5,
+      "िि": 3,
+      "िी": 2
+    },
+    "ctc_doubled_matra_occurrences_in_ref": {},
+    "total_doubled_matra_in_hyp": 18,
+    "total_doubled_matra_in_ref": 0
+  },
+  "c_spacing_and_compound_analysis": {
+    "space_insensitive_cer_nfc_nukta": {
+      "macro_rate": 0.1203,
+      "macro_acc_pct": 87.97,
+      "micro_rate": 0.1126,
+      "micro_acc_pct": 88.74,
+      "total_edits": 390,
+      "total_ref_units": 3463
+    },
+    "space_insensitive_cer_collapsed_same_matra": {
+      "macro_rate": 0.1157,
+      "macro_acc_pct": 88.43,
+      "micro_rate": 0.1074,
+      "micro_acc_pct": 89.26,
+      "total_edits": 372,
+      "total_ref_units": 3463
+    },
+    "space_insensitive_cer_collapsed_same_and_stacked_i": {
+      "macro_rate": 0.115,
+      "macro_acc_pct": 88.5,
+      "micro_rate": 0.1066,
+      "micro_acc_pct": 89.34,
+      "total_edits": 369,
+      "total_ref_units": 3463
+    },
+    "maithili_clitic_attached_wer_nfc": {
+      "macro_rate": 0.4327,
+      "macro_acc_pct": 56.73,
+      "micro_rate": 0.4308,
+      "micro_acc_pct": 56.92,
+      "total_edits": 308,
+      "total_ref_units": 715
+    },
+    "maithili_clitic_attached_wer_collapsed_same_matra": {
+      "macro_rate": 0.4247,
+      "macro_acc_pct": 57.53,
+      "micro_rate": 0.4224,
+      "micro_acc_pct": 57.76,
+      "total_edits": 302,
+      "total_ref_units": 715
+    },
+    "diagnostic_panchama_to_anusvara_plus_dmatra_wer": {
+      "macro_rate": 0.4712,
+      "macro_acc_pct": 52.88,
+      "micro_rate": 0.477,
+      "micro_acc_pct": 52.3,
+      "total_edits": 374,
+      "total_ref_units": 784
+    },
+    "diagnostic_panchama_to_anusvara_plus_dmatra_cer": {
+      "macro_rate": 0.1059,
+      "macro_acc_pct": 89.41,
+      "micro_rate": 0.1019,
+      "micro_acc_pct": 89.81,
+      "total_edits": 423,
+      "total_ref_units": 4153
+    },
+    "diagnostic_panchama_to_anusvara_plus_dmatra_nospace_cer": {
+      "macro_rate": 0.1005,
+      "macro_acc_pct": 89.95,
+      "micro_rate": 0.0951,
+      "micro_acc_pct": 90.49,
+      "total_edits": 326,
+      "total_ref_units": 3429
+    },
+    "diagnostic_panchama_plus_clitic_wer": {
+      "macro_rate": 0.4007,
+      "macro_acc_pct": 59.93,
+      "micro_rate": 0.4042,
+      "micro_acc_pct": 59.58,
+      "total_edits": 289,
+      "total_ref_units": 715
+    },
+    "exact_boundary_aware_compound_wer_nfc": {
+      "macro_rate": 0.4561,
+      "macro_acc_pct": 54.39,
+      "micro_rate": 0.4566,
+      "micro_acc_pct": 54.34,
+      "total_word_edits": 386,
+      "exact_boundary_only_edits": 28,
+      "non_boundary_edits": 358,
+      "boundary_share_of_all_word_edits_pct": 7.25,
+      "wer_points_purely_from_exact_spacing_micro": 3.57
+    },
+    "exact_boundary_aware_compound_wer_collapsed_same_matra": {
+      "macro_rate": 0.4423,
+      "macro_acc_pct": 55.77,
+      "micro_rate": 0.4401,
+      "micro_acc_pct": 55.99,
+      "total_word_edits": 382,
+      "exact_boundary_only_edits": 37,
+      "non_boundary_edits": 345,
+      "boundary_share_of_all_word_edits_pct": 9.69,
+      "wer_points_from_dmatra_and_exact_spacing_micro": 5.23
+    },
+    "char_edit_counts_nfc": {
+      "space_del": 62,
+      "char_del": 122,
+      "char_sub": 213,
+      "space_ins": 7,
+      "char_ins": 76,
+      "total_char_edits": 480,
+      "space_edits_share_pct": 14.38
+    },
+    "top_15_exact_boundary_merge_split_spans": [
+      {
+        "kind": "merge",
+        "ref": "वस्तु सभक निर्यात सँ देश मे",
+        "hyp": "वस्तुसभक निर्यातसँ देशमे",
+        "count": 1
+      },
+      {
+        "kind": "merge",
+        "ref": "फसल के",
+        "hyp": "फसलके",
+        "count": 1
+      },
+      {
+        "kind": "merge",
+        "ref": "तरकारी मे",
+        "hyp": "तरकारीमे",
+        "count": 1
+      },
+      {
+        "kind": "merge",
+        "ref": "रूढि के",
+        "hyp": "रूढिके",
+        "count": 1
+      },
+      {
+        "kind": "merge",
+        "ref": "जाहि मे",
+        "hyp": "जाहिमे",
+        "count": 1
+      },
+      {
+        "kind": "merge",
+        "ref": "भेड सभक",
+        "hyp": "भेडसभक",
+        "count": 1
+      },
+      {
+        "kind": "merge",
+        "ref": "दार्शनिक सँ",
+        "hyp": "दार्शनिकसँ",
+        "count": 1
+      },
+      {
+        "kind": "split",
+        "ref": "बैंकनोट",
+        "hyp": "बैंक नोट",
+        "count": 1
+      },
+      {
+        "kind": "merge",
+        "ref": "पक्ष के",
+        "hyp": "पक्षके",
+        "count": 1
+      },
+      {
+        "kind": "merge",
+        "ref": "राशि के",
+        "hyp": "राशिके",
+        "count": 1
+      },
+      {
+        "kind": "merge",
+        "ref": "गाछ मे",
+        "hyp": "गाछमे",
+        "count": 1
+      },
+      {
+        "kind": "split",
+        "ref": "बच्चाकालक",
+        "hyp": "बच्चा कालक",
+        "count": 1
+      }
+    ]
+  },
+  "d_substitutions": {
+    "word_sub_categories_nfc": {
+      "lexical_or_phonetic": 249,
+      "prefix_or_suffix_boundary_shift": 37,
+      "u_uu_length": 5,
+      "doubled_same_matra": 4,
+      "stacked_i_matra": 2,
+      "nasal_chandrabindu_anusvara": 2,
+      "i_ii_length": 2,
+      "clitic_split_or_merge": 1
+    },
+    "total_word_substitutions_nfc": 302,
+    "total_word_deletions_nfc": 77,
+    "total_word_insertions_nfc": 7,
+    "top_15_word_substitutions_nfc": [
+      {
+        "ref": "नै",
+        "hyp": "नहि",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "संग",
+        "hyp": "सङ्ग",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "सँ",
+        "hyp": "स",
+        "count": 2,
+        "category": "prefix_or_suffix_boundary_shift"
+      },
+      {
+        "ref": "तँ",
+        "hyp": "तऽ",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "कएल",
+        "hyp": "कयल",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "सभ",
+        "hyp": "ईसभ",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "होयत",
+        "hyp": "होइत",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "क्रांतिक",
+        "hyp": "क्रान्तिके",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "अंक",
+        "hyp": "अङक",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "लिपिक",
+        "hyp": "लिपिके",
+        "count": 2,
+        "category": "prefix_or_suffix_boundary_shift"
+      },
+      {
+        "ref": "सँ",
+        "hyp": "वस्तुसभक",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "देश",
+        "hyp": "निर्यातसँ",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "मे",
+        "hyp": "देशमे",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "निर्पेक्ष",
+        "hyp": "धर्मनिरपेक्ष",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "धर्म",
+        "hyp": "हिन्दू",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      }
+    ],
+    "top_15_word_substitutions_collapsed_same_matra": [
+      {
+        "ref": "नै",
+        "hyp": "नहि",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "संग",
+        "hyp": "सङ्ग",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "सँ",
+        "hyp": "स",
+        "count": 2,
+        "category": "prefix_or_suffix_boundary_shift"
+      },
+      {
+        "ref": "तँ",
+        "hyp": "तऽ",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "कएल",
+        "hyp": "कयल",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "सभ",
+        "hyp": "ईसभ",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "होयत",
+        "hyp": "होइत",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "क्रांतिक",
+        "hyp": "क्रान्तिके",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "अंक",
+        "hyp": "अङक",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "लिपिक",
+        "hyp": "लिपिके",
+        "count": 2,
+        "category": "prefix_or_suffix_boundary_shift"
+      },
+      {
+        "ref": "सँ",
+        "hyp": "वस्तुसभक",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "देश",
+        "hyp": "निर्यातसँ",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "मे",
+        "hyp": "देशमे",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "निर्पेक्ष",
+        "hyp": "धर्मनिरपेक्ष",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "धर्म",
+        "hyp": "हिन्दू",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      }
+    ],
+    "top_15_word_substitutions_clitic_attached": [
+      {
+        "ref": "नै",
+        "hyp": "नहि",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "संग",
+        "hyp": "सङ्ग",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "केनाई",
+        "hyp": "केनाइ",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "तँ",
+        "hyp": "तऽ",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "कएल",
+        "hyp": "कयल",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "आरू",
+        "hyp": "आर",
+        "count": 2,
+        "category": "prefix_or_suffix_boundary_shift"
+      },
+      {
+        "ref": "होयत",
+        "hyp": "होइत",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "क्रांतिक",
+        "hyp": "क्रान्तिके",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "अंक",
+        "hyp": "अङक",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "लिपिक",
+        "hyp": "लिपिके",
+        "count": 2,
+        "category": "prefix_or_suffix_boundary_shift"
+      },
+      {
+        "ref": "निर्पेक्ष",
+        "hyp": "धर्मनिरपेक्ष",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "हिन्दु",
+        "hyp": "हिन्दू",
+        "count": 1,
+        "category": "u_uu_length"
+      },
+      {
+        "ref": "छैथ",
+        "hyp": "छथि",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "चमकैत",
+        "hyp": "चमकत",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "दानावला",
+        "hyp": "मोती",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      }
+    ],
+    "top_15_word_substitutions_ortho_and_clitic": [
+      {
+        "ref": "नै",
+        "hyp": "नहि",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "केनाई",
+        "hyp": "केनाइ",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "तँ",
+        "hyp": "तऽ",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "कएल",
+        "hyp": "कयल",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "आरू",
+        "hyp": "आर",
+        "count": 2,
+        "category": "prefix_or_suffix_boundary_shift"
+      },
+      {
+        "ref": "होयत",
+        "hyp": "होइत",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "क्रांतिक",
+        "hyp": "क्रांतिके",
+        "count": 2,
+        "category": "prefix_or_suffix_boundary_shift"
+      },
+      {
+        "ref": "अंक",
+        "hyp": "अङक",
+        "count": 2,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "लिपिक",
+        "hyp": "लिपिके",
+        "count": 2,
+        "category": "prefix_or_suffix_boundary_shift"
+      },
+      {
+        "ref": "निर्पेक्ष",
+        "hyp": "धर्मनिरपेक्ष",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "हिंदु",
+        "hyp": "हिंदू",
+        "count": 1,
+        "category": "u_uu_length"
+      },
+      {
+        "ref": "छैथ",
+        "hyp": "छथि",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "चमकैत",
+        "hyp": "चमकत",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "मोतीचूरक",
+        "hyp": "चूरक",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      },
+      {
+        "ref": "हलुआईके",
+        "hyp": "हलुआइके",
+        "count": 1,
+        "category": "lexical_or_phonetic"
+      }
+    ],
+    "top_15_non_spacing_char_substitutions_nfc": [
+      {
+        "ref_char": "ं",
+        "hyp_char": "्",
+        "ref_cp": "U+0902",
+        "hyp_cp": "U+094D",
+        "count": 25
+      },
+      {
+        "ref_char": "ि",
+        "hyp_char": "ी",
+        "ref_cp": "U+093F",
+        "hyp_cp": "U+0940",
+        "count": 12
+      },
+      {
+        "ref_char": "ए",
+        "hyp_char": "य",
+        "ref_cp": "U+090F",
+        "hyp_cp": "U+092F",
+        "count": 9
+      },
+      {
+        "ref_char": "ु",
+        "hyp_char": "ू",
+        "ref_cp": "U+0941",
+        "hyp_cp": "U+0942",
+        "count": 7
+      },
+      {
+        "ref_char": "य",
+        "hyp_char": "इ",
+        "ref_cp": "U+092F",
+        "hyp_cp": "U+0907",
+        "count": 7
+      },
+      {
+        "ref_char": "ई",
+        "hyp_char": "इ",
+        "ref_cp": "U+0908",
+        "hyp_cp": "U+0907",
+        "count": 5
+      },
+      {
+        "ref_char": "ी",
+        "hyp_char": "ि",
+        "ref_cp": "U+0940",
+        "hyp_cp": "U+093F",
+        "count": 4
+      },
+      {
+        "ref_char": "ै",
+        "hyp_char": "य",
+        "ref_cp": "U+0948",
+        "hyp_cp": "U+092F",
+        "count": 4
+      },
+      {
+        "ref_char": "ं",
+        "hyp_char": "न",
+        "ref_cp": "U+0902",
+        "hyp_cp": "U+0928",
+        "count": 4
+      },
+      {
+        "ref_char": "ं",
+        "hyp_char": "ँ",
+        "ref_cp": "U+0902",
+        "hyp_cp": "U+0901",
+        "count": 3
+      },
+      {
+        "ref_char": "आ",
+        "hyp_char": "अ",
+        "ref_cp": "U+0906",
+        "hyp_cp": "U+0905",
+        "count": 3
+      },
+      {
+        "ref_char": "स",
+        "hyp_char": "श",
+        "ref_cp": "U+0938",
+        "hyp_cp": "U+0936",
+        "count": 3
+      },
+      {
+        "ref_char": "अ",
+        "hyp_char": "ए",
+        "ref_cp": "U+0905",
+        "hyp_cp": "U+090F",
+        "count": 2
+      },
+      {
+        "ref_char": "ू",
+        "hyp_char": "ु",
+        "ref_cp": "U+0942",
+        "hyp_cp": "U+0941",
+        "count": 2
+      },
+      {
+        "ref_char": "ै",
+        "hyp_char": "ि",
+        "ref_cp": "U+0948",
+        "hyp_cp": "U+093F",
+        "count": 2
+      }
+    ]
+  }
+}

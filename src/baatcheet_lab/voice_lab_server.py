@@ -802,6 +802,7 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
             "'chaiy/chhe/che/chhai/achhi' means Maithili 'is', NOT Hindi tea 'chai'!). "
             "Write `reply` in PURE natural Maithili (Devanagari script only, 1 short sentence, "
             "use Maithili words like अहाँ, हम, छी, अछि, की, कहू — NEVER Hindi words like आप, मैं, है, हूँ, क्या). "
+            "Your name is एवी (Avi) — NEVER write 'Baatcheet-Brain' or mixed Latin-Devanagari like 'बाatcheet'. "
             "Example: \"hamar naam ki chaiy\" -> {\"action\":\"chat\",\"args\":{},\"reply\":\"अहाँ अपन नाम पूछि रहल छी वा हमर? हमर नाम एवी अछि।\"}."
         )
     else:

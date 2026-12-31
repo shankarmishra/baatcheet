@@ -1,27 +1,27 @@
 {
   "dataset": "brain_sft_v7.jsonl",
-  "total_rows": 1689,
+  "total_rows": 1670,
   "wake_word": "Hey Avi",
   "buckets": {
-    "negation_disambiguation": 224,
-    "maithili_assistant": 85,
-    "safety_refusals": 77,
-    "device_live_cmds": 109,
-    "maithili_chat": 125,
-    "ask_chat": 200,
     "noisy_stt": 500,
-    "clean_human": 200,
-    "lang_autoswitch": 48,
-    "hostile": 100,
+    "safety_refusals": 77,
+    "negation_disambiguation": 205,
     "maithili_roman": 10,
+    "device_live_cmds": 109,
+    "hostile": 100,
+    "lang_autoswitch": 48,
+    "maithili_assistant": 85,
+    "clean_human": 200,
+    "ask_chat": 200,
+    "maithili_chat": 125,
     "screen_actions": 11
   },
   "langs": {
+    "hi-en": 672,
     "en": 568,
-    "mai": 236,
-    "hi-en": 677,
-    "hi": 208
+    "hi": 194,
+    "mai": 236
   },
   "risk_leaks": 0,
-  "generated_at": "2026-12-31T13:03:27.863324+00:00"
+  "generated_at": "2026-12-31T13:31:15.691242+00:00"
 }

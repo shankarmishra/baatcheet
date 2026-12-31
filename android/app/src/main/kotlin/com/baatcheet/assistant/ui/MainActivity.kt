@@ -1129,7 +1129,8 @@ class MainActivity : AppCompatActivity() {
         val ui = controller.handleCommand(
             rawText = rawText,
             source = source,
-            deviceState = readDeviceState()
+            deviceState = readDeviceState(),
+            speakFallback = false
         )
         Log.i("BaatcheetAct", "w01 action=${ui.lastCard?.action} proof=${ui.proofStatus} msg='${ui.displayMessage}'")
         val isFallbackMiss = ui.lastCard?.action == ActionId.UNSUPPORTED ||

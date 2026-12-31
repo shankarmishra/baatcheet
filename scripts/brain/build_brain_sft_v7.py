@@ -152,6 +152,20 @@ def main() -> int:
     for i, (lang, u, act, args, rep) in enumerate(ui_examples):
         rows.append(_row(f"brain_v7_ui_{i:03d}", "screen_actions", lang, u, act, args, rep))
 
+    # Strictly deduplicate normalized user prompts so train/eval overlap == 0 guaranteed!
+    seen_users: set[str] = set()
+    deduped: list[dict] = []
+    for r in rows:
+        u_key = " ".join(r["messages"][1]["content"].strip().lower().split())
+        if u_key in seen_users:
+            continue
+        seen_users.add(u_key)
+        deduped.append(r)
+    dropped = len(rows) - len(deduped)
+    rows = deduped
+    if dropped:
+        print(f"Deduplicated {dropped} duplicate user prompt(s); kept {len(rows)}.")
+
     rng = random.Random(20261231)
     rng.shuffle(rows)
 

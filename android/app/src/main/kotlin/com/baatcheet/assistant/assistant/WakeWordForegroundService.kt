@@ -336,7 +336,7 @@ class WakeWordForegroundService : Service() {
             val guardLabel = if (ttsSpeaking) " · TTS guard $thr" else ""
             return when (state) {
                 WakeServiceState.LISTENING -> WakeNotificationSpec(
-                    title = "Hey Mitter ready",
+                    title = "Hey Avi ready",
                     text = "On-device RAM-only standby (16 kHz)$guardLabel",
                     primaryActionLabel = "Pause",
                     primaryActionIntent = ACTION_PAUSE,
@@ -345,7 +345,7 @@ class WakeWordForegroundService : Service() {
                     isOngoing = true
                 )
                 WakeServiceState.PAUSED -> WakeNotificationSpec(
-                    title = "Hey Mitter paused",
+                    title = "Hey Avi paused",
                     text = "Microphone standby paused",
                     primaryActionLabel = "Resume",
                     primaryActionIntent = ACTION_RESUME,
@@ -354,7 +354,7 @@ class WakeWordForegroundService : Service() {
                     isOngoing = true
                 )
                 WakeServiceState.STANDBY_ENGINE_UNAVAILABLE -> WakeNotificationSpec(
-                    title = "Hey Mitter standby",
+                    title = "Hey Avi standby",
                     text = "$STATUS_ENGINE_NOT_BUNDLED — tap Pause or Stop anytime$guardLabel",
                     primaryActionLabel = "Pause",
                     primaryActionIntent = ACTION_PAUSE,
@@ -363,7 +363,7 @@ class WakeWordForegroundService : Service() {
                     isOngoing = true
                 )
                 WakeServiceState.STARTING -> WakeNotificationSpec(
-                    title = "Hey Mitter ready",
+                    title = "Hey Avi ready",
                     text = "Starting on-device standby…",
                     primaryActionLabel = "Pause",
                     primaryActionIntent = ACTION_PAUSE,
@@ -372,7 +372,7 @@ class WakeWordForegroundService : Service() {
                     isOngoing = true
                 )
                 WakeServiceState.ERROR -> WakeNotificationSpec(
-                    title = "Hey Mitter paused",
+                    title = "Hey Avi paused",
                     text = "Microphone permission or audio unavailable",
                     primaryActionLabel = "Resume",
                     primaryActionIntent = ACTION_RESUME,
@@ -381,7 +381,7 @@ class WakeWordForegroundService : Service() {
                     isOngoing = false
                 )
                 WakeServiceState.STOPPED -> WakeNotificationSpec(
-                    title = "Hey Mitter stopped",
+                    title = "Hey Avi stopped",
                     text = "Standby is off",
                     primaryActionLabel = "Resume",
                     primaryActionIntent = ACTION_RESUME,

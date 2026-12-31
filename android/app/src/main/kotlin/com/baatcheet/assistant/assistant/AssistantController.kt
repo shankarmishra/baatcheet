@@ -70,7 +70,8 @@ class AssistantController(
         rawText: String,
         source: Source = Source.USER_VOICE,
         deviceState: DeviceState = DeviceState(locked = false),
-        untrustedScreenSnippets: List<String> = emptyList()
+        untrustedScreenSnippets: List<String> = emptyList(),
+        speakFallback: Boolean = true
     ): AssistantUiState {
         val cleanTranscript = rawText.trim().takeIf { it.isNotEmpty() }
         val requestId = requestIdGen()
@@ -160,7 +161,8 @@ class AssistantController(
             deviceState = deviceState,
             untrustedScreenSnippets = untrustedScreenSnippets,
             clarifyQuestion = routed.clarifyQuestion,
-            preferredReply = null
+            preferredReply = null,
+            speakFallback = speakFallback
         )
     }
 
@@ -186,7 +188,8 @@ class AssistantController(
             deviceState = deviceState,
             untrustedScreenSnippets = untrustedScreenSnippets,
             clarifyQuestion = null,
-            preferredReply = preferredReply
+            preferredReply = preferredReply,
+            speakFallback = true
         )
     }
 
@@ -197,7 +200,8 @@ class AssistantController(
         deviceState: DeviceState,
         untrustedScreenSnippets: List<String>,
         clarifyQuestion: String?,
-        preferredReply: String?
+        preferredReply: String?,
+        speakFallback: Boolean = true
     ): AssistantUiState {
         // Stop words first -> preemptive cancel.
         if (card.action == ActionId.STOP_CANCEL) {
@@ -252,7 +256,8 @@ class AssistantController(
         if (clarifyQuestion != null || card.action == ActionId.ASK_USER || card.action == ActionId.UNSUPPORTED) {
             val msg = toLocalizedClarifyPrompt(cleanTranscript, card, clarifyQuestion)
             stateMachine.onDecision(requestId, card, decision, clarifyQuestion = msg)
-            val spoken = speakSafely(msg)
+            val isHardNegation = card.args["reason"] == "negation"
+            val spoken = if (speakFallback || isHardNegation) speakSafely(msg) else false
             stateMachine.onSpeakingFinished(requestId)
             currentUiState = AssistantUiState(
                 machineState = AssistantState.IDLE,

@@ -14,6 +14,12 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 19:05 IST`:** **Phone Live Verified (`hamar naam ki chaiy` + Dialer) + Kaggle `Brain v7` V2 (`GPU T4 x2`, `1,670` clean rows) Running!**
+  1. **Live Phone Proof on `Infinix X693` (`com.baatcheet.assistant.power`):**
+     - **`"hamar naam ki chaiy"`** → **`"अहाँ अपन नाम पूछि रहल छी वा हमर? हमर नाम एवी अछि।"`** — pure Maithili Devanagari (`एवी`, zero mixed Latin!), **`syspin-maithili-30hr-vits`** (`lang=mai`, `fallback=false`, `213,892 bytes`), zero `"समझ नहीं आया"` spoken before reply!
+     - **`"mujhe call karna hai"`** → **`"डायलर खोल दिया है — अब नंबर या नाम बोलो"`** — **`com.google.android.dialer/.extensions.GoogleDialtactsActivity` OPENED live**, **`kokoro-82m-onnx-cleanroom`** (`lang=hi`, `fallback=false`, `190,844 bytes`)!
+  2. **Final Polish Cleanup:** Replaced last 9 `"Hey Mitter"` strings with `"Hey Avi"`, prevented `"समझ नहीं आया"` flash/speech while Brain replies (`speakFallback=false`), tightened Maithili prompt (`एवी`). Verified: **`46/46` pytest** + **Android `:app:testPowerDebugUnitTest` PASS (`GRADLE_EXIT=0`)**.
+  3. **Kaggle `GPU T4 x2` — `Brain v7` V2 Launched:** V1 failed (`57.6s`) on `AssertionError: 2 overlapping user prompts!`. Fixed `build_brain_sft_v7.py` (deduplicated `19` dupes → **`1,670` clean rows, `negation_disambiguation=205`, `mai=236`, `0` leaks, `0` overlap**), uploaded rebuilt `baatcheet_brain_kaggle_v7.ipynb`, and committed **`Version #2 with GPU T4 x2`** (`Save & Run All`).
 - **`2026-12-31 18:48 IST`:** **ALL Pending Execution Complete! (`400/400` pytest + Offline ONNX Wake APK + `96.4%` Live 4-Lang Score + Kaggle `Brain v7` `GPU T4 x2`!)**
   1. **Live 28-Prompt 4-Language E2E Audit (`HI · Hinglish · EN · Maithili`, `reports/MULTILANG_LIVE_E2E_REPORT.md`):**
      - **Action Accuracy:** `67.9%` → **`96.4%` (`27/28` — `HI 7/7`, `Hinglish 7/7`, `EN 7/7`, `MAI 6/7`!)**

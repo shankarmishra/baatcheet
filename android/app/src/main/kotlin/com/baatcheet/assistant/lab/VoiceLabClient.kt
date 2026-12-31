@@ -20,7 +20,7 @@ data class ModelCardSnapshot(
 
 data class ModelsSnapshot(
     val connected: Boolean,
-    val wakeWord: String = "Hey Mitter",
+    val wakeWord: String = "Hey Avi",
     val ttsRatingsCount: Int = 0,
     val ttsDpoTarget: Int = 200,
     val benchmarkClips: Int = 0,
@@ -462,7 +462,7 @@ class VoiceLabClient {
             val ttsSpeaking = jsonBooleanField(trimmed, "tts_speaking") ?: ttsSpeakingFallback
             val threshold = jsonDoubleField(trimmed, "threshold") ?: effectiveWakeThreshold(ttsSpeaking)
             val detected = jsonBooleanField(trimmed, "detected") ?: (probability >= threshold)
-            val phrase = jsonStringField(trimmed, "phrase") ?: "Hey Mitter"
+            val phrase = jsonStringField(trimmed, "phrase") ?: "Hey Avi"
             val inferMs = jsonDoubleField(trimmed, "infer_ms") ?: 0.0
             val model = jsonStringField(trimmed, "model") ?: WAKE_MODEL_ID
             return WakeScoreResult(
@@ -503,7 +503,7 @@ class VoiceLabClient {
             }
             ModelsSnapshot(
                 connected = true,
-                wakeWord = json.optString("wake_word", "Hey Mitter"),
+                wakeWord = json.optString("wake_word", "Hey Avi"),
                 ttsRatingsCount = json.optInt("tts_ratings_count", 0),
                 ttsDpoTarget = json.optInt("tts_dpo_round_target", 200),
                 benchmarkClips = json.optInt("benchmark_clips", 0),

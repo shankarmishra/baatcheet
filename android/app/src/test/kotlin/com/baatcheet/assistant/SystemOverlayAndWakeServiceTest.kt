@@ -136,7 +136,7 @@ class SystemOverlayAndWakeServiceTest {
         // Pause and resume back to unavailable when engine still missing
         assertEquals(WakeServiceState.PAUSED, sm.onPauseRequested())
         val pausedNotif = WakeWordForegroundService.buildNotificationSpec(sm.state, ttsSpeaking = false)
-        assertEquals("Hey Mitter paused", pausedNotif.title)
+        assertEquals("Hey Avi paused", pausedNotif.title)
         assertEquals("Resume", pausedNotif.primaryActionLabel)
         assertEquals(WakeWordForegroundService.ACTION_RESUME, pausedNotif.primaryActionIntent)
 
@@ -146,7 +146,7 @@ class SystemOverlayAndWakeServiceTest {
         assertEquals(WakeServiceState.PAUSED, sm.onPauseRequested())
         assertEquals(WakeServiceState.LISTENING, sm.onResumeRequested(engineAvailable = true))
         val listeningNotif = WakeWordForegroundService.buildNotificationSpec(sm.state, ttsSpeaking = true)
-        assertEquals("Hey Mitter ready", listeningNotif.title)
+        assertEquals("Hey Avi ready", listeningNotif.title)
         assertTrue(listeningNotif.text.contains("0.78"))
         assertEquals("Pause", listeningNotif.primaryActionLabel)
 

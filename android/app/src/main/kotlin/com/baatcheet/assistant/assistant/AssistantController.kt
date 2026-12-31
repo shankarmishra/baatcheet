@@ -14,6 +14,7 @@ import com.baatcheet.assistant.core.model.DeviceState
 import com.baatcheet.assistant.core.model.ErrorCode
 import com.baatcheet.assistant.core.model.Source
 import com.baatcheet.assistant.core.policy.TrustFirewall
+import com.baatcheet.assistant.core.router.SpokenDigitParser
 import com.baatcheet.assistant.core.router.W01CommandRouter
 import com.baatcheet.assistant.core.state.AssistantState
 import com.baatcheet.assistant.core.state.ConversationStateMachine
@@ -51,8 +52,19 @@ class AssistantController(
     private val requestIdGen: () -> String = { UUID.randomUUID().toString() }
 ) {
     private var currentUiState = AssistantUiState(machineState = AssistantState.IDLE)
+    private var pendingCallSlotExpiresAtMs: Long = 0L
+
+    companion object {
+        private const val CALL_SLOT_TTL_MS = 25_000L
+        private val AFFIRMATIVE_CONFIRM_RE = Regex(
+            """^\s*(?:haan|ha|han|yes|yep|yeah|ok|okay|kar\s*do|laga\s*do|call\s*karo|हाँ|हा|जी|कर\s*दो|लगा\s*दो)\s*[।!.]*\s*$""",
+            RegexOption.IGNORE_CASE
+        )
+    }
 
     fun uiState(): AssistantUiState = currentUiState
+
+    fun isAwaitingCallSlot(): Boolean = clockMs() < pendingCallSlotExpiresAtMs
 
     fun handleCommand(
         rawText: String,
@@ -62,10 +74,84 @@ class AssistantController(
     ): AssistantUiState {
         val cleanTranscript = rawText.trim().takeIf { it.isNotEmpty() }
         val requestId = requestIdGen()
+
+        // 2-turn approval for pending Risk 2 CALL_CONTACT confirmation ("Haan" / "Yes" / "Call karo")
+        if (currentUiState.awaitingApproval && !currentUiState.awaitingTouchOnly &&
+            currentUiState.lastCard?.action == ActionId.CALL_CONTACT &&
+            cleanTranscript != null && AFFIRMATIVE_CONFIRM_RE.matches(cleanTranscript)
+        ) {
+            val fp = currentUiState.pendingFingerprint.orEmpty()
+            return approvePending(source, fp, directCallConfirmed = true)
+        }
+
+        // 2-turn Calling slot fill: user previously said "mujhe call karna hai" / "dialer kholo".
+        if (cleanTranscript != null && isAwaitingCallSlot()) {
+            val lowered = cleanTranscript.lowercase()
+            if (lowered.contains("cancel") || lowered.contains("stop") || lowered.contains("mat") ||
+                lowered.contains("ruko") || lowered.contains("बंद") || lowered.contains("रुक")
+            ) {
+                pendingCallSlotExpiresAtMs = 0L
+                return cancelActive()
+            }
+            val parsedDigits = SpokenDigitParser.parse(cleanTranscript)
+            if (parsedDigits != null) {
+                pendingCallSlotExpiresAtMs = 0L
+                stateMachine.enterDecidingDirect(requestId)
+                val card = ActionCard(
+                    id = requestId,
+                    action = ActionId.CALL_CONTACT,
+                    args = mapOf(
+                        "phone" to parsedDigits,
+                        "to" to parsedDigits,
+                        "mode" to "dial_number"
+                    ),
+                    source = source,
+                    confidence = 0.96f
+                )
+                return processActionCard(
+                    requestId = requestId,
+                    card = card,
+                    cleanTranscript = cleanTranscript,
+                    deviceState = deviceState,
+                    untrustedScreenSnippets = untrustedScreenSnippets,
+                    clarifyQuestion = null,
+                    preferredReply = null
+                )
+            }
+            // Fall through if user spoke a contact name or completely different command.
+            pendingCallSlotExpiresAtMs = 0L
+        }
+
         stateMachine.enterDecidingDirect(requestId)
 
         val routed = router.route(rawText, source)
         val card = routed.card
+
+        // Open empty dialer safely right away and wait 25s for spoken phone number!
+        if (card.action == ActionId.CALL_CONTACT && card.args["mode"] == "open_dialer") {
+            pendingCallSlotExpiresAtMs = clockMs() + CALL_SLOT_TTL_MS
+            val outcome = executor.execute(card)
+            val hi = isHindiOrHinglish(cleanTranscript)
+            val msg = if (outcome.verification.status != ProofStatus.NOT_DONE) {
+                if (hi) "डायलर खोल दिया है — अब नंबर या नाम बोलो" else "Opened dialer — say the number or contact name"
+            } else {
+                localizeText(cleanTranscript, outcome.verification.userMessage)
+            }
+            val spoken = speakSafely(msg)
+            stateMachine.onSpeakingFinished(requestId)
+            currentUiState = AssistantUiState(
+                machineState = AssistantState.IDLE,
+                lastCard = card,
+                lastRiskLevel = 1,
+                lastDecision = Decision.Allow,
+                proofStatus = outcome.verification.status,
+                displayMessage = msg,
+                lastTranscript = cleanTranscript,
+                ttsSpoken = spoken,
+                undoAvailable = undoLedger.size() > 0
+            )
+            return currentUiState
+        }
 
         return processActionCard(
             requestId = requestId,
@@ -277,10 +363,14 @@ class AssistantController(
         }
     }
 
-    fun approvePending(approvalSource: Source, approvedFingerprint: String): AssistantUiState {
+    fun approvePending(
+        approvalSource: Source,
+        approvedFingerprint: String,
+        directCallConfirmed: Boolean = false
+    ): AssistantUiState {
         val snap = stateMachine.current()
         val requestId = snap.activeRequestId ?: return currentUiState
-        val card = snap.pendingCard ?: return currentUiState
+        val baseCard = snap.pendingCard ?: return currentUiState
         val ok = stateMachine.onApproval(requestId, approvalSource, approvedFingerprint)
         if (!ok) {
             val msg = "Confirmation didn't match. Please try again."
@@ -296,16 +386,22 @@ class AssistantController(
             )
             return currentUiState
         }
+        val execCard = if (directCallConfirmed && baseCard.action == ActionId.CALL_CONTACT) {
+            baseCard.copy(args = baseCard.args + ("confirmed_direct_call" to "true"))
+        } else {
+            baseCard
+        }
         return executeVerified(
             requestId = requestId,
-            card = card,
-            risk = TrustFirewall.RISK_TABLE[card.action],
+            card = execCard,
+            risk = TrustFirewall.RISK_TABLE[execCard.action],
             decision = snap.pendingDecision ?: Decision.Allow,
             transcript = currentUiState.lastTranscript
         )
     }
 
     fun cancelActive(): AssistantUiState {
+        pendingCallSlotExpiresAtMs = 0L
         val snap = stateMachine.cancel { ttsEngine?.stop() }
         currentUiState = currentUiState.copy(
             machineState = snap.state,

@@ -229,6 +229,29 @@ class TestBrainAct:
         assert res_read["action"] == "camera_read"
         assert res_read["args"]["question"] == "camera kholo aur batao kya likha hai"
 
+    @pytest.mark.parametrize(
+        ("utterance", "expected"),
+        [
+            ("98765 43210 pe call karo", "9876543210"),
+            ("+91 98765-43210 dial karo", "+919876543210"),
+            ("call double nine eight seven six five four three two one", "9987654321"),
+            ("नौ आठ सात छह पाँच चार तीन दो एक शून्य पर कॉल करो", "9876543210"),
+            ("5 minute timer lagao", None),
+            ("subah 6 baje alarm", None),
+            ("call karo", None),
+        ],
+    )
+    def test_extract_spoken_phone_number(self, utterance: str, expected: str | None) -> None:
+        assert vls.extract_spoken_phone_number(utterance) == expected
+
+    def test_call_backfill_sets_open_dialer_when_no_target(self) -> None:
+        assert vls._backfill_action_args("call", {}, "mujhe call karna hai") == {
+            "mode": "open_dialer"
+        }
+        filled = vls._backfill_action_args("call", {}, "98765 43210 pe call karo")
+        assert filled["phone"] == "9876543210"
+        assert filled["to"] == "9876543210"
+
 
 class TestVisionReadImage:
     def test_validation_errors(self) -> None:

@@ -308,4 +308,40 @@ class DynamicAppsAndVisionClientTest {
         assertEquals("gemma3:4b-vision-fallback", r2.engineUsed)
         assertEquals("Total: 240", r2.reply)
     }
+
+    @Test
+    fun `two-turn calling flow opens dialer then confirms spoken digits`() {
+        val executedCards = mutableListOf<ActionCard>()
+        val exec = object : ActionExecutor {
+            override fun execute(card: ActionCard): ExecutionOutcome {
+                executedCards.add(card)
+                return ExecutionOutcome(
+                    attempt = AttemptResult.Executed("ok"),
+                    verification = VerificationReport(ProofStatus.UNKNOWN, "Opened dialer with ${card.args["phone"].orEmpty()}"),
+                    reversible = false
+                )
+            }
+            override fun undo(card: ActionCard, previousValue: String?) = UndoResult.NotPossible("none")
+        }
+        val ctrl = AssistantController(W01CommandRouter(), exec, ttsEngine = null)
+
+        // Turn 1: bare call opens empty dialer and sets 25s slot
+        val t1 = ctrl.handleCommand("mujhe call karna hai", Source.USER_VOICE)
+        assertEquals(ProofStatus.UNKNOWN, t1.proofStatus)
+        assertEquals("open_dialer", executedCards.last().args["mode"])
+        assertTrue(ctrl.isAwaitingCallSlot())
+
+        // Turn 2: spoken digits trigger Risk 2 confirmation (NEVER silent auto-dial!)
+        val t2 = ctrl.handleCommand("नौ आठ सात छह पाँच चार तीन दो एक शून्य", Source.USER_VOICE)
+        assertTrue(t2.awaitingApproval)
+        assertEquals("9876543210", t2.lastCard?.args?.get("phone"))
+        assertEquals(1, executedCards.size)
+
+        // Turn 3: user says "Haan" -> confirmed_direct_call passed to executor
+        val t3 = ctrl.handleCommand("haan", Source.USER_VOICE)
+        assertFalse(t3.awaitingApproval)
+        assertEquals(2, executedCards.size)
+        assertEquals("9876543210", executedCards.last().args["phone"])
+        assertEquals("true", executedCards.last().args["confirmed_direct_call"])
+    }
 }

@@ -1,4 +1,4 @@
-"""Canonical M7 wake-word spec for 'Hey Mitter' (openWakeWord Apache-2.0 code, private weights)."""
+"""Canonical M7 wake-word spec for 'Hey Avi' (openWakeWord Apache-2.0 code, private weights)."""
 
 from __future__ import annotations
 
@@ -7,11 +7,11 @@ from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class WakeWordSpec:
-    model_name: str = "baatcheet_wake_hey_mitter"
-    phrase: str = "Hey Mitter"
-    phrase_devanagari: str = "हे मिटर"
-    phonetic_aliases: tuple[str, ...] = ("Hey Miter", "Hey Mitar", "Hey Mitra", "हे मित्र")
-    syllable_count: int = 3  # Hey-Mit-ter (meets PDF 3+ syllable rule)
+    model_name: str = "baatcheet_wake_hey_avi"
+    phrase: str = "Hey Avi"
+    phrase_devanagari: str = "हे एवी"
+    phonetic_aliases: tuple[str, ...] = ("Hey Avy", "Hey Avee", "Hey Abi", "हे अवि", "हे ऐवी")
+    syllable_count: int = 3  # Hey-A-vi (meets PDF 3+ syllable rule)
     sample_rate_hz: int = 16_000
     bit_depth: int = 16
     frame_ms: int = 80
@@ -27,20 +27,20 @@ class WakeWordSpec:
     use_pretrained_noncommercial_models: bool = False
     hard_negatives: tuple[str, ...] = field(
         default_factory=lambda: (
-            "hey mister",
-            "hey master",
-            "hey mother",
-            "hey matter",
-            "hey better",
-            "hey letter",
-            "hey water",
-            "hey buddy",
-            "hey bhai",
-            "suno yaar",
-            "meter reading",
-            "twitter",
-            "filter",
-            "baatcheet",
+            "hey abhi",
+            "hey aavi",
+            "hey heavy",
+            "hey army",
+            "hey baby",
+            "hey ali",
+            "hey ravi",
+            "hey kavi",
+            "hey siri",
+            "hey amit",
+            "abhi aao",
+            "aaj bahut",
+            "aviator",
+            "avoid",
         )
     )
 

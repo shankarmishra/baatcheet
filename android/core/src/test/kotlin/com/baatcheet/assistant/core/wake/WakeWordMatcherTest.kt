@@ -10,18 +10,18 @@ class WakeWordMatcherTest {
     @Test
     fun matchesWakeOnlyVariants() {
         val wakeSamples = listOf(
-            "Hey Mitter",
-            "hey mitter!",
-            "Hey Miter",
-            "Hey Mitar",
-            "Hey Mitra",
-            "हे मिटर",
-            "हे मित्र",
-            "Oye Mitter",
-            "Suno Mitter",
-            "heymitter",
-            "emitra",
-            "emitter"
+            "Hey Avi",
+            "hey avi!",
+            "Hey Avy",
+            "Hey Avee",
+            "Hey Abi",
+            "हे एवी",
+            "हे अवि",
+            "हे ऐवी",
+            "Oye Avi",
+            "Suno Avi",
+            "heyavi",
+            "एवी"
         )
         for (sample in wakeSamples) {
             val res = matcher.match(sample)
@@ -31,15 +31,15 @@ class WakeWordMatcherTest {
 
     @Test
     fun extractsSingleBreathCommands() {
-        val r1 = matcher.match("Hey Mitter, torch on karo")
+        val r1 = matcher.match("Hey Avi, torch on karo")
         assertIs<WakeMatch.WakeWithCommand>(r1)
         assertEquals("torch on karo", r1.commandText)
 
-        val r2 = matcher.match("hey mitra 6 baje ka alarm laga do")
+        val r2 = matcher.match("hey avee 6 baje ka alarm laga do")
         assertIs<WakeMatch.WakeWithCommand>(r2)
         assertEquals("6 baje ka alarm laga do", r2.commandText)
 
-        val r3 = matcher.match("हे मित्र, आज मौसम कैसा है")
+        val r3 = matcher.match("हे एवी, आज मौसम कैसा है")
         assertIs<WakeMatch.WakeWithCommand>(r3)
         assertEquals("आज मौसम कैसा है", r3.commandText)
     }
@@ -48,14 +48,19 @@ class WakeWordMatcherTest {
     fun rejectsHardNegativesAndMidSentenceMentions() {
         val negatives = listOf(
             "",
-            "hello mister how are you",
-            "hey master",
-            "hey mother",
-            "hey matter",
-            "hey buddy open youtube",
+            "hey abhi",
+            "hey heavy",
+            "hey ravi",
+            "hey kavi",
+            "hey baby",
+            "hey army",
+            "hey ali",
+            "hey siri",
+            "hey amit",
+            "hey aviator",
+            "hey avoid",
             "suno yaar kal chalte hain",
-            "hamari baatcheet achhi thi",
-            "aaj maine hey mitter bola tha",
+            "aaj maine hey avi bola tha",
             "torch on karo"
         )
         for (sample in negatives) {

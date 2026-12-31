@@ -667,11 +667,51 @@ class W01CommandRouter(
             )
         }
 
-        // 14. Call Contact
-        if (Regex("""\b(?:call|phone\s+lagao|phone\s+karo|dial)\b""").containsMatchIn(norm)) {
+        // 14. Call Contact / Dialer / Spoken Phone Number (zero hardcode!)
+        val isDialerOnly = Regex(
+            """\b(?:dialer|calling\s+section|calling\s+screen|call\s+section|call\s+screen|call\s+app|dial\s+pad|dialpad|keypad)\b"""
+        ).containsMatchIn(norm)
+        val isCallIntent = Regex(
+            """\b(?:call|phone\s+lagao|phone\s+karo|phone\s+lagana|call\s+karna|call\s+lagao|dial)\b"""
+        ).containsMatchIn(norm)
+        if (isDialerOnly || isCallIntent) {
+            val spokenDigits = SpokenDigitParser.parse(rawInput)
+            if (spokenDigits != null) {
+                return RouteResult(
+                    card = ActionCard(
+                        id = idGenerator(),
+                        action = ActionId.CALL_CONTACT,
+                        args = mapOf(
+                            "phone" to spokenDigits,
+                            "to" to spokenDigits,
+                            "mode" to "dial_number"
+                        ),
+                        source = source,
+                        confidence = 0.96f
+                    ),
+                    normalizedText = norm
+                )
+            }
             val recipientHint = extractCallTarget(norm)
-            if (recipientHint.isEmpty() || recipientHint in setOf("use", "usse", "unhe", "him", "her")) {
-                return askResult(source, "Kisko call karna hai?", norm, 0.72f)
+            val bareTokens = setOf(
+                "use", "usse", "unhe", "him", "her", "mujhe", "mujhko", "mujhe",
+                "karna", "karni", "karne", "lagana", "lagani", "lagane",
+                "section", "screen", "dialer", "pad", "hai", "he", "hain",
+                "open", "kholo", "khol", "do", "de", "ek", "me", "i", "want", "to", "a", "the", "app"
+            )
+            val hintTokens = recipientHint.split(Regex("\\s+")).filter { it.isNotBlank() }
+            val isBareCall = isDialerOnly || hintTokens.isEmpty() || hintTokens.all { it in bareTokens }
+            if (isBareCall) {
+                return RouteResult(
+                    card = ActionCard(
+                        id = idGenerator(),
+                        action = ActionId.CALL_CONTACT,
+                        args = mapOf("mode" to "open_dialer"),
+                        source = source,
+                        confidence = 0.95f
+                    ),
+                    normalizedText = norm
+                )
             }
             return resolveContactAndBuild(
                 action = ActionId.CALL_CONTACT,

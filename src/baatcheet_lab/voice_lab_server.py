@@ -24,7 +24,7 @@ from baatcheet_tts import DEFAULT_SEED_PATH, normalize_for_tts
 from baatcheet_tts.indic_tiny import INDIC_VOICE_MAP, get_indic_tiny_tts
 from baatcheet_tts.kokoro_ipa import DEFAULT_VOICE as KOKORO_DEFAULT_VOICE, get_kokoro_tts
 from baatcheet_tts.syspin_maithili import SYSPIN_VOICE_MAP, get_syspin_maithili_tts
-from baatcheet_wake import get_wake_detector
+from baatcheet_wake import WAKE_WORD_SPEC, get_wake_detector
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -255,7 +255,7 @@ def build_models_summary() -> dict[str, Any]:
     return {
         "brand": "Baatcheet",
         "private_ownership": True,
-        "wake_word": "Hey Mitter",
+        "wake_word": WAKE_WORD_SPEC.phrase,
         "tts_ratings_count": ratings_count,
         "tts_dpo_round_target": 200,
         "benchmark_clips": len(load_benchmark_clips(limit=500)),
@@ -310,7 +310,7 @@ def build_models_summary() -> dict[str, Any]:
             },
             {
                 "id": "baatcheet-wake",
-                "name": "Baatcheet-Wake · Hey Mitter",
+                "name": f"Baatcheet-Wake · {WAKE_WORD_SPEC.phrase}",
                 "base": wake_base,
                 "status": wake_status,
                 "baseline_acc_pct": wake_acc,
@@ -595,6 +595,73 @@ def _promote_camera_read_if_needed(action: str, user_text: str) -> str:
     return action
 
 
+_SPOKEN_DIGIT_MAP: dict[str, str] = {
+    # English
+    "zero": "0", "oh": "0", "one": "1", "two": "2", "three": "3", "four": "4",
+    "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9",
+    # Hinglish
+    "shunya": "0", "sunya": "0", "ek": "1", "do": "2", "teen": "3", "tin": "3",
+    "char": "4", "chaar": "4", "panch": "5", "paanch": "5", "chhe": "6", "che": "6",
+    "chhah": "6", "saat": "7", "sat": "7", "aath": "8", "ath": "8", "nau": "9", "no": "9",
+    # Hindi Devanagari
+    "शून्य": "0", "जीरो": "0", "ज़ीरो": "0", "एक": "1", "दो": "2", "तीन": "3",
+    "चार": "4", "पांच": "5", "पाँच": "5", "छह": "6", "छः": "6", "छे": "6",
+    "सात": "7", "आठ": "8", "नौ": "9",
+}
+_DIGIT_MULT_MAP: dict[str, int] = {
+    "double": 2, "डबल": 2, "triple": 3, "ट्रिपल": 3,
+}
+_NON_PHONE_UNIT_RE = re.compile(
+    r"\b(?:minute|minutes|min|sec|second|seconds|hour|hours|hr|baje|alarm|timer|rupaye|rupees|rs|inr|percent)\b"
+    r"|मिनट|सेकंड|बजे|अलार्म|टाइमर|रुपये|प्रतिशत",
+    re.IGNORECASE,
+)
+
+
+def extract_spoken_phone_number(text: str) -> str | None:
+    """Dynamically extract a dialable phone number from raw or spoken HI/EN/Hinglish digits."""
+    clean = (text or "").strip()
+    if not clean or _NON_PHONE_UNIT_RE.search(clean):
+        return None
+    # Fast check for raw formatted digit string (e.g. "+91 98765-43210")
+    m_raw = re.search(r"(\+?\d[\d\s\-]{2,18}\d)", clean)
+    if m_raw:
+        raw_tok = m_raw.group(1)
+        has_plus = raw_tok.lstrip().startswith("+")
+        digits = re.sub(r"\D", "", raw_tok)
+        if 3 <= len(digits) <= 15:
+            return f"+{digits}" if has_plus else digits
+
+    # Spoken word token parser
+    tokens = re.findall(r"[+\u0900-\u097fA-Za-z0-9]+", clean)
+    out: list[str] = []
+    has_plus = False
+    pending_mult = 1
+    for tok in tokens:
+        low = tok.lower()
+        if low in {"plus", "प्लस"} and not out:
+            has_plus = True
+            continue
+        if low in _DIGIT_MULT_MAP:
+            pending_mult = _DIGIT_MULT_MAP[low]
+            continue
+        if tok.isdigit() and len(tok) <= 15:
+            out.append(tok * pending_mult if len(tok) == 1 else tok)
+            pending_mult = 1
+            continue
+        mapped = _SPOKEN_DIGIT_MAP.get(low) or _SPOKEN_DIGIT_MAP.get(tok)
+        if mapped is not None:
+            out.append(mapped * pending_mult)
+            pending_mult = 1
+        elif out and pending_mult > 1:
+            pending_mult = 1
+
+    digits = "".join(out)
+    if 3 <= len(digits) <= 15:
+        return f"+{digits}" if has_plus else digits
+    return None
+
+
 def _backfill_action_args(action: str, args: dict[str, Any], user_text: str) -> dict[str, Any]:
     """Normalize synonym keys and deterministically backfill missing required slots."""
     out = dict(args or {})
@@ -630,6 +697,14 @@ def _backfill_action_args(action: str, args: dict[str, Any], user_text: str) -> 
             alt = str(out.get("contact") or out.get("name") or "").strip()
             if alt:
                 out["to"] = alt
+        if not out.get("phone"):
+            alt_phone = str(out.get("number") or out.get("phone_number") or "").strip()
+            extracted = extract_spoken_phone_number(alt_phone or user_text)
+            if extracted:
+                out["phone"] = extracted
+                out.setdefault("to", extracted)
+        if not out.get("phone") and not out.get("to"):
+            out["mode"] = "open_dialer"
     elif action == "camera_read":
         if not str(out.get("question") or "").strip() and user_text.strip():
             out["question"] = user_text.strip()

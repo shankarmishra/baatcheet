@@ -14,6 +14,16 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 18:01 IST`:** **`"Hey Avi"` Wake Word + Zero-Hardcode Dynamic Calling LIVE on `Infinix X693`!**
+  1. **Wake renamed `"Hey Mitter"` → `"Hey Avi"` (`3` syllables: `Hey-A-vi`):**
+     - Trained **`models/wake/hey_avi_v1.onnx` (`0.2051 MB`, `0.763 ms/window`, `max_diff 1e-07`, 100% private)** — **`AUC 0.9961`**, `@0.50: Acc 97.67%, Rec 99.31%, F1 97.61%, FPR 3.85%`, `@0.90: Prec 98.50%, FPR 1.28%`.
+     - Updated `config.py`, `WakeWordMatcher.kt`, `strings.xml`, `MainActivity.kt`, and `voice_lab_server.py`.
+  2. **Zero-Hardcode Dynamic Calling Flow (`SpokenDigitParser.kt` + 2-turn slot fill + `ContactsContract`):**
+     - `"mujhe call karna hai"` / `"calling section open karo"` opens the dialer immediately and listens `25s` for spoken Hindi/EN/Hinglish digits (`"नौ आठ सात..."`, `"double nine..."`, `"+91 98765-43210"`).
+     - Pre-types the exact number via `ACTION_DIAL` and asks Risk 2 confirmation (`"Haan"` → `ACTION_CALL` only if `CALL_PHONE` granted; zero silent auto-dial!).
+  3. **Both live daemons healthy:** RTX 3050 CUDA `Indic-Parler-TTS` (`:8790`, `1,814 MB` VRAM) + Voice Lab (`:8787`, `HTTP 200`).
+  4. **Tests:** `57/57` Python pytest PASS + Android `:core:test :app:testPowerDebugUnitTest assemblePowerDebug` **`BUILD SUCCESSFUL`**!
+  5. **Action needed:** Please sign in on the open Kaggle Chrome tab so I can launch **`baatcheet_docgraph_kaggle_v1.ipynb`** on `GPU T4 x2`!
 - **`2026-12-31 17:48 IST`:** **3 Big Wins Live! (RTX 3050 Studio Voice + Brain v6 Honest Result + DocGraph OCR Endpoint!)**
   1. **RTX 3050 CUDA `Indic-Parler-TTS` (`44.1 kHz`, `Apache-2.0`) IS LIVE (`127.0.0.1:8790`):** Fits completely on your RTX 3050 (`1,814.4 MB / 4,095.5 MB` VRAM, `bfloat16`, zero CPU offload!), loads in `11.7s`, `parler_divya` speaks crystal clear (`IndicConformer` STT verified!).
   2. **`Baatcheet-Brain v6` (`notebooka5ce722bd9` V15, `1849.1s`, `281.49 MB`) COMPLETED:**

@@ -1,5 +1,6 @@
 package com.baatcheet.assistant.actions
 
+import android.Manifest
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
@@ -12,9 +13,11 @@ import android.os.BatteryManager
 import android.os.Build
 import android.provider.AlarmClock
 import android.provider.CalendarContract
+import android.provider.ContactsContract
 import android.provider.MediaStore
 import android.provider.Settings
 import android.view.KeyEvent
+import androidx.core.content.ContextCompat
 import com.baatcheet.assistant.core.actions.AttemptResult
 import com.baatcheet.assistant.core.actions.ProofStatus
 import com.baatcheet.assistant.core.actions.UndoResult
@@ -436,12 +439,73 @@ class AndroidActionExecutor(private val context: Context) : ActionExecutor {
         return startIntentWithHonestProof(intent, "Opened $label")
     }
 
+    private fun lookupContactPhoneDynamic(nameQuery: String): Pair<String, String>? {
+        val clean = nameQuery.trim()
+        if (clean.isEmpty()) return null
+        val granted = ContextCompat.checkSelfPermission(
+            context, Manifest.permission.READ_CONTACTS
+        ) == PackageManager.PERMISSION_GRANTED
+        if (!granted) return null
+        val projection = arrayOf(
+            ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+            ContactsContract.CommonDataKinds.Phone.NUMBER
+        )
+        return try {
+            context.contentResolver.query(
+                ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+                projection,
+                "${ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME} LIKE ?",
+                arrayOf("%$clean%"),
+                null
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val label = cursor.getString(0)?.trim().orEmpty()
+                    val num = cursor.getString(1)?.replace(Regex("[^+\\d]"), "").orEmpty()
+                    if (num.isNotBlank()) label.ifBlank { num } to num else null
+                } else {
+                    null
+                }
+            }
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
     private fun handleCallDialer(card: ActionCard): ExecutionOutcome {
-        val phone = card.args["phone"].orEmpty()
+        val mode = card.args["mode"].orEmpty()
+        var phone = card.args["phone"].orEmpty().replace(Regex("[^+\\d]"), "")
+        var displayName = card.args["to"]?.trim().orEmpty()
+
+        // Dynamic contact resolution when only a name was spoken (zero hardcoding).
+        if (phone.isBlank() && mode != "open_dialer" && displayName.isNotBlank()) {
+            val matched = lookupContactPhoneDynamic(displayName)
+            if (matched != null) {
+                displayName = matched.first
+                phone = matched.second
+            }
+        }
+
         val uri = if (phone.isNotBlank()) Uri.parse("tel:${Uri.encode(phone)}") else Uri.parse("tel:")
-        val intent = Intent(Intent.ACTION_DIAL, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        val name = card.args["to"] ?: phone.ifBlank { "phone" }
-        return startIntentWithHonestProof(intent, "Opened dialer for $name")
+        val wantsDirectCall = card.args["confirmed_direct_call"] == "true" && phone.isNotBlank()
+        val hasCallPermission = ContextCompat.checkSelfPermission(
+            context, Manifest.permission.CALL_PHONE
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (wantsDirectCall && hasCallPermission) {
+            val callIntent = Intent(Intent.ACTION_CALL, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            val targetLabel = displayName.ifBlank { phone }
+            return startIntentWithHonestProof(callIntent, "Calling $targetLabel")
+        }
+
+        val dialIntent = Intent(Intent.ACTION_DIAL, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val msg = when {
+            phone.isNotBlank() && displayName.isNotBlank() && displayName != phone ->
+                "Opened dialer with $displayName ($phone) typed in"
+            phone.isNotBlank() -> "Opened dialer with $phone typed in"
+            displayName.isNotBlank() -> "Opened dialer — grant Contacts or say the number for $displayName"
+            else -> "Opened dialer — say the number to type"
+        }
+        return startIntentWithHonestProof(dialIntent, msg)
     }
 
     private fun handleDraftSms(card: ActionCard): ExecutionOutcome {

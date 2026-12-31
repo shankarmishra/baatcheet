@@ -557,7 +557,7 @@ class MainActivity : AppCompatActivity() {
             val fp = controller.uiState().pendingFingerprint.orEmpty()
             pauseListeningForExecution()
             setOrbMode(OrbMode.WORKING)
-            val ui = controller.approvePending(Source.USER_TOUCH, fp)
+            val ui = controller.approvePending(Source.USER_TOUCH, fp, directCallConfirmed = true)
             hasExecutedCommand = true
             renderState(ui)
             resumeAfterFeedback(ui.ttsSpoken)
@@ -785,7 +785,7 @@ class MainActivity : AppCompatActivity() {
     private fun isAwakeWindowActive(): Boolean = System.currentTimeMillis() < awakeUntilMs
 
     private fun updateWakeCardCopy() {
-        homeWakeSubtitle.text = if (wakeModeEnabled) "Hands-free · Say Hey Mitter" else "Quiet standby · Tap orb"
+        homeWakeSubtitle.text = if (wakeModeEnabled) "Hands-free · Say Hey Avi" else "Quiet standby · Tap orb"
     }
 
     // --- Voice Lab Network Calls ---
@@ -822,7 +822,7 @@ class MainActivity : AppCompatActivity() {
             ModelCardSnapshot("stt-indic", "Baatcheet-STT · Indic", "IndicConformer 120M (MIT)", "Awaiting Kaggle GPU", null, null),
             ModelCardSnapshot("stt-qwen", "Baatcheet-STT · Qwen3", "Qwen3-ASR (Apache-2.0)", "Awaiting Kaggle GPU", null, null),
             ModelCardSnapshot("tts", "Baatcheet-TTS · Voice", "T1 Normalizer (417 rules) + DPO", "Connect LAN for ratings", null, null),
-            ModelCardSnapshot("wake", "Baatcheet-Wake · Hey Mitter", "Phase 1 Fuzzy Gate · Phase 2 openWakeWord", "Phase 1", null, null)
+            ModelCardSnapshot("wake", "Baatcheet-Wake · Hey Avi", "Phase 1 Fuzzy Gate · Phase 2 ONNX", "Phase 1", null, null)
         )
         renderModelCards(fallback)
     }

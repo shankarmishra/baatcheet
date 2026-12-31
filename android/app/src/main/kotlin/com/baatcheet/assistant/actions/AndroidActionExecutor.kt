@@ -3,11 +3,13 @@ package com.baatcheet.assistant.actions
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
 import android.net.Uri
 import android.os.BatteryManager
+import android.os.Build
 import android.provider.AlarmClock
 import android.provider.CalendarContract
 import android.provider.MediaStore
@@ -38,6 +40,184 @@ data class ExecutionOutcome(
 interface ActionExecutor {
     fun execute(card: ActionCard): ExecutionOutcome
     fun undo(card: ActionCard, previousValue: String?): UndoResult
+}
+
+private const val DEVA_NUKTA = '\u093C'
+
+private val APP_QUERY_STOP_WORDS = setOf(
+    "app", "ऐप", "एप", "को", "kholo", "khol", "खोलो", "खोल", "खोलना",
+    "open", "launch", "start", "the", "please", "karo", "करो", "do", "दो", "जरा", "zara"
+)
+
+private val APP_ALIAS_MAP: Map<String, List<String>> = mapOf(
+    "इंस्टाग्राम" to listOf("instagram"),
+    "इंस्टा" to listOf("instagram"),
+    "insta" to listOf("instagram"),
+    "ig" to listOf("instagram"),
+    "क्रोम" to listOf("chrome"),
+    "ब्राउजर" to listOf("chrome"),
+    "browser" to listOf("chrome", "browser"),
+    "व्हाट्सऐप" to listOf("whatsapp"),
+    "व्हाट्सएप" to listOf("whatsapp"),
+    "वाट्सऐप" to listOf("whatsapp"),
+    "वाट्सएप" to listOf("whatsapp"),
+    "वाटसएप" to listOf("whatsapp"),
+    "whatsapp" to listOf("whatsapp"),
+    "wa" to listOf("whatsapp"),
+    "यूट्यूब" to listOf("youtube"),
+    "yt" to listOf("youtube"),
+    "गैलरी" to listOf("gallery", "photos"),
+    "gallery" to listOf("gallery", "photos"),
+    "फोटो" to listOf("photos", "gallery"),
+    "फोटोज" to listOf("photos", "gallery"),
+    "photo" to listOf("photos", "gallery"),
+    "photos" to listOf("photos", "gallery"),
+    "कैलकुलेटर" to listOf("calculator"),
+    "calc" to listOf("calculator"),
+    "घड़ी" to listOf("clock"),
+    "घडी" to listOf("clock"),
+    "अलार्म" to listOf("clock"),
+    "alarm" to listOf("clock"),
+    "कैमरा" to listOf("camera"),
+    "फोन" to listOf("phone", "dialer"),
+    "डायलर" to listOf("phone", "dialer"),
+    "phone" to listOf("phone", "dialer"),
+    "dialer" to listOf("dialer", "phone"),
+    "मैसेज" to listOf("messages", "messaging", "sms"),
+    "संदेश" to listOf("messages", "messaging", "sms"),
+    "message" to listOf("messages", "messaging", "sms"),
+    "messages" to listOf("messages", "messaging", "sms"),
+    "sms" to listOf("messages", "messaging", "sms"),
+    "स्पॉटिफाई" to listOf("spotify"),
+    "स्पोटीफाई" to listOf("spotify"),
+    "स्पोटिफाई" to listOf("spotify"),
+    "टेलीग्राम" to listOf("telegram"),
+    "पेटीएम" to listOf("paytm"),
+    "फोनपे" to listOf("phonepe"),
+    "phone pe" to listOf("phonepe"),
+    "मैप्स" to listOf("maps"),
+    "मैप" to listOf("maps"),
+    "नक्शा" to listOf("maps"),
+    "map" to listOf("maps"),
+    "क्लॉड" to listOf("claude"),
+    "क्लाउड" to listOf("claude"),
+    "जीमेल" to listOf("gmail"),
+    "फाइलें" to listOf("files", "file manager"),
+    "फाइल" to listOf("files", "file manager"),
+    "file" to listOf("files", "file manager"),
+    "files" to listOf("files", "file manager"),
+    "सेटिंग्स" to listOf("settings"),
+    "सेटिंग" to listOf("settings"),
+    "setting" to listOf("settings"),
+    "settings" to listOf("settings")
+)
+
+private fun normalizeAppTokenString(input: String): String {
+    val cleaned = input
+        .lowercase(Locale.ROOT)
+        .replace(DEVA_NUKTA.toString(), "")
+        .replace(Regex("[^\\p{L}\\p{M}\\p{N}\\s]+"), " ")
+        .replace(Regex("\\s+"), " ")
+        .trim()
+    if (cleaned.isEmpty()) return ""
+    val tokens = cleaned.split(" ").filter { it.isNotEmpty() }
+    val trimmed = tokens.toMutableList()
+    while (trimmed.size > 1 && trimmed.first() in APP_QUERY_STOP_WORDS) trimmed.removeAt(0)
+    while (trimmed.size > 1 && trimmed.last() in APP_QUERY_STOP_WORDS) trimmed.removeAt(trimmed.lastIndex)
+    return trimmed.joinToString(" ")
+}
+
+internal fun appQueryCandidates(rawName: String): List<String> {
+    val normalized = normalizeAppTokenString(rawName)
+    if (normalized.isEmpty()) return emptyList()
+    val compact = normalized.replace(" ", "")
+    val direct = APP_ALIAS_MAP[normalized] ?: APP_ALIAS_MAP[compact]
+    if (direct != null) return direct
+    return listOf(normalized)
+}
+
+internal fun isSettingsAppQuery(rawName: String): Boolean {
+    return appQueryCandidates(rawName).firstOrNull() == "settings"
+}
+
+/**
+ * Pure-Kotlin fuzzy launcher app resolver.
+ *
+ * @param rawName User/Brain app name (English, Hinglish, or Devanagari).
+ * @param installedApps Installed launcher apps as `Pair(packageName, label)`.
+ * @return Matched `Pair(packageName, label)` or `null` when not installed.
+ *
+ * Match order:
+ * 1) Exact normalized label match
+ * 2) Normalized contains match
+ * 3) Token prefix match
+ * 4) Fallback `null`
+ */
+internal fun resolveAppQuery(
+    rawName: String,
+    installedApps: List<Pair<String, String>>
+): Pair<String, String>? {
+    val candidates = appQueryCandidates(rawName)
+    if (candidates.isEmpty() || installedApps.isEmpty()) return null
+
+    data class IndexedApp(
+        val entry: Pair<String, String>,
+        val normLabel: String,
+        val compactLabel: String,
+        val tokens: List<String>
+    )
+
+    val indexed = installedApps.mapNotNull { entry ->
+        val norm = entry.second
+            .lowercase(Locale.ROOT)
+            .replace(DEVA_NUKTA.toString(), "")
+            .replace(Regex("[^\\p{L}\\p{M}\\p{N}\\s]+"), " ")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+        if (norm.isEmpty()) return@mapNotNull null
+        IndexedApp(
+            entry = entry,
+            normLabel = norm,
+            compactLabel = norm.replace(" ", ""),
+            tokens = norm.split(" ").filter { it.isNotEmpty() }
+        )
+    }
+
+    // 1. Exact normalized label match
+    for (cand in candidates) {
+        val compactCand = cand.replace(" ", "")
+        indexed.firstOrNull { it.normLabel == cand || it.compactLabel == compactCand }
+            ?.let { return it.entry }
+    }
+
+    // 2. Normalized contains match (prefer shortest matching label so "Chrome" beats "Chrome Beta")
+    for (cand in candidates) {
+        val compactCand = cand.replace(" ", "")
+        if (compactCand.length < 3) continue
+        indexed
+            .filter { it.normLabel.contains(cand) || it.compactLabel.contains(compactCand) }
+            .minByOrNull { it.normLabel.length }
+            ?.let { return it.entry }
+    }
+
+    // 3. Token prefix match
+    for (cand in candidates) {
+        val candTokens = cand.split(" ").filter { it.isNotEmpty() }
+        if (candTokens.isEmpty()) continue
+        indexed
+            .filter { app ->
+                if (candTokens.size == 1) {
+                    val tok = candTokens[0]
+                    tok.length >= 2 && app.tokens.any { it.startsWith(tok) }
+                } else {
+                    candTokens.all { ct -> app.tokens.any { it.startsWith(ct) } }
+                }
+            }
+            .minByOrNull { it.normLabel.length }
+            ?.let { return it.entry }
+    }
+
+    return null
 }
 
 /**
@@ -297,21 +477,42 @@ class AndroidActionExecutor(private val context: Context) : ActionExecutor {
     }
 
     private fun handleOpenApp(card: ActionCard): ExecutionOutcome {
-        val appName = card.args["app_name"].orEmpty().lowercase(Locale.ROOT)
-        val (pkg, prettyName) = when {
-            appName.contains("youtube") -> "com.google.android.youtube" to "YouTube"
-            appName.contains("whatsapp") -> "com.whatsapp" to "WhatsApp"
-            appName.contains("maps") -> "com.google.android.apps.maps" to "Maps"
-            appName.contains("clock") -> "com.google.android.deskclock" to "Clock"
-            appName.contains("calculator") -> "com.google.android.calculator" to "Calculator"
-            appName.contains("settings") -> return launchSettings(Settings.ACTION_SETTINGS, "Settings")
-            else -> null to appName.replaceFirstChar { it.titlecase(Locale.ROOT) }.ifBlank { "that app" }
+        val rawName = card.args["app_name"].orEmpty().trim()
+        if (isSettingsAppQuery(rawName)) {
+            return launchSettings(Settings.ACTION_SETTINGS, "Settings")
         }
-        val launchIntent = pkg?.let { context.packageManager.getLaunchIntentForPackage(it) }
-        if (launchIntent != null) {
-            launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            return startIntentWithHonestProof(launchIntent, "Opened $prettyName")
+
+        val pm = context.packageManager
+        val launcherIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        val installedApps: List<Pair<String, String>> = try {
+            val infos = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.queryIntentActivities(launcherIntent, PackageManager.ResolveInfoFlags.of(0))
+            } else {
+                @Suppress("DEPRECATION")
+                pm.queryIntentActivities(launcherIntent, 0)
+            }
+            infos.mapNotNull { ri ->
+                val pkg = ri.activityInfo?.packageName?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+                val label = ri.loadLabel(pm)?.toString()?.trim()?.takeIf { it.isNotBlank() } ?: pkg
+                pkg to label
+            }.distinctBy { it.first }
+        } catch (_: Throwable) {
+            emptyList()
         }
+
+        val matched = resolveAppQuery(rawName, installedApps)
+        if (matched != null) {
+            val (pkg, prettyName) = matched
+            val launchIntent = pm.getLaunchIntentForPackage(pkg)
+            if (launchIntent != null) {
+                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                return startIntentWithHonestProof(launchIntent, "Opened $prettyName")
+            }
+        }
+
+        val fallbackLabel = appQueryCandidates(rawName).firstOrNull()
+            ?: rawName.ifBlank { "that app" }
+        val prettyName = fallbackLabel.replaceFirstChar { it.titlecase(Locale.ROOT) }
         return ExecutionOutcome(
             attempt = AttemptResult.Failed(ErrorCode.ACT_01.code, "App $prettyName not installed."),
             verification = VerificationReport(ProofStatus.NOT_DONE, "$prettyName isn't installed"),

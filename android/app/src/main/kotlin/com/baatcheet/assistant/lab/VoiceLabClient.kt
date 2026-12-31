@@ -7,6 +7,7 @@ import java.io.InputStreamReader
 import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.Base64
 
 data class ModelCardSnapshot(
     val id: String,
@@ -50,6 +51,30 @@ data class ChatLabResult(
     val detail: String?
 )
 
+data class BrainActionResult(
+    val ok: Boolean,
+    val action: String,
+    val args: Map<String, String> = emptyMap(),
+    val reply: String = "",
+    val replyTts: String? = null,
+    val detectedLangLabel: String = "Auto",
+    val confidence: Float = 0.90f,
+    val requiresConfirmation: Boolean = false,
+    val safetyBlocked: Boolean = false,
+    val backendConnected: Boolean = false,
+    val error: String? = null
+)
+
+data class VisionReadResult(
+    val ok: Boolean,
+    val text: String = "",
+    val answer: String = "",
+    val answerTts: String? = null,
+    val detectedLangLabel: String = "Auto",
+    val engine: String = "",
+    val error: String? = null
+)
+
 data class WakeScoreResult(
     val ok: Boolean,
     val phrase: String = "Hey Mitter",
@@ -76,16 +101,56 @@ class VoiceLabClient {
         private const val LOG_TAG = "BaatcheetWake"
         private const val TIMEOUT_MS = 2800
         private const val WAKE_READ_TIMEOUT_MS = 5000
+        private const val VISION_READ_TIMEOUT_MS = 25000
+        private const val BRAIN_ACT_PATH = "/api/brain/act"
+        private const val VISION_READ_PATH = "/api/vision/read_image"
+
+        private fun unescapeJsonString(raw: String): String {
+            val sb = StringBuilder(raw.length)
+            var i = 0
+            while (i < raw.length) {
+                val c = raw[i]
+                if (c == '\\' && i + 1 < raw.length) {
+                    val next = raw[i + 1]
+                    when (next) {
+                        '"' -> { sb.append('"'); i += 2 }
+                        '\\' -> { sb.append('\\'); i += 2 }
+                        '/' -> { sb.append('/'); i += 2 }
+                        'b' -> { sb.append('\b'); i += 2 }
+                        'f' -> { sb.append('\u000C'); i += 2 }
+                        'n' -> { sb.append('\n'); i += 2 }
+                        'r' -> { sb.append('\r'); i += 2 }
+                        't' -> { sb.append('\t'); i += 2 }
+                        'u' -> {
+                            if (i + 5 < raw.length) {
+                                val hex = raw.substring(i + 2, i + 6)
+                                val codePoint = hex.toIntOrNull(16)
+                                if (codePoint != null) {
+                                    sb.append(codePoint.toChar())
+                                    i += 6
+                                } else {
+                                    sb.append(c)
+                                    i++
+                                }
+                            } else {
+                                sb.append(c)
+                                i++
+                            }
+                        }
+                        else -> { sb.append(next); i += 2 }
+                    }
+                } else {
+                    sb.append(c)
+                    i++
+                }
+            }
+            return sb.toString()
+        }
 
         private fun jsonStringField(raw: String, key: String): String? {
             val regex = Regex(""""${Regex.escape(key)}"\s*:\s*"((?:\\.|[^"\\])*)"""")
             val match = regex.find(raw) ?: return null
-            return match.groupValues[1]
-                .replace("\\\"", "\"")
-                .replace("\\\\", "\\")
-                .replace("\\/", "/")
-                .replace("\\n", "\n")
-                .replace("\\t", "\t")
+            return unescapeJsonString(match.groupValues[1])
         }
 
         private fun jsonBooleanField(raw: String, key: String): Boolean? {
@@ -96,6 +161,190 @@ class VoiceLabClient {
         private fun jsonDoubleField(raw: String, key: String): Double? {
             val regex = Regex(""""${Regex.escape(key)}"\s*:\s*(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)""")
             return regex.find(raw)?.groupValues?.get(1)?.toDoubleOrNull()
+        }
+
+        private fun extractObjectBody(raw: String, key: String): String? {
+            val keyMatch = Regex(""""${Regex.escape(key)}"\s*:\s*\{""").find(raw) ?: return null
+            val openIdx = keyMatch.range.last
+            var depth = 0
+            var inString = false
+            var escaped = false
+            for (i in openIdx until raw.length) {
+                val ch = raw[i]
+                if (inString) {
+                    if (escaped) {
+                        escaped = false
+                    } else if (ch == '\\') {
+                        escaped = true
+                    } else if (ch == '"') {
+                        inString = false
+                    }
+                } else {
+                    when (ch) {
+                        '"' -> inString = true
+                        '{' -> depth++
+                        '}' -> {
+                            depth--
+                            if (depth == 0) {
+                                return raw.substring(openIdx + 1, i)
+                            }
+                        }
+                    }
+                }
+            }
+            return null
+        }
+
+        private fun parseFlatObjectToStringMap(raw: String, key: String): Map<String, String> {
+            val body = extractObjectBody(raw, key) ?: return emptyMap()
+            val pairRegex = Regex(""""((?:\\.|[^"\\])*)"\s*:\s*(?:"((?:\\.|[^"\\])*)"|(true|false)|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|(null))""")
+            val out = LinkedHashMap<String, String>()
+            for (m in pairRegex.findAll(body)) {
+                val k = unescapeJsonString(m.groupValues[1])
+                val value = when {
+                    m.groups[2] != null -> unescapeJsonString(m.groupValues[2])
+                    m.groups[3] != null -> m.groupValues[3]
+                    m.groups[4] != null -> m.groupValues[4]
+                    else -> null
+                }
+                if (value != null) {
+                    out[k] = value
+                }
+            }
+            return out
+        }
+
+        private fun parseDetectedLangLabel(raw: String): String {
+            val nested = extractObjectBody(raw, "detected_language")
+            if (nested != null) {
+                return jsonStringField(nested, "label")
+                    ?: jsonStringField(nested, "code")
+                    ?: "Auto"
+            }
+            return jsonStringField(raw, "detected_language")
+                ?: jsonStringField(raw, "lang")
+                ?: "Auto"
+        }
+
+        private fun jsonQuote(value: String): String {
+            val sb = StringBuilder(value.length + 2)
+            sb.append('"')
+            for (c in value) {
+                when (c) {
+                    '"' -> sb.append("\\\"")
+                    '\\' -> sb.append("\\\\")
+                    '\n' -> sb.append("\\n")
+                    '\r' -> sb.append("\\r")
+                    '\t' -> sb.append("\\t")
+                    '\b' -> sb.append("\\b")
+                    '\u000C' -> sb.append("\\f")
+                    else -> {
+                        if (c.code < 0x20) {
+                            sb.append(String.format("\\u%04x", c.code))
+                        } else {
+                            sb.append(c)
+                        }
+                    }
+                }
+            }
+            sb.append('"')
+            return sb.toString()
+        }
+
+        /**
+         * Pure-Kotlin parser for `POST /api/brain/act` responses so runtime and JVM unit tests
+         * parse identically even with `isReturnDefaultValues = true`.
+         */
+        internal fun parseBrainActionResponse(raw: String): BrainActionResult {
+            val trimmed = raw.trim()
+            if (!trimmed.startsWith("{") || !trimmed.endsWith("}")) {
+                return BrainActionResult(
+                    ok = false,
+                    action = "unsupported",
+                    backendConnected = false,
+                    error = "Invalid brain action JSON"
+                )
+            }
+            val serverErr = jsonStringField(trimmed, "error")
+            val hasAction = jsonStringField(trimmed, "action") != null
+            val hasReply = jsonStringField(trimmed, "reply") != null
+            if (serverErr != null && !hasAction && !hasReply) {
+                return BrainActionResult(
+                    ok = false,
+                    action = "unsupported",
+                    backendConnected = false,
+                    error = serverErr
+                )
+            }
+            val reply = jsonStringField(trimmed, "reply")
+                ?: jsonStringField(trimmed, "message")
+                ?: ""
+            val replyTts = jsonStringField(trimmed, "reply_tts") ?: reply.takeIf { it.isNotBlank() }
+            val action = jsonStringField(trimmed, "action")
+                ?.trim()
+                ?.lowercase()
+                ?.takeIf { it.isNotEmpty() }
+                ?: if (reply.isNotBlank()) "chat" else "unsupported"
+            val args = parseFlatObjectToStringMap(trimmed, "args")
+            val langLabel = parseDetectedLangLabel(trimmed)
+            val confidence = (jsonDoubleField(trimmed, "confidence")?.toFloat() ?: 0.90f).coerceIn(0f, 1f)
+            val requiresConfirmation = jsonBooleanField(trimmed, "requires_confirmation") ?: false
+            val safetyBlocked = jsonBooleanField(trimmed, "safety_blocked")
+                ?: jsonBooleanField(trimmed, "blocked")
+                ?: false
+            val connected = jsonBooleanField(trimmed, "connected")
+                ?: jsonBooleanField(trimmed, "backend_connected")
+                ?: true
+            val ok = jsonBooleanField(trimmed, "ok") ?: (connected || safetyBlocked || hasAction)
+            return BrainActionResult(
+                ok = ok,
+                action = action,
+                args = args,
+                reply = reply,
+                replyTts = replyTts,
+                detectedLangLabel = langLabel,
+                confidence = confidence,
+                requiresConfirmation = requiresConfirmation,
+                safetyBlocked = safetyBlocked,
+                backendConnected = connected,
+                error = serverErr
+            )
+        }
+
+        /**
+         * Pure-Kotlin parser for `POST /api/vision/read_image` responses.
+         */
+        internal fun parseVisionReadResponse(raw: String): VisionReadResult {
+            val trimmed = raw.trim()
+            if (!trimmed.startsWith("{") || !trimmed.endsWith("}")) {
+                return VisionReadResult(
+                    ok = false,
+                    error = "Invalid vision response JSON"
+                )
+            }
+            val serverErr = jsonStringField(trimmed, "error")
+            val text = jsonStringField(trimmed, "text")
+                ?: jsonStringField(trimmed, "ocr_text")
+                ?: ""
+            val answer = jsonStringField(trimmed, "answer")
+                ?: jsonStringField(trimmed, "reply")
+                ?: text
+            val answerTts = jsonStringField(trimmed, "answer_tts")
+                ?: jsonStringField(trimmed, "reply_tts")
+                ?: answer.takeIf { it.isNotBlank() }
+            val langLabel = parseDetectedLangLabel(trimmed)
+            val engine = jsonStringField(trimmed, "engine") ?: ""
+            val ok = jsonBooleanField(trimmed, "ok")
+                ?: (serverErr == null && (answer.isNotBlank() || text.isNotBlank()))
+            return VisionReadResult(
+                ok = ok,
+                text = text,
+                answer = answer,
+                answerTts = answerTts,
+                detectedLangLabel = langLabel,
+                engine = engine,
+                error = serverErr
+            )
         }
 
         internal fun effectiveWakeThreshold(ttsSpeaking: Boolean): Double =
@@ -278,6 +527,62 @@ class VoiceLabClient {
     }
 
     /**
+     * Calls `POST /api/brain/act` so natural Hindi/Hinglish/English utterances can return
+     * either a structured action (still gated by TrustFirewall!) or a conversational reply.
+     */
+    fun planAction(baseUrl: String, text: String, lang: String? = null): BrainActionResult {
+        return try {
+            val bodyBuilder = StringBuilder("{")
+            bodyBuilder.append("\"text\":").append(jsonQuote(text))
+            if (!lang.isNullOrBlank()) {
+                bodyBuilder.append(",\"lang\":").append(jsonQuote(lang))
+            }
+            bodyBuilder.append("}")
+            val raw = post("${cleanUrl(baseUrl)}$BRAIN_ACT_PATH", bodyBuilder.toString(), VISION_READ_TIMEOUT_MS)
+            parseBrainActionResponse(raw)
+        } catch (t: Throwable) {
+            BrainActionResult(
+                ok = false,
+                action = "unsupported",
+                backendConnected = false,
+                error = "Voice Lab offline — actions still work locally on phone"
+            )
+        }
+    }
+
+    /**
+     * Sends a JPEG image + spoken question to `POST /api/vision/read_image` as base64 JSON.
+     */
+    fun readImage(
+        baseUrl: String,
+        imageBytes: ByteArray,
+        question: String,
+        lang: String? = null
+    ): VisionReadResult {
+        if (imageBytes.isEmpty()) {
+            return VisionReadResult(ok = false, error = "Empty image")
+        }
+        return try {
+            val b64 = Base64.getEncoder().encodeToString(imageBytes)
+            val bodyBuilder = StringBuilder("{")
+            bodyBuilder.append("\"image_base64\":").append(jsonQuote(b64))
+            bodyBuilder.append(",\"mime_type\":\"image/jpeg\"")
+            bodyBuilder.append(",\"question\":").append(jsonQuote(question))
+            if (!lang.isNullOrBlank()) {
+                bodyBuilder.append(",\"lang\":").append(jsonQuote(lang))
+            }
+            bodyBuilder.append("}")
+            val raw = post("${cleanUrl(baseUrl)}$VISION_READ_PATH", bodyBuilder.toString(), VISION_READ_TIMEOUT_MS)
+            parseVisionReadResponse(raw)
+        } catch (t: Throwable) {
+            VisionReadResult(
+                ok = false,
+                error = "Couldn't reach vision reader — ${t.javaClass.simpleName}"
+            )
+        }
+    }
+
+    /**
      * Scores a WAV audio buffer against the private local `hey_mitter_v2.onnx` wake detector
      * served at `POST /api/wake/score`. When [ttsSpeaking] is true, the server enforces the
      * stricter barge-in threshold (0.78 vs 0.50) to reject TTS self-echo.
@@ -345,12 +650,12 @@ class VoiceLabClient {
         }
     }
 
-    private fun post(urlStr: String, jsonBody: String): String {
+    private fun post(urlStr: String, jsonBody: String, readTimeoutMs: Int = 25000): String {
         val conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             doOutput = true
             connectTimeout = TIMEOUT_MS
-            readTimeout = 25000
+            readTimeout = readTimeoutMs
             setRequestProperty("Content-Type", "application/json; charset=utf-8")
         }
         return try {

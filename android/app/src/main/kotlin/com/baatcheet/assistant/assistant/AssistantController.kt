@@ -67,6 +67,52 @@ class AssistantController(
         val routed = router.route(rawText, source)
         val card = routed.card
 
+        return processActionCard(
+            requestId = requestId,
+            card = card,
+            cleanTranscript = cleanTranscript,
+            deviceState = deviceState,
+            untrustedScreenSnippets = untrustedScreenSnippets,
+            clarifyQuestion = routed.clarifyQuestion,
+            preferredReply = null
+        )
+    }
+
+    /**
+     * Runs an externally planned ActionCard (e.g., from Baatcheet Brain `/api/brain/act`)
+     * through the exact same TrustFirewall, OTP guard, StateMachine, Executor, and UndoLedger pipeline.
+     * Zero firewall bypass.
+     */
+    fun handleActionCard(
+        card: ActionCard,
+        transcript: String? = null,
+        deviceState: DeviceState = DeviceState(locked = false),
+        untrustedScreenSnippets: List<String> = emptyList(),
+        preferredReply: String? = null
+    ): AssistantUiState {
+        val cleanTranscript = transcript?.trim()?.takeIf { it.isNotEmpty() }
+        val requestId = requestIdGen()
+        stateMachine.enterDecidingDirect(requestId)
+        return processActionCard(
+            requestId = requestId,
+            card = card,
+            cleanTranscript = cleanTranscript,
+            deviceState = deviceState,
+            untrustedScreenSnippets = untrustedScreenSnippets,
+            clarifyQuestion = null,
+            preferredReply = preferredReply
+        )
+    }
+
+    private fun processActionCard(
+        requestId: String,
+        card: ActionCard,
+        cleanTranscript: String?,
+        deviceState: DeviceState,
+        untrustedScreenSnippets: List<String>,
+        clarifyQuestion: String?,
+        preferredReply: String?
+    ): AssistantUiState {
         // Stop words first -> preemptive cancel.
         if (card.action == ActionId.STOP_CANCEL) {
             stateMachine.cancel { ttsEngine?.stop() }
@@ -117,8 +163,8 @@ class AssistantController(
         val risk = TrustFirewall.RISK_TABLE[card.action]
 
         // Clarifications / Unsupported / Negation messages (auto-matches Hindi/Hinglish vs English voice!).
-        if (routed.clarifyQuestion != null || card.action == ActionId.ASK_USER || card.action == ActionId.UNSUPPORTED) {
-            val msg = toLocalizedClarifyPrompt(cleanTranscript, card, routed.clarifyQuestion)
+        if (clarifyQuestion != null || card.action == ActionId.ASK_USER || card.action == ActionId.UNSUPPORTED) {
+            val msg = toLocalizedClarifyPrompt(cleanTranscript, card, clarifyQuestion)
             stateMachine.onDecision(requestId, card, decision, clarifyQuestion = msg)
             val spoken = speakSafely(msg)
             stateMachine.onSpeakingFinished(requestId)
@@ -139,7 +185,14 @@ class AssistantController(
         stateMachine.onDecision(requestId, card, decision)
 
         return when (decision) {
-            is Decision.Allow -> executeVerified(requestId, card, risk, decision, cleanTranscript)
+            is Decision.Allow -> executeVerified(
+                requestId,
+                card,
+                risk,
+                decision,
+                cleanTranscript,
+                preferredReply = preferredReply
+            )
             is Decision.NeedConfirm -> {
                 val prompt = buildConfirmationPrompt(card)
                 val spoken = speakSafely(prompt)
@@ -301,7 +354,8 @@ class AssistantController(
         card: ActionCard,
         risk: Int?,
         decision: Decision,
-        transcript: String?
+        transcript: String?,
+        preferredReply: String? = null
     ): AssistantUiState {
         val outcome: ExecutionOutcome = executor.execute(card)
         stateMachine.onActionAttemptFinished(requestId)
@@ -318,7 +372,16 @@ class AssistantController(
             )
         }
 
-        val message = localizeText(transcript, outcome.verification.userMessage)
+        val honestOutcomeMsg = localizeText(transcript, outcome.verification.userMessage)
+        // Never let an LLM reply mask a NOT_DONE outcome (e.g., app not installed).
+        val message = if (
+            outcome.verification.status != ProofStatus.NOT_DONE &&
+            !preferredReply.isNullOrBlank()
+        ) {
+            preferredReply.trim()
+        } else {
+            honestOutcomeMsg
+        }
         stateMachine.onVerificationReady(requestId, message)
         val otpBlocked = !TrustFirewall.guardOtpReadAloud(message)
         val spoken = if (otpBlocked) false else speakSafely(message)

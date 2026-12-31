@@ -4,16 +4,21 @@ import android.Manifest
 import android.animation.ObjectAnimator
 import android.animation.PropertyValuesHolder
 import android.animation.ValueAnimator
+import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Typeface
 import android.media.AudioManager
 import android.media.ToneGenerator
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.MediaStore
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.KeyEvent
@@ -38,6 +43,7 @@ import com.baatcheet.assistant.R
 import com.baatcheet.assistant.actions.AndroidActionExecutor
 import com.baatcheet.assistant.assistant.AssistantController
 import com.baatcheet.assistant.assistant.AssistantUiState
+import com.baatcheet.assistant.core.model.ActionCard
 import com.baatcheet.assistant.core.model.ActionId
 import com.baatcheet.assistant.core.model.DeviceState
 import com.baatcheet.assistant.core.model.Source
@@ -49,6 +55,8 @@ import com.baatcheet.assistant.lab.ModelsSnapshot
 import com.baatcheet.assistant.lab.VoiceLabClient
 import com.baatcheet.assistant.speech.AndroidSpeechRecognizerWrapper
 import com.baatcheet.assistant.speech.AndroidTextToSpeechEngine
+import java.io.ByteArrayOutputStream
+import java.util.UUID
 import java.util.concurrent.Executors
 
 /**
@@ -73,6 +81,79 @@ class MainActivity : AppCompatActivity() {
         private const val ACTIVE_WAKE_WINDOW_MS = 8500L
         private const val TRANSIENT_ERROR_BASE_DELAY_MS = 850L
         private const val MAX_CONSECUTIVE_ERRORS = 4
+        private const val DEFAULT_NEURAL_VOICE = "parler_divya"
+
+        private val CAMERA_READ_PATTERNS = listOf(
+            Regex("""camera.*bata""", RegexOption.IGNORE_CASE),
+            Regex("""camere.*bata""", RegexOption.IGNORE_CASE),
+            Regex("""कैमरा.*बता"""),
+            Regex("""कैमरे.*बता"""),
+            Regex("""kya\s+likha""", RegexOption.IGNORE_CASE),
+            Regex("""क्या\s+लिखा"""),
+            Regex("""ye\s+kya\s+hai|yeh\s+kya\s+hai""", RegexOption.IGNORE_CASE),
+            Regex("""यह\s+क्या\s+है|ये\s+क्या\s+है"""),
+            Regex("""read\s+this|read\s+it|what(?:'s|\s+is)\s+written|what\s+does\s+this\s+say|scan\s+this""", RegexOption.IGNORE_CASE),
+            Regex("""photo\s+khinch|photo\s+click|click\s+photo|click\s+a\s+photo|take\s+(?:a\s+)?photo""", RegexOption.IGNORE_CASE),
+            Regex("""फोटो\s+खींच|फ़ोटो\s+खींच|फोटो\s+क्लिक|फ़ोटो\s+क्लिक|तस्वीर\s+खींच"""),
+            Regex("""padh\s*ke\s*bata|padhkar\s*bata|पढ़\s*कर\s*बता|पढ़कर\s*बता|इसे\s*पढ़|इसको\s*पढ़""", RegexOption.IGNORE_CASE)
+        )
+
+        internal fun isCameraReadIntent(rawText: String): Boolean {
+            val clean = rawText.trim()
+            if (clean.isEmpty()) return false
+            return CAMERA_READ_PATTERNS.any { it.containsMatchIn(clean) }
+        }
+
+        internal fun mapBrainActionToActionId(action: String): ActionId? {
+            return when (action.trim().lowercase()) {
+                "open_app" -> ActionId.OPEN_APP
+                "torch_on" -> ActionId.TORCH_ON
+                "torch_off" -> ActionId.TORCH_OFF
+                "set_alarm" -> ActionId.SET_ALARM
+                "set_timer" -> ActionId.SET_TIMER
+                "set_volume" -> ActionId.SET_VOLUME
+                "set_brightness" -> ActionId.SET_BRIGHTNESS
+                "toggle_dnd" -> ActionId.TOGGLE_DND
+                "open_wifi_settings" -> ActionId.OPEN_WIFI_SETTINGS
+                "open_bluetooth_settings" -> ActionId.OPEN_BLUETOOTH_SETTINGS
+                "open_data_settings" -> ActionId.OPEN_DATA_SETTINGS
+                "call", "call_contact" -> ActionId.CALL_CONTACT
+                "draft_message", "draft_sms" -> ActionId.DRAFT_SMS
+                "draft_whatsapp" -> ActionId.DRAFT_WHATSAPP
+                "open_camera" -> ActionId.OPEN_CAMERA
+                "navigate", "navigate_maps" -> ActionId.NAVIGATE_MAPS
+                "media_control" -> ActionId.MEDIA_CONTROL
+                "read_notifications" -> ActionId.READ_NOTIFICATIONS
+                "set_reminder" -> ActionId.SET_REMINDER
+                "web_search" -> ActionId.WEB_SEARCH
+                "query_battery", "query_time", "query_weather" -> ActionId.QUERY_BATTERY_TIME_WEATHER
+                "stop_cancel" -> ActionId.STOP_CANCEL
+                "undo_last" -> ActionId.UNDO_LAST
+                "delete_item" -> ActionId.DELETE_ITEM
+                "post_social" -> ActionId.POST_SOCIAL
+                "share_location" -> ActionId.SHARE_LOCATION
+                "place_order" -> ActionId.PLACE_ORDER
+                "payment", "upi", "payment_open_only", "payment_or_sensitive_open_only" ->
+                    ActionId.PAYMENT_OR_SENSITIVE_OPEN_ONLY
+                else -> null
+            }
+        }
+
+        internal fun normalizeBrainArgs(action: String, rawArgs: Map<String, String>): Map<String, String> {
+            val args = LinkedHashMap(rawArgs)
+            when (action.trim().lowercase()) {
+                "query_battery" -> args.putIfAbsent("query_type", "battery")
+                "query_time" -> args.putIfAbsent("query_type", "time")
+                "query_weather" -> args.putIfAbsent("query_type", "weather")
+                "open_app" -> {
+                    val alt = args["app"] ?: args["name"]
+                    if (args["app_name"].isNullOrBlank() && !alt.isNullOrBlank()) {
+                        args["app_name"] = alt
+                    }
+                }
+            }
+            return args
+        }
     }
 
     private enum class OrbMode {
@@ -170,6 +251,7 @@ class MainActivity : AppCompatActivity() {
     private var currentRms = 0f
     private var lastNormalizedText = ""
     private var labBaseUrl = VoiceLabClient.DEFAULT_BASE_URL
+    private var pendingCameraQuestion = "What is written here? Answer concisely."
 
     private var breathingAnimator: ObjectAnimator? = null
     private var dotPulseAnimator: ObjectAnimator? = null
@@ -217,6 +299,62 @@ class MainActivity : AppCompatActivity() {
                 subtext = getString(R.string.hint_mic_permission),
                 isBlocked = false
             )
+        }
+    }
+
+    private val requestCameraPermission = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            openCameraCaptureIntent()
+        } else {
+            val msg = "Camera permission needed to read photos."
+            showHeadline(msg, pendingCameraQuestion, isBlocked = false)
+            val spoke = controller.speakSafely(msg)
+            resumeAfterFeedback(spoke)
+        }
+    }
+
+    private val cameraCaptureLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode != Activity.RESULT_OK) {
+            syncIdleOrbMode()
+            if (canAutoListen()) {
+                scheduleListeningRestart(POST_COMMAND_RESTART_DELAY_MS)
+            }
+            return@registerForActivityResult
+        }
+        val bitmap: Bitmap? = extractThumbnailBitmap(result.data)
+        if (bitmap == null) {
+            val msg = "Couldn't capture that photo. Please try again."
+            showHeadline(msg, pendingCameraQuestion, isBlocked = false)
+            val spoke = controller.speakSafely(msg)
+            resumeAfterFeedback(spoke)
+            return@registerForActivityResult
+        }
+        val jpegBytes = ByteArrayOutputStream().use { baos ->
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 85, baos)
+            baos.toByteArray()
+        }
+        val question = pendingCameraQuestion
+        val url = labBaseUrl
+        setOrbMode(OrbMode.WORKING)
+        showHeadline("Reading image…", getString(R.string.you_said_prefix, question), isBlocked = false, animateText = true)
+        ioExecutor.execute {
+            val res = voiceLabClient.readImage(url, jpegBytes, question)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val display = when {
+                    res.ok && res.answer.isNotBlank() -> res.answer
+                    res.ok && res.text.isNotBlank() -> res.text
+                    else -> res.error ?: "Couldn't read that image right now."
+                }
+                val spokenText = res.answerTts?.takeIf { it.isNotBlank() } ?: display
+                showHeadline(display, getString(R.string.you_said_prefix, question), isBlocked = false, animateText = true)
+                val spoke = controller.speakSafely(spokenText)
+                resumeAfterFeedback(spoke)
+            }
         }
     }
 
@@ -322,7 +460,7 @@ class MainActivity : AppCompatActivity() {
         ttsEngine = AndroidTextToSpeechEngine(
             context = this,
             neuralTtsUrlProvider = { labBaseUrl },
-            neuralVoiceProvider = { "indic_hi_female" },
+            neuralVoiceProvider = { DEFAULT_NEURAL_VOICE },
             onSpeakingChanged = { speaking ->
                 runOnUiThread {
                     if (!isFinishing && !isDestroyed) {
@@ -953,36 +1091,33 @@ class MainActivity : AppCompatActivity() {
     private fun executeCommand(rawText: String, source: Source) {
         pauseListeningForExecution()
         if (!userPaused) setOrbMode(OrbMode.WORKING)
+        hasExecutedCommand = true
+
+        // Direct camera-read / photo-click intents go straight to the camera vision flow.
+        if (isCameraReadIntent(rawText)) {
+            launchCameraReadFlow(rawText)
+            return
+        }
+
         val ui = controller.handleCommand(
             rawText = rawText,
             source = source,
             deviceState = readDeviceState()
         )
-        hasExecutedCommand = true
         val isFallbackMiss = ui.lastCard?.action == ActionId.UNSUPPORTED ||
             ui.displayMessage == "I didn't quite catch that — say it another way?" ||
             ui.displayMessage == "समझ नहीं आया — दोबारा बोलेंगे?"
 
         if (isFallbackMiss) {
-            // Do NOT flash/speak fake "didn't catch that" before the real AI Brain replies!
+            // Do NOT flash/speak fake "didn't catch that" before the real AI Brain plans/replies!
             ttsEngine?.stop()
             showHeadline("Thinking…", getString(R.string.you_said_prefix, rawText), false, animateText = true)
             val url = labBaseUrl
             ioExecutor.execute {
-                val res = voiceLabClient.chat(url, rawText)
+                val res = voiceLabClient.planAction(url, rawText)
                 runOnUiThread {
                     if (isFinishing || isDestroyed) return@runOnUiThread
-                    if (res.backendConnected && !res.reply.isNullOrBlank()) {
-                        val spokenText = res.replyTts?.takeIf { it.isNotBlank() } ?: res.reply
-                        showHeadline(res.reply, getString(R.string.you_said_prefix, rawText), false, animateText = true)
-                        val spoke = controller.speakSafely(spokenText)
-                        resumeAfterFeedback(spoke)
-                    } else {
-                        val offlineMsg = "PC Voice Lab offline — connect Wi-Fi to chat with Baatcheet Brain."
-                        showHeadline(offlineMsg, getString(R.string.you_said_prefix, rawText), false, animateText = true)
-                        val spoke = controller.speakSafely("I couldn't reach Baatcheet Brain on Wi-Fi.")
-                        resumeAfterFeedback(spoke)
-                    }
+                    handleBrainActionResult(res, rawText, source)
                 }
             }
             return
@@ -990,6 +1125,95 @@ class MainActivity : AppCompatActivity() {
 
         renderState(ui)
         resumeAfterFeedback(ui.ttsSpoken)
+    }
+
+    private fun handleBrainActionResult(
+        res: com.baatcheet.assistant.lab.BrainActionResult,
+        rawText: String,
+        source: Source
+    ) {
+        if (!res.backendConnected) {
+            val offlineMsg = res.error ?: "PC Voice Lab offline — connect Wi-Fi to chat with Baatcheet Brain."
+            showHeadline(offlineMsg, getString(R.string.you_said_prefix, rawText), false, animateText = true)
+            val spoke = controller.speakSafely("I couldn't reach Baatcheet Brain on Wi-Fi.")
+            resumeAfterFeedback(spoke)
+            return
+        }
+        if (res.safetyBlocked) {
+            val blockedMsg = res.reply.ifBlank { "This action isn't allowed for safety" }
+            showHeadline(blockedMsg, getString(R.string.you_said_prefix, rawText), isBlocked = true, animateText = true)
+            val spoke = controller.speakSafely(blockedMsg)
+            resumeAfterFeedback(spoke)
+            return
+        }
+        if (res.action == "camera_read") {
+            launchCameraReadFlow(rawText)
+            return
+        }
+        val mappedAction = mapBrainActionToActionId(res.action)
+        if (mappedAction != null) {
+            val normalizedArgs = normalizeBrainArgs(res.action, res.args)
+            val card = ActionCard(
+                id = UUID.randomUUID().toString(),
+                action = mappedAction,
+                args = normalizedArgs,
+                source = source,
+                confidence = res.confidence,
+                requiresConfirmation = res.requiresConfirmation
+            )
+            // Always pass through TrustFirewall -> AndroidActionExecutor (zero bypass!).
+            val preferredReply = res.replyTts?.takeIf { it.isNotBlank() } ?: res.reply.takeIf { it.isNotBlank() }
+            val brainUi = controller.handleActionCard(
+                card = card,
+                transcript = rawText,
+                deviceState = readDeviceState(),
+                preferredReply = preferredReply
+            )
+            renderState(brainUi)
+            resumeAfterFeedback(brainUi.ttsSpoken)
+            return
+        }
+        val display = res.reply.ifBlank { "I didn't quite catch that — say it another way?" }
+        val spokenText = res.replyTts?.takeIf { it.isNotBlank() } ?: display
+        showHeadline(display, getString(R.string.you_said_prefix, rawText), false, animateText = true)
+        val spoke = controller.speakSafely(spokenText)
+        resumeAfterFeedback(spoke)
+    }
+
+    private fun launchCameraReadFlow(question: String) {
+        pendingCameraQuestion = question.trim().ifBlank { "What is written here? Answer concisely." }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            openCameraCaptureIntent()
+        } else {
+            requestCameraPermission.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    private fun openCameraCaptureIntent() {
+        val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+        try {
+            showHeadline("Opening camera…", pendingCameraQuestion, isBlocked = false, animateText = true)
+            cameraCaptureLauncher.launch(intent)
+        } catch (_: Throwable) {
+            val msg = "No camera app available on this device."
+            showHeadline(msg, pendingCameraQuestion, isBlocked = false, animateText = true)
+            val spoke = controller.speakSafely(msg)
+            resumeAfterFeedback(spoke)
+        }
+    }
+
+    private fun extractThumbnailBitmap(data: Intent?): Bitmap? {
+        if (data == null) return null
+        return try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                data.getParcelableExtra("data", Bitmap::class.java)
+            } else {
+                @Suppress("DEPRECATION")
+                data.extras?.get("data") as? Bitmap
+            }
+        } catch (_: Throwable) {
+            null
+        }
     }
 
     private fun pauseListeningForExecution() {

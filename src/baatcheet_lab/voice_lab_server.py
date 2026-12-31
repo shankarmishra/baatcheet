@@ -21,6 +21,7 @@ from baatcheet_stt.scoring.metrics import oi_wer, wer
 from baatcheet_tts import DEFAULT_SEED_PATH, normalize_for_tts
 from baatcheet_tts.indic_tiny import INDIC_VOICE_MAP, get_indic_tiny_tts
 from baatcheet_tts.kokoro_ipa import DEFAULT_VOICE as KOKORO_DEFAULT_VOICE, get_kokoro_tts
+from baatcheet_tts.syspin_maithili import SYSPIN_VOICE_MAP, get_syspin_maithili_tts
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -426,7 +427,17 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
             if not clean:
                 self._send_json({"error": "Missing text"}, 400)
                 return
-            if voice in INDIC_VOICE_MAP:
+            if voice in SYSPIN_VOICE_MAP:
+                syspin_tts = get_syspin_maithili_tts()
+                if not syspin_tts.is_available():
+                    self._send_json({"error": "SYSPIN Maithili TTS not downloaded yet"}, 503)
+                    return
+                try:
+                    res = syspin_tts.synthesize_wav(clean, voice=voice)
+                except Exception as exc:
+                    self._send_json({"error": f"SYSPIN Maithili TTS failed: {exc}"}, 500)
+                    return
+            elif voice in INDIC_VOICE_MAP:
                 indic_tts = get_indic_tiny_tts()
                 if not indic_tts.is_available():
                     self._send_json({"error": "Indic Tiny TTS ONNX not downloaded yet"}, 503)
@@ -464,11 +475,16 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
             if path == "/api/tts/voices":
                 tts = get_kokoro_tts()
                 indic_tts = get_indic_tiny_tts()
-                all_voices = list(tts.available_voices()) + list(indic_tts.available_voices())
+                syspin_tts = get_syspin_maithili_tts()
+                all_voices = (
+                    list(tts.available_voices())
+                    + list(indic_tts.available_voices())
+                    + list(syspin_tts.available_voices())
+                )
                 self._send_json(
                     {
-                        "available": tts.is_available() or indic_tts.is_available(),
-                        "engine": "kokoro-82m-onnx + indic-tiny-tts-onnx",
+                        "available": tts.is_available() or indic_tts.is_available() or syspin_tts.is_available(),
+                        "engine": "kokoro-82m-onnx + indic-tiny-tts-onnx + syspin-maithili-30hr",
                         "license": "Apache-2.0 / CC-BY-4.0 (zero copyleft runtime)",
                         "default_voice": KOKORO_DEFAULT_VOICE,
                         "voices": all_voices,

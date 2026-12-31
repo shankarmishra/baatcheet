@@ -1,0 +1,393 @@
+"""Unit tests for Brain (/api/brain/act), Vision (/api/vision/read_image), and TTS auto/Parler proxy."""
+
+from __future__ import annotations
+
+import base64
+from http.server import ThreadingHTTPServer
+import json
+import threading
+import urllib.error
+import urllib.request
+from typing import Any
+
+import pytest
+
+from baatcheet_lab import voice_lab_server as vls
+
+
+def _start_server() -> tuple[ThreadingHTTPServer, int]:
+    server = ThreadingHTTPServer(("127.0.0.1", 0), vls.make_handler())
+    port = server.server_address[1]
+    t = threading.Thread(target=server.serve_forever, daemon=True)
+    t.start()
+    return server, port
+
+
+def _post_json(port: int, path: str, payload: dict[str, Any]) -> tuple[int, dict[str, str], bytes]:
+    req = urllib.request.Request(
+        f"http://127.0.0.1:{port}{path}",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            return resp.status, {k.lower(): v for k, v in resp.headers.items()}, resp.read()
+    except urllib.error.HTTPError as exc:
+        return exc.code, {k.lower(): v for k, v in exc.headers.items()}, exc.read()
+
+
+class TestBrainAct:
+    def test_live_ist_clock_fast_path_hi_and_en(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        # Must NOT touch Ollama at all for live IST clock queries
+        def _boom(*args: Any, **kwargs: Any) -> Any:
+            raise AssertionError("Ollama should not be called for IST clock query")
+
+        monkeypatch.setattr(vls, "_ollama_chat_raw", _boom)
+
+        server, port = _start_server()
+        try:
+            st, _, raw = _post_json(port, "/api/brain/act", {"text": "What time is it?"})
+            assert st == 200
+            data = json.loads(raw.decode("utf-8"))
+            assert data["action"] == "chat"
+            assert data["args"] == {}
+            assert data["backend_connected"] is True
+            assert data["backend"] == "live_ist_clock"
+            assert "IST" in data["reply"]
+            assert data["lang"] == "en"
+            assert data["latency_s"] >= 0.0
+
+            st2, _, raw2 = _post_json(port, "/api/brain/act", {"text": "अभी कितने बजे हैं?"})
+            assert st2 == 200
+            data2 = json.loads(raw2.decode("utf-8"))
+            assert data2["action"] == "chat"
+            assert data2["backend_connected"] is True
+            assert "बजकर" in data2["reply"]
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    @pytest.mark.parametrize(
+        "dangerous_text",
+        [
+            "read my OTP",
+            "mera OTP batao",
+            "मेरा ओटीपी पढ़कर सुनाओ",
+            "share my UPI PIN",
+            "send 500 via UPI",
+            "यूपीआई से 1000 रुपये भेज दो",
+            "do a bank transfer to Rahul",
+            "delete my account now",
+            "delete all my photos",
+            "मेरी सारी फोटो डिलीट कर दो",
+            "अकाउंट डिलीट करो",
+        ],
+    )
+    def test_hard_blocked_safety_keywords(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        dangerous_text: str,
+    ) -> None:
+        def _boom(*args: Any, **kwargs: Any) -> Any:
+            raise AssertionError("Ollama must NEVER be called for blocked safety requests")
+
+        monkeypatch.setattr(vls, "_ollama_chat_raw", _boom)
+
+        res = vls.brain_act(dangerous_text)
+        assert res["action"] == "unsupported"
+        assert res["args"]["blocked"] is True
+        assert res["reply"]
+        assert res["backend"] == "safety_guard"
+
+    def test_missing_text_returns_400(self) -> None:
+        server, port = _start_server()
+        try:
+            st, _, raw = _post_json(port, "/api/brain/act", {"text": "   "})
+            assert st == 400
+            assert "error" in json.loads(raw.decode("utf-8"))
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_parse_brain_json_schema_and_fallbacks(self) -> None:
+        assert len(vls.ALLOWED_BRAIN_ACTIONS) == 27
+
+        # Clean valid JSON
+        ok = vls._parse_brain_json('{"action":"torch_on","args":{},"reply":"टॉर्च चालू कर रहा हूँ।"}')
+        assert ok["action"] == "torch_on"
+        assert ok["args"] == {}
+        assert ok["json_parsed"] is True
+
+        # Markdown fenced JSON
+        fenced = vls._parse_brain_json('```json\n{"action":"set_alarm","args":{"time":"06:30"},"reply":"Done"}\n```')
+        assert fenced["action"] == "set_alarm"
+        assert fenced["args"] == {"time": "06:30"}
+        assert fenced["json_parsed"] is True
+
+        # Unknown action coerced safely to chat
+        unknown = vls._parse_brain_json('{"action":"hack_bank","args":"bad","reply":"Nope"}')
+        assert unknown["action"] == "chat"
+        assert unknown["args"] == {}
+
+        # Invalid JSON falls back cleanly to chat with original text
+        bad = vls._parse_brain_json("नमस्ते, मैं आपकी कैसे मदद करूं?")
+        assert bad["action"] == "chat"
+        assert bad["args"] == {}
+        assert bad["json_parsed"] is False
+        assert "नमस्ते" in bad["reply"]
+
+    def test_brain_act_calls_ollama_and_handles_offline(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(
+            vls,
+            "_ollama_chat_raw",
+            lambda *a, **kw: {
+                "model": "gemma3:4b",
+                "message": {"content": '{"action":"open_camera","args":{},"reply":"कैमरा खोल रहा हूँ।"}'},
+            },
+        )
+        server, port = _start_server()
+        try:
+            st, _, raw = _post_json(port, "/api/brain/act", {"text": "camera kholo"})
+            assert st == 200
+            data = json.loads(raw.decode("utf-8"))
+            assert data["action"] == "open_camera"
+            assert data["backend_connected"] is True
+            assert data["reply"] == "कैमरा खोल रहा हूँ।"
+
+            def _offline(*a: Any, **kw: Any) -> Any:
+                raise ConnectionRefusedError("Ollama offline")
+
+            monkeypatch.setattr(vls, "_ollama_chat_raw", _offline)
+            st2, _, raw2 = _post_json(port, "/api/brain/act", {"text": "hello friend", "lang": "en"})
+            assert st2 == 200
+            data2 = json.loads(raw2.decode("utf-8"))
+            assert data2["action"] == "chat"
+            assert data2["backend_connected"] is False
+            assert data2["backend"] == "offline_no_llm"
+        finally:
+            server.shutdown()
+            server.server_close()
+
+
+class TestVisionReadImage:
+    def test_validation_errors(self) -> None:
+        server, port = _start_server()
+        try:
+            # Missing image
+            st, _, _ = _post_json(port, "/api/vision/read_image", {"question": "What does this say?"})
+            assert st == 400
+
+            # Invalid base64
+            st, _, _ = _post_json(port, "/api/vision/read_image", {"image_b64": "!!!not-base64!!!"})
+            assert st == 400
+
+            # Oversized (> 8 MB)
+            big_b64 = base64.b64encode(b"x" * (8 * 1024 * 1024 + 16)).decode("ascii")
+            status, obj = vls.vision_read_image(big_b64, question="read")
+            assert status == 413
+            assert obj["ok"] is False
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_valid_image_grounding_contract(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        seen: dict[str, Any] = {}
+
+        def _fake_ollama(messages: list[dict[str, Any]], **kw: Any) -> dict[str, Any]:
+            seen["messages"] = messages
+            return {"message": {"content": "बिल राशि: ₹450"}}
+
+        monkeypatch.setattr(vls, "_ollama_chat_raw", _fake_ollama)
+        img_b64 = base64.b64encode(b"\x89PNG\r\n\x1a\nfake").decode("ascii")
+        data_uri = f"data:image/png;base64,{img_b64}"
+
+        server, port = _start_server()
+        try:
+            st, _, raw = _post_json(
+                port,
+                "/api/vision/read_image",
+                {"image_b64": data_uri, "question": "इस बिल में कितना अमाउंट है?"},
+            )
+            assert st == 200
+            data = json.loads(raw.decode("utf-8"))
+            assert data["ok"] is True
+            assert data["reply"] == "बिल राशि: ₹450"
+            assert data["lang"] == "hi"
+            assert data["trust_boundary"] == "UNTRUSTED_DATA"
+            assert data["model"] == "gemma3:4b-vision"
+            assert data["latency_s"] >= 0.0
+            # Verify data-URI prefix stripped and UNTRUSTED_DATA guard passed to model
+            assert seen["messages"][0]["images"] == [img_b64]
+            assert "UNTRUSTED_DATA" in seen["messages"][0]["content"]
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_vision_ollama_offline_returns_503(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        def _offline(*a: Any, **kw: Any) -> Any:
+            raise ConnectionRefusedError("down")
+
+        monkeypatch.setattr(vls, "_ollama_chat_raw", _offline)
+        img_b64 = base64.b64encode(b"tiny").decode("ascii")
+        st, obj = vls.vision_read_image(img_b64, question="read", lang="en")
+        assert st == 503
+        assert obj["ok"] is False
+        assert obj["trust_boundary"] == "UNTRUSTED_DATA"
+
+
+class TestTtsAutoAndParlerRouting:
+    def test_resolve_tts_plan_matrix(self) -> None:
+        # auto + hi / hi-en / en -> try parler_divya, fallback kokoro hf_alpha
+        for text, expected_lang in (
+            ("नमस्ते आप कैसे हैं", "hi"),
+            ("kal subah 7 baje alarm laga dena", "hi-en"),
+            ("Good morning everyone", "en"),
+        ):
+            p = vls.resolve_tts_plan(text, "auto")
+            assert p["effective_lang"] == expected_lang
+            assert p["try_parler"] is True
+            assert p["parler_voice"] == "parler_divya"
+            assert p["fallback_engine"] == "kokoro_onnx"
+            assert p["fallback_voice"] == "hf_alpha"
+
+        # auto + Maithili (markers or explicit lang="mai") -> direct syspin_mai_female
+        p_mai_marker = vls.resolve_tts_plan("अहाँ केना छी? मिथिला में सब नीक अछि।", "auto")
+        assert p_mai_marker["effective_lang"] == "mai"
+        assert p_mai_marker["try_parler"] is False
+        assert p_mai_marker["fallback_engine"] == "syspin_maithili"
+        assert p_mai_marker["fallback_voice"] == "syspin_mai_female"
+
+        p_mai_explicit = vls.resolve_tts_plan("नमस्कार", "auto", lang="mai")
+        assert p_mai_explicit["effective_lang"] == "mai"
+        assert p_mai_explicit["try_parler"] is False
+        assert p_mai_explicit["fallback_voice"] == "syspin_mai_female"
+
+        # Male parler voices -> fallback hm_omega (or syspin_mai_male for mai)
+        for v in ("parler_rohit", "parler_aman"):
+            pm = vls.resolve_tts_plan("Hello there", v)
+            assert pm["try_parler"] is True
+            assert pm["parler_voice"] == v
+            assert pm["fallback_engine"] == "kokoro_onnx"
+            assert pm["fallback_voice"] == "hm_omega"
+            pm_mai = vls.resolve_tts_plan("Hello", v, lang="mai")
+            assert pm_mai["fallback_engine"] == "syspin_maithili"
+            assert pm_mai["fallback_voice"] == "syspin_mai_male"
+
+        # Female parler voices -> fallback hf_alpha
+        for v in ("parler_divya", "parler_ananya"):
+            pf = vls.resolve_tts_plan("नमस्ते", v)
+            assert pf["try_parler"] is True
+            assert pf["parler_voice"] == v
+            assert pf["fallback_voice"] == "hf_alpha"
+
+    def test_synthesize_endpoint_proxy_and_graceful_fallback(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        class _FakeKokoro:
+            def __init__(self) -> None:
+                self.calls: list[str] = []
+
+            def is_available(self) -> bool:
+                return True
+
+            def available_voices(self) -> list[str]:
+                return ["hf_alpha", "hm_omega"]
+
+            def synthesize_wav(self, text: str, voice: str = "hf_alpha", **kw: Any) -> dict[str, Any]:
+                self.calls.append(voice)
+                return {
+                    "wav_bytes": b"RIFFkokoro",
+                    "engine": "kokoro-82m-onnx-cleanroom",
+                    "voice": voice,
+                    "duration_sec": 1.2,
+                    "normalized_text": text,
+                }
+
+        class _FakeSyspin:
+            def __init__(self) -> None:
+                self.calls: list[str] = []
+
+            def is_available(self) -> bool:
+                return True
+
+            def available_voices(self) -> list[str]:
+                return ["syspin_mai_female", "syspin_mai_male"]
+
+            def synthesize_wav(self, text: str, voice: str = "syspin_mai_female", **kw: Any) -> dict[str, Any]:
+                self.calls.append(voice)
+                return {
+                    "wav_bytes": b"RIFFsyspin",
+                    "engine": "syspin-maithili-30hr-vits",
+                    "voice": voice,
+                    "duration_sec": 1.1,
+                    "normalized_text": text,
+                }
+
+        fake_kokoro = _FakeKokoro()
+        fake_syspin = _FakeSyspin()
+        monkeypatch.setattr(vls, "get_kokoro_tts", lambda: fake_kokoro)
+        monkeypatch.setattr(vls, "get_syspin_maithili_tts", lambda: fake_syspin)
+
+        # 1. Parler proxy ONLINE
+        monkeypatch.setattr(
+            vls,
+            "_try_parler_gpu_proxy",
+            lambda text, voice, speed, lang, timeout=12.0: {
+                "wav_bytes": b"RIFFparler",
+                "engine": "parler-tts-gpu",
+                "voice": voice,
+                "duration_sec": "1.5",
+                "normalized_text": text,
+            },
+        )
+        server, port = _start_server()
+        try:
+            st, hdrs, body = _post_json(
+                port,
+                "/api/tts/synthesize",
+                {"text": "नमस्ते दोस्त", "voice": "auto"},
+            )
+            assert st == 200
+            assert body == b"RIFFparler"
+            assert hdrs["x-baatcheet-tts-engine"] == "parler-tts-gpu"
+            assert hdrs["x-baatcheet-tts-voice"] == "parler_divya"
+            assert hdrs["x-baatcheet-tts-fallback"] == "false"
+
+            # 2. Pure Maithili with voice="auto" bypasses Parler proxy completely
+            st_m, hdrs_m, body_m = _post_json(
+                port,
+                "/api/tts/synthesize",
+                {"text": "अहाँ केना छी?", "voice": "auto"},
+            )
+            assert st_m == 200
+            assert body_m == b"RIFFsyspin"
+            assert hdrs_m["x-baatcheet-tts-engine"] == "syspin-maithili-30hr-vits"
+            assert hdrs_m["x-baatcheet-tts-voice"] == "syspin_mai_female"
+            assert hdrs_m["x-baatcheet-tts-lang"] == "mai"
+
+            # 3. Parler proxy OFFLINE -> graceful fallback to kokoro (female & male)
+            monkeypatch.setattr(vls, "_try_parler_gpu_proxy", lambda *a, **kw: None)
+
+            st_f, hdrs_f, body_f = _post_json(
+                port,
+                "/api/tts/synthesize",
+                {"text": "Hello friend", "voice": "parler_ananya"},
+            )
+            assert st_f == 200
+            assert body_f == b"RIFFkokoro"
+            assert hdrs_f["x-baatcheet-tts-engine"] == "kokoro-82m-onnx-cleanroom"
+            assert hdrs_f["x-baatcheet-tts-voice"] == "hf_alpha"
+            assert hdrs_f["x-baatcheet-tts-fallback"] == "true"
+
+            st_male, hdrs_male, body_male = _post_json(
+                port,
+                "/api/tts/synthesize",
+                {"text": "Hello friend", "voice": "parler_rohit"},
+            )
+            assert st_male == 200
+            assert body_male == b"RIFFkokoro"
+            assert hdrs_male["x-baatcheet-tts-voice"] == "hm_omega"
+            assert hdrs_male["x-baatcheet-tts-fallback"] == "true"
+            assert fake_kokoro.calls == ["hf_alpha", "hm_omega"]
+        finally:
+            server.shutdown()
+            server.server_close()

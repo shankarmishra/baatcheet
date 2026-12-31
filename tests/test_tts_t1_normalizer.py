@@ -336,3 +336,32 @@ class TestT1CliAndBenchmark:
         assert "एक लाख पच्चीस हज़ार रुपये का" in res.normalized_text
         assert "साढ़े दस बजे" in res.normalized_text
         assert "भेजा" in res.normalized_text
+
+    def test_multilang_audit_t1_regressions(self) -> None:
+        # 1. Currency must NOT double trailing "रुपये"
+        assert expand_all_numbers("₹1.5 करोड़ रुपये") == "डेढ़ करोड़ रुपये"
+        assert expand_all_numbers("कुल भुगतान ₹1,25,000 और ₹1.5 करोड़ रुपये है।") == (
+            "कुल भुगतान एक लाख पच्चीस हज़ार रुपये और डेढ़ करोड़ रुपये है।"
+        )
+        res_cur = normalize_for_tts("कुल भुगतान ₹1,25,000 और ₹1.5 करोड़ रुपये है।")
+        assert "रुपये रुपये" not in res_cur.normalized_text
+        assert "डेढ़ करोड़ रुपये" in res_cur.normalized_text
+
+        # 2. Hyphenated Latin+Devanagari compound must transliterate Latin side ("meeting-वीटिंग")
+        res_hyph = normalize_for_tts("meeting-वीटिंग छोड़ो, payment मत करना जब तक मैं confirm न करूँ।")
+        assert "meeting" not in res_hyph.normalized_text.lower()
+        assert "मीटिंग-वीटिंग" in res_hyph.normalized_text
+        assert "पेमेंट" in res_hyph.normalized_text
+        assert "कन्फ़र्म" in res_hyph.normalized_text
+
+        # Known hyphenated exceptions like Wi-Fi must stay intact
+        res_wifi = normalize_for_tts("Wi-Fi चालू करो")
+        assert "वाई फाई" in res_wifi.normalized_text
+
+        # 3. Hindi abbreviation "डॉ." must expand cleanly to "डॉक्टर"
+        res_doc = normalize_for_tts("डॉ. राजेश्वर शर्मा और प्रियंका चौरसिया से मीटिंग है।")
+        assert "डॉ." not in res_doc.normalized_text
+        assert "डॉक्टर राजेश्वर शर्मा" in res_doc.normalized_text
+        # Trailing punctuation after "डॉ." must also be preserved
+        res_doc_comma = normalize_for_tts("डॉ., कृपया सुनिए।")
+        assert "डॉक्टर, कृपया सुनिए।" == res_doc_comma.normalized_text

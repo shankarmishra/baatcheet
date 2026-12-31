@@ -201,7 +201,8 @@ def _scaled_fraction_to_hindi(num_str: str, scale_hi: str) -> str:
 _CURRENCY_RE = re.compile(
     r"(?:₹|Rs\.?|INR)\s*([0-9०-९][0-9०-९,]*(?:\.[0-9०-९]+)?)"
     r"(?:\s*(hundred|thousand|lakhs?|lacs?|crores?|arab|kharab|cr|k|सौ|हज़ार|हजार|लाख|करोड़|करोड|अरब|खरब)(?![A-Za-z0-9\u0900-\u097F]))?"
-    r"(?:\s*/-)?",
+    r"(?:\s*/-)?"
+    r"(?:\s+(?:रुपये|रुपया|रुपए|rupees?|rupaye)(?![A-Za-z0-9\u0900-\u097F]))?",
     re.IGNORECASE,
 )
 

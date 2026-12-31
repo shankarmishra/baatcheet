@@ -17,6 +17,20 @@
       "case_sensitive": false
     },
     {
+      "token": "डॉ.",
+      "spoken": "डॉक्टर",
+      "lang": "hi_deva",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "डॉ",
+      "spoken": "डॉक्टर",
+      "lang": "hi_deva",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
       "token": "Mr.",
       "spoken": "मिस्टर",
       "lang": "en",

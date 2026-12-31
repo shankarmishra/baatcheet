@@ -182,9 +182,10 @@ def _split_punctuation_preserving_exceptions(
             out.extend(list(rest))
         return out
 
-    # Handle slash-separated words (e.g. "हैं/है") cleanly
-    if "/" in core and not core.startswith("/"):
-        sub_parts = [p for p in re.split(r"(/)", core) if p]
+    # Handle slash- and hyphen-separated compound words (e.g. "हैं/है", "meeting-वीटिंग") cleanly
+    # while leaving known hyphenated exceptions (like "Wi-Fi") intact above.
+    if any(ch in core for ch in ("/", "-", "–", "—")) and core[0] not in "/-–—":
+        sub_parts = [p for p in re.split(r"([/\-–—])", core) if p]
         out.extend(sub_parts)
     else:
         out.append(core)
@@ -308,8 +309,16 @@ class T1TextBrain:
         # Tokenize while preserving punctuation boundaries and dotted abbreviations.
         raw_tokens = _RAW_TOKEN_RE.findall(expanded)
         tokens: list[str] = []
+        tight_hyphen_indices: set[int] = set()
         for rt in raw_tokens:
-            tokens.extend(_split_punctuation_preserving_exceptions(rt, self.exception_dict))
+            split_toks = _split_punctuation_preserving_exceptions(rt, self.exception_dict)
+            base_idx = len(tokens)
+            # Mark intra-word hyphens/dashes (split from a single compound token like "meeting-वीटिंग")
+            if len(split_toks) > 1:
+                for off, st in enumerate(split_toks):
+                    if st in {"-", "–", "—"} and 0 < off < len(split_toks) - 1:
+                        tight_hyphen_indices.add(base_idx + off)
+            tokens.extend(split_toks)
 
         # Step 3, 4, 5: Per-word lang detection -> Exception dict -> G2P phonemes.
         token_tags: list[TokenTag] = []
@@ -407,7 +416,7 @@ class T1TextBrain:
             prev_token = tok
 
         # Step 6: Format clean normalized text with natural punctuation attachment.
-        normalized_text = _join_normalized_tokens(norm_parts)
+        normalized_text = _join_normalized_tokens(norm_parts, tight_indices=tight_hyphen_indices)
         phonemes_str = " ".join(" ".join(phoneme_parts).split())
 
         return T1NormalizationResult(
@@ -420,17 +429,30 @@ class T1TextBrain:
         )
 
 
-def _join_normalized_tokens(parts: Sequence[str]) -> str:
+def _join_normalized_tokens(
+    parts: Sequence[str],
+    tight_indices: set[int] | None = None,
+) -> str:
     """Join normalized tokens with clean spacing around punctuation."""
     out: list[str] = []
     attach_left = frozenset({",", ".", "।", "?", "!", ";", ":", ")", "]"})
     attach_right = frozenset({"(", "["})
+    tight = tight_indices or set()
+    glue_next = False
 
-    for part in parts:
+    for idx, part in enumerate(parts):
         if not part:
             continue
         if not out:
             out.append(part)
+            continue
+        if idx in tight:
+            out[-1] = out[-1] + part
+            glue_next = True
+            continue
+        if glue_next:
+            out[-1] = out[-1] + part
+            glue_next = False
             continue
         if part in attach_left:
             out[-1] = out[-1] + part

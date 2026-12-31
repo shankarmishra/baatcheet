@@ -270,6 +270,14 @@ def build_models_summary() -> dict[str, Any]:
                 "post_ft_acc_pct": None,
             },
             {
+                "id": "baatcheet-stt-indic-mai",
+                "name": "Baatcheet-STT · Maithili",
+                "base": "IndicConformer-Mai 120M int8 ONNX (MIT)",
+                "status": "Live ONNX · Unbenchmarked" if get_indic_stt("mai").is_available() else "Not downloaded",
+                "baseline_acc_pct": None,
+                "post_ft_acc_pct": None,
+            },
+            {
                 "id": "baatcheet-wake",
                 "name": "Baatcheet-Wake · Hey Mitter",
                 "base": "Phase 1 Fuzzy · Phase 2 openWakeWord",
@@ -564,9 +572,11 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
             ctype = (self.headers.get("Content-Type") or "").lower()
 
             if parsed.path == "/api/stt/transcribe":
-                stt = get_indic_stt()
+                qs = urllib.parse.parse_qs(parsed.query)
+                lang = (qs.get("lang") or ["hi"])[0].strip().lower()
+                stt = get_indic_stt(lang=lang)
                 if not stt.is_available():
-                    self._send_json({"error": "IndicConformer int8 ONNX not available"}, 503)
+                    self._send_json({"error": f"IndicConformer int8 ONNX ({lang}) not available"}, 503)
                     return
                 try:
                     if ctype.startswith("application/json"):

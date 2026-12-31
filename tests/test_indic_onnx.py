@@ -45,7 +45,10 @@ def test_decode_audio_bytes_roundtrip() -> None:
 
 
 def test_indic_stt_availability_and_singleton() -> None:
-    a = get_indic_stt()
-    b = get_indic_stt()
+    a = get_indic_stt("hi")
+    b = get_indic_stt("hi")
+    m = get_indic_stt("mai")
     assert a is b
+    assert m is not a
     assert isinstance(a.is_available(), bool)
+    assert isinstance(m.is_available(), bool)

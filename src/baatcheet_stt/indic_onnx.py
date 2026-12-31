@@ -20,6 +20,7 @@ from baatcheet_stt.long_audio import split_on_silence_windows
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_INDIC_ONNX_DIR = REPO_ROOT / "models" / "stt" / "indicconformer_hi_onnx"
+DEFAULT_INDIC_MAI_ONNX_DIR = REPO_ROOT / "models" / "stt" / "indicconformer_mai_onnx"
 TARGET_SR = 16000
 
 
@@ -45,12 +46,17 @@ def decode_audio_bytes(raw: bytes) -> tuple[np.ndarray, int]:
 
 
 class IndicConformerOnnxSTT:
-    """Lazy thread-safe singleton wrapping IndicConformer 120M int8 ONNX."""
+    """Lazy thread-safe wrapper for IndicConformer 120M int8 ONNX (HI or MAI)."""
 
-    def __init__(self, model_dir: Path | None = None) -> None:
-        self.model_dir = Path(model_dir or DEFAULT_INDIC_ONNX_DIR)
+    def __init__(self, model_dir: Path | None = None, lang: str = "hi") -> None:
+        self.lang = (lang or "hi").strip().lower()
+        default_dir = DEFAULT_INDIC_MAI_ONNX_DIR if self.lang in ("mai", "maithili") else DEFAULT_INDIC_ONNX_DIR
+        self.model_dir = Path(model_dir or default_dir)
         self._lock = threading.Lock()
         self._model = None
+        self._model_tag = (
+            "indicconformer-mai-120m-int8-onnx" if self.lang in ("mai", "maithili") else "indicconformer-120m-int8-onnx"
+        )
 
     def is_available(self) -> bool:
         return (self.model_dir / "model.int8.onnx").is_file() and (self.model_dir / "vocab.txt").is_file()
@@ -88,7 +94,8 @@ class IndicConformerOnnxSTT:
                 "infer_seconds": 0.0,
                 "rtf": 0.0,
                 "chunks": [],
-                "model": "indicconformer-120m-int8-onnx",
+                "model": self._model_tag,
+                "lang": self.lang,
                 "license": "MIT",
             }
 
@@ -117,7 +124,8 @@ class IndicConformerOnnxSTT:
             "infer_seconds": round(dt, 3),
             "rtf": round(dt / max(audio_s, 1e-6), 4),
             "chunks": chunk_meta,
-            "model": "indicconformer-120m-int8-onnx",
+            "model": self._model_tag,
+            "lang": self.lang,
             "license": "MIT",
         }
 
@@ -132,11 +140,11 @@ class IndicConformerOnnxSTT:
         return self.transcribe_waveform(data, sample_rate=int(sr), max_chunk_s=max_chunk_s)
 
 
-_DEFAULT_STT: IndicConformerOnnxSTT | None = None
+_STT_CACHE: dict[str, IndicConformerOnnxSTT] = {}
 
 
-def get_indic_stt() -> IndicConformerOnnxSTT:
-    global _DEFAULT_STT
-    if _DEFAULT_STT is None:
-        _DEFAULT_STT = IndicConformerOnnxSTT()
-    return _DEFAULT_STT
+def get_indic_stt(lang: str = "hi") -> IndicConformerOnnxSTT:
+    key = "mai" if (lang or "hi").strip().lower() in ("mai", "maithili") else "hi"
+    if key not in _STT_CACHE:
+        _STT_CACHE[key] = IndicConformerOnnxSTT(lang=key)
+    return _STT_CACHE[key]

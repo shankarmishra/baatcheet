@@ -14,6 +14,10 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 09:42 IST`:** 3 naye real milestones done!
+  - **`IndicConformer-Mai` first 60-clip benchmark (`CC-BY-4.0`, `RTF 0.22`):** **`87.90%` Char (`88.12%` with NFC+dedup-matra fix!) / `51.08%` Word**. Root cause: CTC doubled matras (`दानाावला` → `दानावला`) fixed + Maithili postposition spacing (`वस्तु सभक` vs `वस्तुसभक`).
+  - **`Baatcheet-Wake` (`"Hey Mitter"`):** **`316 → 1,050`** clean 16 kHz positive WAVs (`Indic-Tiny` + `Kokoro` + **`SYSPIN Maithili 58`** + `OpenSLR 28` SNR `5–22 dB`, zero GPL!).
+  - **`Qwen3-ASR 1.7B` LoRA V4 notebook ready** (`StopIteration` fix + `-100` label masking) — launches right after **`Baatcheet-Brain v5`** (`notebooka5ce722bd9` V14, `1,125` rows, RUNNING on Kaggle `T4 x2`).
 - **`2026-12-31 09:36 IST`:** Inbox live hai! Har 5 minute mein check hoga. Current top wins:
   - **`Baatcheet-Brain v4`:** `0.0% -> 100.0%` JSON / **`0.0% -> 84.67%` Action (`+13.56 pts` over v3, `0` risk leaks!)** on `150` unseen rows!
   - **`Baatcheet-STT`:** `Qwen3-ASR 1.7B` **`88.13%`** · `IndicConformer-HI ONNX` **`87.81%`** (`41.5s = 89.53%`) · `IndicConformer-Mai ONNX` live (`?lang=mai`)!

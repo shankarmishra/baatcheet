@@ -214,6 +214,18 @@ def build_models_summary() -> dict[str, Any]:
         except json.JSONDecodeError:
             pass
 
+    mai_acc: float | None = None
+    mai_status = "Live ONNX · Unbenchmarked" if get_indic_stt("mai").is_available() else "Not downloaded"
+    mai_bench_path = REPO_ROOT / "reports" / "maithili_stt_benchmark.json"
+    if mai_bench_path.is_file():
+        try:
+            md = json.loads(mai_bench_path.read_text(encoding="utf-8"))
+            if md.get("word_accuracy_pct") is not None:
+                mai_acc = float(md["word_accuracy_pct"])
+                mai_status = f"Measured: {mai_acc}% ({md.get('clips', 0)} clips)"
+        except (json.JSONDecodeError, ValueError, TypeError):
+            pass
+
     t1_count = 0
     if DEFAULT_SEED_PATH.is_file():
         try:
@@ -274,8 +286,8 @@ def build_models_summary() -> dict[str, Any]:
                 "id": "baatcheet-stt-indic-mai",
                 "name": "Baatcheet-STT · Maithili",
                 "base": "IndicConformer-Mai 120M int8 ONNX (MIT)",
-                "status": "Live ONNX · Unbenchmarked" if get_indic_stt("mai").is_available() else "Not downloaded",
-                "baseline_acc_pct": None,
+                "status": mai_status,
+                "baseline_acc_pct": mai_acc,
                 "post_ft_acc_pct": None,
             },
             {

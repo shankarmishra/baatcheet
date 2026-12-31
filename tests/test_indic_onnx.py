@@ -7,7 +7,7 @@ import wave
 
 import numpy as np
 
-from baatcheet_stt.indic_onnx import decode_audio_bytes, get_indic_stt, resample_linear
+from baatcheet_stt.indic_onnx import clean_indic_ctc_text, decode_audio_bytes, get_indic_stt, resample_linear
 
 
 def _make_wav_bytes(samples: np.ndarray, sr: int = 24000) -> bytes:
@@ -52,3 +52,9 @@ def test_indic_stt_availability_and_singleton() -> None:
     assert m is not a
     assert isinstance(a.is_available(), bool)
     assert isinstance(m.is_available(), bool)
+
+
+def test_clean_indic_ctc_text_normalizes_and_dedups_matras() -> None:
+    assert clean_indic_ctc_text("  दानाावला नहिी प्रधानमन्त्रीीक  ") == "दानावला नहि प्रधानमन्त्रीक"
+    assert clean_indic_ctc_text("ब\u0922\u093cैत") == "बढ़ैत"
+    assert clean_indic_ctc_text("") == ""

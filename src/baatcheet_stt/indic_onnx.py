@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import io
 from pathlib import Path
+import re
 import threading
 import time
 from typing import Any
+import unicodedata
 
 import numpy as np
 import soundfile as sf
@@ -22,6 +24,17 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_INDIC_ONNX_DIR = REPO_ROOT / "models" / "stt" / "indicconformer_hi_onnx"
 DEFAULT_INDIC_MAI_ONNX_DIR = REPO_ROOT / "models" / "stt" / "indicconformer_mai_onnx"
 TARGET_SR = 16000
+_DUP_DEVANAGARI_MATRA_RE = re.compile(r"([\u093e-\u094c\u0962\u0963])\1+")
+_BAD_MATRA_PAIR_RE = re.compile(r"([\u093f\u0940])[\u093f\u0940]+|([\u0941\u0942])[\u0941\u0942]+")
+
+
+def clean_indic_ctc_text(text: str) -> str:
+    """Apply Unicode NFC normalization and collapse impossible Devanagari vowel matra repeats."""
+    norm = unicodedata.normalize("NFC", str(text or "")).strip()
+    if not norm:
+        return ""
+    norm = _DUP_DEVANAGARI_MATRA_RE.sub(r"\1", norm)
+    return _BAD_MATRA_PAIR_RE.sub(lambda m: m.group(1) or m.group(2), norm)
 
 
 def resample_linear(audio: np.ndarray, src_sr: int, dst_sr: int = TARGET_SR) -> np.ndarray:
@@ -104,7 +117,8 @@ class IndicConformerOnnxSTT:
         parts: list[str] = []
         chunk_meta: list[dict[str, Any]] = []
         for idx, ch in enumerate(chunks):
-            txt = str(self._model.recognize(ch.audio, sample_rate=TARGET_SR) or "").strip()
+            raw_txt = str(self._model.recognize(ch.audio, sample_rate=TARGET_SR) or "").strip()
+            txt = clean_indic_ctc_text(raw_txt)
             if txt:
                 parts.append(txt)
             chunk_meta.append(

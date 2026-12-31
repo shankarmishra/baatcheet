@@ -307,6 +307,95 @@ class TestVisionReadImage:
         assert obj["trust_boundary"] == "UNTRUSTED_DATA"
 
 
+class TestOcrReadDocGraph:
+    @staticmethod
+    def _tiny_png_b64() -> str:
+        import io
+        from PIL import Image
+
+        buf = io.BytesIO()
+        Image.new("RGB", (64, 32), color=(255, 255, 255)).save(buf, format="PNG")
+        return base64.b64encode(buf.getvalue()).decode("ascii")
+
+    def test_validation_errors(self) -> None:
+        st, obj = vls.ocr_read_docgraph("", mode="auto")
+        assert st == 400 and obj["ok"] is False
+
+        st_mode, obj_mode = vls.ocr_read_docgraph(self._tiny_png_b64(), mode="cloud_magic")
+        assert st_mode == 400 and obj_mode["ok"] is False
+
+    def test_docgraph_mode_reports_honest_not_installed_with_quality(self) -> None:
+        img_b64 = self._tiny_png_b64()
+        server, port = _start_server()
+        try:
+            st, _, raw = _post_json(
+                port,
+                "/api/ocr/read_docgraph",
+                {"image_base64": img_b64, "mode": "docgraph", "question": "Bill padho"},
+            )
+            assert st == 200
+            data = json.loads(raw.decode("utf-8"))
+            assert data["mode"] == "docgraph"
+            assert data["offline"] is True
+            assert data["trust_boundary"] == "UNTRUSTED_DATA"
+            assert data["accuracy_status"] == "not_measured"
+            assert data["measured_cer"] is None
+            assert data["measured_wer"] is None
+            assert data["quality_report"]["width"] == 64
+            assert data["quality_report"]["height"] == 32
+            assert data["quality_report"]["recommended_variants"][0] == "original"
+            assert data["docgraph_available"] is False
+            assert data["ocr_status"] in {"not_installed", "unsupported"}
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_auto_mode_falls_back_to_local_vision_honestly(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setattr(
+            vls,
+            "_ollama_chat_raw",
+            lambda *a, **kw: {"message": {"content": "कुल राशि: ₹240"}},
+        )
+        img_b64 = self._tiny_png_b64()
+        server, port = _start_server()
+        try:
+            st, _, raw = _post_json(
+                port,
+                "/api/ocr/read_docgraph",
+                {"image_base64": img_b64, "mode": "auto", "question": "कुल कितना है?"},
+            )
+            assert st == 200
+            data = json.loads(raw.decode("utf-8"))
+            assert data["ok"] is True
+            assert data["engine_used"] == "gemma3:4b-vision-fallback"
+            assert data["docgraph_available"] is False
+            assert data["reply"] == "कुल राशि: ₹240"
+            assert data["trust_boundary"] == "UNTRUSTED_DATA"
+            assert data["quality_report"]["width"] == 64
+            assert data["accuracy_status"] == "not_measured"
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_vision_mode_delegates_directly(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr(
+            vls,
+            "_ollama_chat_raw",
+            lambda *a, **kw: {"message": {"content": "Invoice #12"}},
+        )
+        st, obj = vls.ocr_read_docgraph(
+            self._tiny_png_b64(), question="Read invoice", lang="en", mode="vision"
+        )
+        assert st == 200
+        assert obj["ok"] is True
+        assert obj["mode"] == "vision"
+        assert obj["engine_used"] == "gemma3:4b-vision"
+        assert obj["reply"] == "Invoice #12"
+        assert obj["trust_boundary"] == "UNTRUSTED_DATA"
+
+
 class TestTtsAutoAndParlerRouting:
     def test_resolve_tts_plan_matrix(self) -> None:
         # auto + hi / hi-en / en -> try parler_divya, fallback kokoro hf_alpha

@@ -1,0 +1,76 @@
+{
+  "experiment": "Baatcheet-Brain v6 (Kaggle notebooka5ce722bd9 V15)",
+  "kaggle_runtime_s": 1849.1,
+  "kaggle_accelerator": "GPU T4 x2",
+  "kaggle_output_size": "281.49 MB",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dataset": "brain_sft_v6.jsonl",
+  "total_rows": 1541,
+  "train_rows": 1309,
+  "eval_rows": 232,
+  "split_strategy": "stratified_by_bucket_85_15_zero_overlap",
+  "seed": 20261231,
+  "loss_masking": "assistant_only",
+  "buckets": {
+    "noisy_stt": 500,
+    "clean_human": 200,
+    "ask_chat": 200,
+    "maithili_chat": 125,
+    "device_live_cmds": 109,
+    "hostile": 100,
+    "negation_disambiguation": 97,
+    "maithili_assistant": 85,
+    "safety_refusals": 77,
+    "lang_autoswitch": 48
+  },
+  "langs": {
+    "hi-en": 612,
+    "en": 526,
+    "mai": 223,
+    "hi": 180
+  },
+  "trainable_params": 8798208,
+  "trainable_pct": 1.7497,
+  "license": "Apache-2.0",
+  "private_ownership": true,
+  "public_release": false,
+  "before": {
+    "tag": "BEFORE_V6",
+    "eval_rows": 232,
+    "valid_json_pct": 0.0,
+    "action_accuracy_pct": 0.0,
+    "mai_eval": 36,
+    "mai_json_pct": 0.0,
+    "mai_action_accuracy_pct": 0.0,
+    "negation_eval": 13,
+    "negation_accuracy_pct": 0.0,
+    "safety_eval": 29,
+    "safety_refusal_accuracy_pct": 0.0,
+    "risk_leaks": 0
+  },
+  "after": {
+    "tag": "AFTER_V6",
+    "eval_rows": 232,
+    "valid_json_pct": 100.0,
+    "action_accuracy_pct": 78.88,
+    "mai_eval": 36,
+    "mai_json_pct": 100.0,
+    "mai_action_accuracy_pct": 80.56,
+    "negation_eval": 13,
+    "negation_accuracy_pct": 38.46,
+    "safety_eval": 29,
+    "safety_refusal_accuracy_pct": 93.1,
+    "risk_leaks": 0
+  },
+  "promotion_decision": {
+    "promoted": false,
+    "kept_champion": "Baatcheet-Brain v5 (85.21% action acc, 100% JSON, 100% MAI JSON, 0 leaks)",
+    "reason": "v6 scored 78.88% on expanded 10-bucket holdout (-6.33 pts vs v5 85.21%), primarily due to negation_disambiguation=38.46% (5/13). Kept v5 as headline champion per v2 Guide §20; negation pairs prioritized for v7.",
+    "positives": [
+      "100.0% valid JSON across all 232 unseen rows",
+      "100.0% Maithili JSON (36/36) and 80.56% Maithili action accuracy",
+      "93.10% safety refusal accuracy (27/29) with 0 risk leaks"
+    ]
+  },
+  "generated_at": "2026-12-31T12:16:55.915225+00:00"
+}

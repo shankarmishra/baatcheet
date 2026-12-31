@@ -266,4 +266,46 @@ class DynamicAppsAndVisionClientTest {
         assertNotNull(spoken.lastOrNull())
         assertEquals("FakeApp isn't installed", spoken.last())
     }
+
+    @Test
+    fun `DocGraphReadResult parses honest not_installed and vision fallback responses`() {
+        val notInstalled = """
+            {
+              "ok": false,
+              "mode": "docgraph",
+              "engine_used": "null_fallback",
+              "ocr_status": "not_installed",
+              "docgraph_available": false,
+              "raw_text": "",
+              "trust_boundary": "UNTRUSTED_DATA",
+              "accuracy_status": "not_measured",
+              "error": "No offline OCR engine installed"
+            }
+        """.trimIndent()
+        val r1 = VoiceLabClient.parseDocGraphReadResponse(notInstalled)
+        assertFalse(r1.ok)
+        assertEquals("docgraph", r1.mode)
+        assertEquals("not_installed", r1.ocrStatus)
+        assertFalse(r1.docGraphAvailable)
+        assertEquals("UNTRUSTED_DATA", r1.trustBoundary)
+        assertEquals("not_measured", r1.accuracyStatus)
+
+        val fallback = """
+            {
+              "ok": true,
+              "mode": "auto",
+              "engine_used": "gemma3:4b-vision-fallback",
+              "ocr_status": "not_installed",
+              "docgraph_available": false,
+              "raw_text": "",
+              "reply": "Total: 240",
+              "trust_boundary": "UNTRUSTED_DATA",
+              "accuracy_status": "not_measured"
+            }
+        """.trimIndent()
+        val r2 = VoiceLabClient.parseDocGraphReadResponse(fallback)
+        assertTrue(r2.ok)
+        assertEquals("gemma3:4b-vision-fallback", r2.engineUsed)
+        assertEquals("Total: 240", r2.reply)
+    }
 }

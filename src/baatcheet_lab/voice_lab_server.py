@@ -821,6 +821,128 @@ def vision_read_image(
         }
 
 
+def ocr_read_docgraph(
+    image_b64: str,
+    question: str = "",
+    lang: str | None = None,
+    mode: str = "auto",
+) -> tuple[int, dict[str, Any]]:
+    """Unified offline DocGraph OCR endpoint with honest status and optional vision fallback.
+
+    - mode='docgraph': runs BaatcheetOcrPipeline -> DocGraph v1 strictly offline (never fakes weights).
+    - mode='vision': delegates to local Ollama gemma3:4b vision reader (UNTRUSTED_DATA).
+    - mode='auto': runs DocGraph first; if local OCR engine weights are not installed, attaches
+      real ImageQualityAnalyzer metrics + falls back honestly to local gemma3:4b vision.
+    """
+    t0 = time.perf_counter()
+    eff_mode = (mode or "auto").strip().lower()
+    if eff_mode not in {"auto", "docgraph", "vision"}:
+        return 400, {"ok": False, "error": f"Invalid mode '{mode}'; expected auto, docgraph, or vision"}
+
+    raw_b64 = (image_b64 or "").strip()
+    if not raw_b64:
+        return 400, {"ok": False, "error": "Missing image_b64 or image_base64"}
+    if raw_b64.startswith("data:") and "," in raw_b64:
+        raw_b64 = raw_b64.split(",", 1)[1].strip()
+    if len(raw_b64) > (MAX_VISION_IMAGE_BYTES * 4 // 3) + 1024:
+        return 413, {"ok": False, "error": "Image exceeds 8 MB limit"}
+    try:
+        decoded = base64.b64decode(raw_b64, validate=True)
+    except Exception:
+        return 400, {"ok": False, "error": "Invalid base64 image payload"}
+    if not decoded:
+        return 400, {"ok": False, "error": "Empty image payload"}
+    if len(decoded) > MAX_VISION_IMAGE_BYTES:
+        return 413, {"ok": False, "error": "Image exceeds 8 MB limit"}
+
+    clean_q = (question or "").strip()
+    eff_lang = _resolve_lang_code(clean_q, lang)
+
+    if eff_mode == "vision":
+        st, vres = vision_read_image(raw_b64, question=clean_q, lang=eff_lang)
+        vres["mode"] = "vision"
+        vres["engine_used"] = "gemma3:4b-vision"
+        vres["docgraph_available"] = False
+        return st, vres
+
+    from baatcheet_ocr import (
+        BaatcheetOcrPipeline,
+        OcrRequest,
+        OcrStatus,
+        detect_repetition_loop,
+        ocr_result_to_docgraph,
+    )
+
+    pipeline = BaatcheetOcrPipeline()
+    req_langs = ("hi", "en") if eff_lang in {"hi", "hi-en", "mai"} else ("en", "hi")
+    ocr_res = pipeline.run(OcrRequest(image_bytes=decoded, requested_languages=req_langs))
+
+    quality_summary: dict[str, Any] | None = (
+        ocr_res.quality_report.to_dict() if ocr_res.quality_report is not None else None
+    )
+
+    # Case 1: Real offline OCR engine produced output
+    if ocr_res.status == OcrStatus.OK:
+        docgraph = ocr_result_to_docgraph(ocr_res)
+        rep_report = detect_repetition_loop(ocr_res.raw_text)
+        dg_dict = docgraph.to_dict()
+        return 200, {
+            "ok": True,
+            "mode": eff_mode,
+            "engine_used": ocr_res.engine_id,
+            "ocr_status": ocr_res.status.value,
+            "docgraph_available": True,
+            "raw_text": ocr_res.raw_text,
+            "docgraph": dg_dict,
+            "repetition_loop_detected": rep_report.loop_detected,
+            "quality_report": quality_summary,
+            "warnings": list(ocr_res.warnings),
+            "accuracy_status": ocr_res.accuracy_status,
+            "measured_cer": ocr_res.measured_cer,
+            "measured_wer": ocr_res.measured_wer,
+            "trust_boundary": "UNTRUSTED_DATA",
+            "lang": eff_lang,
+            "offline": True,
+            "latency_s": round(time.perf_counter() - t0, 4),
+        }
+
+    # Case 2: Local OCR weights not installed or rejected input — report honestly!
+    payload: dict[str, Any] = {
+        "ok": False,
+        "mode": eff_mode,
+        "engine_used": ocr_res.engine_id,
+        "ocr_status": ocr_res.status.value,
+        "docgraph_available": False,
+        "raw_text": "",
+        "docgraph": None,
+        "quality_report": quality_summary,
+        "warnings": list(ocr_res.warnings),
+        "error": ocr_res.error_message or f"Offline OCR engine status: {ocr_res.status.value}",
+        "accuracy_status": "not_measured",
+        "measured_cer": None,
+        "measured_wer": None,
+        "trust_boundary": "UNTRUSTED_DATA",
+        "lang": eff_lang,
+        "offline": True,
+        "latency_s": round(time.perf_counter() - t0, 4),
+    }
+
+    if eff_mode == "auto" and ocr_res.status in {OcrStatus.NOT_INSTALLED, OcrStatus.UNSUPPORTED}:
+        vst, vres = vision_read_image(raw_b64, question=clean_q, lang=eff_lang)
+        payload["vision_fallback_status"] = vst
+        if vst == 200 and vres.get("ok"):
+            payload["ok"] = True
+            payload["engine_used"] = "gemma3:4b-vision-fallback"
+            payload["reply"] = vres.get("reply", "")
+            payload["error"] = None
+        else:
+            payload["vision_error"] = vres.get("error")
+        payload["latency_s"] = round(time.perf_counter() - t0, 4)
+        return 200 if payload["ok"] else 503, payload
+
+    return (400 if ocr_res.status == OcrStatus.REJECTED_INPUT else 200), payload
+
+
 def resolve_tts_plan(text: str, voice: str, lang: str | None = None) -> dict[str, Any]:
     """Choose primary & fallback TTS engine/voice honestly from text, voice, and language."""
     req_voice = (voice or "").strip() or KOKORO_DEFAULT_VOICE
@@ -1423,6 +1545,15 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                 question = str(payload.get("question") or "").strip()
                 lang = str(payload.get("lang") or "").strip() or None
                 status, res_obj = vision_read_image(image_b64, question=question, lang=lang)
+                self._send_json(res_obj, status=status)
+                return
+
+            if parsed.path == "/api/ocr/read_docgraph":
+                image_b64 = str(payload.get("image_b64") or payload.get("image_base64") or "").strip()
+                question = str(payload.get("question") or "").strip()
+                lang = str(payload.get("lang") or "").strip() or None
+                mode = str(payload.get("mode") or "auto").strip()
+                status, res_obj = ocr_read_docgraph(image_b64, question=question, lang=lang, mode=mode)
                 self._send_json(res_obj, status=status)
                 return
 

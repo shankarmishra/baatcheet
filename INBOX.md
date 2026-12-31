@@ -14,6 +14,15 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 17:48 IST`:** **3 Big Wins Live! (RTX 3050 Studio Voice + Brain v6 Honest Result + DocGraph OCR Endpoint!)**
+  1. **RTX 3050 CUDA `Indic-Parler-TTS` (`44.1 kHz`, `Apache-2.0`) IS LIVE (`127.0.0.1:8790`):** Fits completely on your RTX 3050 (`1,814.4 MB / 4,095.5 MB` VRAM, `bfloat16`, zero CPU offload!), loads in `11.7s`, `parler_divya` speaks crystal clear (`IndicConformer` STT verified!).
+  2. **`Baatcheet-Brain v6` (`notebooka5ce722bd9` V15, `1849.1s`, `281.49 MB`) COMPLETED:**
+     - **Valid JSON:** `100.0%` (`232/232`) · **Maithili JSON:** `100.0%` (`36/36`) · **Maithili Action:** `80.56%` · **Safety Refusal:** `93.10%` (`27/29`) · **Risk Leaks:** **`0`**
+     - **Overall Action Accuracy:** **`78.88%`** on the harder 10-bucket holdout (`negation_disambiguation = 38.46%` (`5/13`)!). Per **v2 Guide §20**, **kept `Brain v5` (`85.21%`) as champion** and logged exact bottleneck for `Brain v7`!
+  3. **OCR + Phone Brain Approved Plan EXECUTED (`45/45` pytest + Android Gradle `BUILD SUCCESSFUL`):**
+     - Fixed `open_app` empty `args:{}` (`c4e6de3`), `camera_read` promotion, and Android `image_base64` key mismatch (`e4abf3a`).
+     - Added **`POST /api/ocr/read_docgraph`** (`auto`/`docgraph`/`vision` modes, honest `not_installed` + real `cv2` quality report, `UNTRUSTED_DATA`), Android `VoiceLabClient.readDocGraph()`, `docs/PHONE_BRAIN_V6_DEPLOYMENT.md`, and set `INSTALL_DEPS = True` in `baatcheet_docgraph_kaggle_v1.ipynb`.
+     - **Phone heads-up:** Open **`com.baatcheet.assistant.power` (`0.1.0-power`)** on `Infinix X693` (NOT the older `0.1.0` standard icon).
 - **`2026-12-31 17:16 IST`:** **Kaggle `Qwen3-ASR 1.7B` LoRA V5 Result + Unified 10-PDF Master Plan v2.0!**
   - **`Qwen3-ASR 1.7B` LoRA V5 (`2233.1s`, `ok_steps=588`, `loss 0.4365→0.1675`, `1.3 GB` output):** First REAL working LoRA run! **`en` rose `98.33%→100.0%`**, `en-in=100.0%`, **`hi` dipped `-0.37 pts` (`87.80%→87.43%`)** → **`88.13%` → `87.80%` (`-0.33 pts`)**. Per **v2 Guide §20**, **kept `88.13%` baseline as champion** and logged negative result honestly!
   - **Unified Master Plan v2.0** (`docs/BAATCHEET_V2_MASTER_EXECUTION_PLAN.md`) written covering **all 10 PDFs** (12 concrete phases: Governance/Rights → `Brain v6` → Offline OCR → Android Capability Engine & Verifier → `Indic-Parler` `CC-BY-4.0` FT → Maithili → Qwen3 V6 Hinglish → 4-tier Memory → On-Device Airplane-Mode → Field Wake → Vision/Gallery → Release Gate).

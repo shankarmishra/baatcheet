@@ -75,6 +75,19 @@ data class VisionReadResult(
     val error: String? = null
 )
 
+data class DocGraphReadResult(
+    val ok: Boolean,
+    val mode: String = "auto",
+    val engineUsed: String = "",
+    val ocrStatus: String = "",
+    val docGraphAvailable: Boolean = false,
+    val rawText: String = "",
+    val reply: String = "",
+    val trustBoundary: String = "UNTRUSTED_DATA",
+    val accuracyStatus: String = "not_measured",
+    val error: String? = null
+)
+
 data class WakeScoreResult(
     val ok: Boolean,
     val phrase: String = "Hey Mitter",
@@ -104,6 +117,7 @@ class VoiceLabClient {
         private const val VISION_READ_TIMEOUT_MS = 25000
         private const val BRAIN_ACT_PATH = "/api/brain/act"
         private const val VISION_READ_PATH = "/api/vision/read_image"
+        private const val OCR_DOCGRAPH_PATH = "/api/ocr/read_docgraph"
 
         private fun unescapeJsonString(raw: String): String {
             val sb = StringBuilder(raw.length)
@@ -347,6 +361,42 @@ class VoiceLabClient {
             )
         }
 
+        /**
+         * Pure-Kotlin parser for `POST /api/ocr/read_docgraph` responses.
+         * Keeps rawText immutable and preserves honest `not_measured` / `UNTRUSTED_DATA` tags.
+         */
+        internal fun parseDocGraphReadResponse(raw: String): DocGraphReadResult {
+            val trimmed = raw.trim()
+            if (!trimmed.startsWith("{") || !trimmed.endsWith("}")) {
+                return DocGraphReadResult(
+                    ok = false,
+                    error = "Invalid DocGraph OCR response JSON"
+                )
+            }
+            val serverErr = jsonStringField(trimmed, "error")
+            val mode = jsonStringField(trimmed, "mode") ?: "auto"
+            val engineUsed = jsonStringField(trimmed, "engine_used") ?: ""
+            val ocrStatus = jsonStringField(trimmed, "ocr_status") ?: ""
+            val docGraphAvailable = jsonBooleanField(trimmed, "docgraph_available") ?: false
+            val rawText = jsonStringField(trimmed, "raw_text") ?: ""
+            val reply = jsonStringField(trimmed, "reply") ?: rawText
+            val trustBoundary = jsonStringField(trimmed, "trust_boundary") ?: "UNTRUSTED_DATA"
+            val accuracyStatus = jsonStringField(trimmed, "accuracy_status") ?: "not_measured"
+            val ok = jsonBooleanField(trimmed, "ok") ?: false
+            return DocGraphReadResult(
+                ok = ok,
+                mode = mode,
+                engineUsed = engineUsed,
+                ocrStatus = ocrStatus,
+                docGraphAvailable = docGraphAvailable,
+                rawText = rawText,
+                reply = reply,
+                trustBoundary = trustBoundary,
+                accuracyStatus = accuracyStatus,
+                error = serverErr
+            )
+        }
+
         internal fun effectiveWakeThreshold(ttsSpeaking: Boolean): Double =
             if (ttsSpeaking) WAKE_TTS_SPEAKING_THRESHOLD else WAKE_DEFAULT_THRESHOLD
 
@@ -578,6 +628,43 @@ class VoiceLabClient {
             VisionReadResult(
                 ok = false,
                 error = "Couldn't reach vision reader — ${t.javaClass.simpleName}"
+            )
+        }
+    }
+
+    /**
+     * Sends a JPEG image to `POST /api/ocr/read_docgraph` (clean-room DocGraph v1 with honest
+     * offline status and optional local vision fallback when `mode = "auto"`).
+     */
+    fun readDocGraph(
+        baseUrl: String,
+        imageBytes: ByteArray,
+        question: String = "",
+        mode: String = "auto",
+        lang: String? = null
+    ): DocGraphReadResult {
+        if (imageBytes.isEmpty()) {
+            return DocGraphReadResult(ok = false, error = "Empty image")
+        }
+        return try {
+            val b64 = Base64.getEncoder().encodeToString(imageBytes)
+            val bodyBuilder = StringBuilder("{")
+            bodyBuilder.append("\"image_base64\":").append(jsonQuote(b64))
+            bodyBuilder.append(",\"mode\":").append(jsonQuote(mode))
+            if (question.isNotBlank()) {
+                bodyBuilder.append(",\"question\":").append(jsonQuote(question))
+            }
+            if (!lang.isNullOrBlank()) {
+                bodyBuilder.append(",\"lang\":").append(jsonQuote(lang))
+            }
+            bodyBuilder.append("}")
+            val raw = post("${cleanUrl(baseUrl)}$OCR_DOCGRAPH_PATH", bodyBuilder.toString(), VISION_READ_TIMEOUT_MS)
+            parseDocGraphReadResponse(raw)
+        } catch (t: Throwable) {
+            DocGraphReadResult(
+                ok = false,
+                mode = mode,
+                error = "Couldn't reach DocGraph OCR — ${t.javaClass.simpleName}"
             )
         }
     }

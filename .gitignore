@@ -55,6 +55,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+venv_tts_gpu/
 .cache/
 .DS_Store
 Thumbs.db

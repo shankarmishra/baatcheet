@@ -23,8 +23,9 @@ models/
 *.engine
 *.tflite
 
-# Raw & generated audio / video / archives
+# Raw & generated audio / video / archives / private synthetic OCR images
 data/audio/
+data/ocr_private_v1/
 reports/tts_samples/
 *.wav
 *.mp3

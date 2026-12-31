@@ -1,0 +1,231 @@
+{
+  "audit_schema": "baatcheet.ocr_license_audit.v1",
+  "audited_at_utc": "2026-12-31T11:55:39.978632+00:00",
+  "policy_excluded": [
+    "BharatSceneText (CC-BY-SA-4.0 — excluded by policy)",
+    "EasyOCR (not installed / excluded by policy)",
+    "GPL/AGPL/NC/SA datasets",
+    "AWS Textract scraping / paid OCR APIs"
+  ],
+  "summary_counts": {
+    "SAFE_PERMISSIVE": 3,
+    "RESTRICTED_OR_NC_SA": 1
+  },
+  "datasets": [
+    {
+      "repo_id": "visionbhai/language",
+      "api_url": "https://huggingface.co/api/datasets/visionbhai/language",
+      "readme_url": "https://huggingface.co/datasets/visionbhai/language/raw/main/README.md",
+      "http_status": 200,
+      "exists": true,
+      "gated": false,
+      "private": false,
+      "card_license": "apache-2.0",
+      "license_tags": [
+        "license:apache-2.0"
+      ],
+      "language_tags": [
+        "language:hi",
+        "language:bn",
+        "language:kn"
+      ],
+      "task_tags": [
+        "task_categories:image-to-text"
+      ],
+      "downloads": 22322,
+      "likes": 0,
+      "last_modified": "2026-09-08T16:02:28.000Z",
+      "sibling_count": 44252,
+      "readme_http_status": 200,
+      "readme_license_lines": [
+        "license: apache-2.0"
+      ],
+      "baatcheet_policy_status": "SAFE_PERMISSIVE",
+      "baatcheet_policy_note": "Structured HF metadata confirms permissive license(s): ['apache-2.0'].",
+      "sample_files": [
+        ".gitattributes",
+        "README.md",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_1.jpg",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_10.jpg",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_11.jpg",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_12.jpg",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_13.jpg",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_14.jpg",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_15.jpg",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_16.jpg",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_17.jpg",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_18.jpg",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_19.jpg",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_2.jpg",
+        "bengali/bengali/1_New_Annoatation_Google/01_bengali_word_images/100/image/12680_20.jpg"
+      ],
+      "card_license_name": null,
+      "card_license_link": null
+    },
+    {
+      "repo_id": "ai4bharat/indicdlp",
+      "api_url": "https://huggingface.co/api/datasets/ai4bharat/indicdlp",
+      "readme_url": "https://huggingface.co/datasets/ai4bharat/indicdlp/raw/main/README.md",
+      "http_status": 200,
+      "exists": true,
+      "gated": "auto",
+      "private": false,
+      "card_license": "mit",
+      "license_tags": [
+        "license:mit"
+      ],
+      "language_tags": [
+        "language:as",
+        "language:bn",
+        "language:en",
+        "language:gu",
+        "language:hi",
+        "language:kn",
+        "language:ml",
+        "language:mr",
+        "language:or",
+        "language:pa",
+        "language:ta",
+        "language:te"
+      ],
+      "task_tags": [],
+      "downloads": 1273,
+      "likes": 13,
+      "last_modified": "2025-09-24T06:12:22.000Z",
+      "sibling_count": 214,
+      "readme_http_status": 401,
+      "readme_license_lines": [],
+      "baatcheet_policy_status": "SAFE_PERMISSIVE",
+      "baatcheet_policy_note": "Structured HF metadata confirms permissive license(s): ['mit'].",
+      "sample_files": [
+        ".gitattributes",
+        ".gitignore",
+        "README.md",
+        "UED-mini_annotations.zip",
+        "data/test-00000-of-00023-0610d39c863582f4.parquet",
+        "data/test-00001-of-00023-a8fd81a9d1f24972.parquet",
+        "data/test-00002-of-00023-e98eb6ce4507ab6d.parquet",
+        "data/test-00003-of-00023-cdf4182d1b634c33.parquet",
+        "data/test-00004-of-00023-f1ef3cebc36e0865.parquet",
+        "data/test-00005-of-00023-9092007bfcd48e09.parquet",
+        "data/test-00006-of-00023-c50a39c538d98326.parquet",
+        "data/test-00007-of-00023-5705ee02d54dbd8f.parquet",
+        "data/test-00008-of-00023-6eca589ea8063f61.parquet",
+        "data/test-00009-of-00023-0af1882613eadac8.parquet",
+        "data/test-00010-of-00023-25479d1c906500c4.parquet"
+      ],
+      "card_license_name": null,
+      "card_license_link": null
+    },
+    {
+      "repo_id": "hari31416/hindi-english-line-ocr",
+      "api_url": "https://huggingface.co/api/datasets/hari31416/hindi-english-line-ocr",
+      "readme_url": "https://huggingface.co/datasets/hari31416/hindi-english-line-ocr/raw/main/README.md",
+      "http_status": 200,
+      "exists": true,
+      "gated": false,
+      "private": false,
+      "card_license": "other",
+      "license_tags": [
+        "license:other"
+      ],
+      "language_tags": [
+        "language:hi",
+        "language:en"
+      ],
+      "task_tags": [
+        "task_categories:image-to-text"
+      ],
+      "downloads": 539,
+      "likes": 0,
+      "last_modified": "2026-11-26T04:51:11.000Z",
+      "sibling_count": 46,
+      "readme_http_status": 200,
+      "readme_license_lines": [
+        "license: other",
+        "This dataset is released under `license: other` for non-commercial academic research, machine learning evaluation, and OCR benchmarking:",
+        "- Synthetic Subset: Derived from open-source text corpora (Hindi Wikipedia, CC BY-SA 4.0) and rendered using fonts licensed under SIL Open Font License (OFL) or Apache 2.0."
+      ],
+      "baatcheet_policy_status": "RESTRICTED_OR_NC_SA",
+      "baatcheet_policy_note": "HF metadata lists license='other' and README explicitly cites non-commercial/SA/copyleft terms — EXCLUDED by policy.",
+      "sample_files": [
+        ".gitattributes",
+        "README.md",
+        "audit.json",
+        "data/test-00000-of-00001.parquet",
+        "data/train-00000-of-00008.parquet",
+        "data/train-00001-of-00008.parquet",
+        "data/train-00002-of-00008.parquet",
+        "data/train-00003-of-00008.parquet",
+        "data/train-00004-of-00008.parquet",
+        "data/train-00005-of-00008.parquet",
+        "data/train-00006-of-00008.parquet",
+        "data/train-00007-of-00008.parquet",
+        "data/validation-00000-of-00001.parquet",
+        "metadata/annotations.jsonl",
+        "metadata/characters.json"
+      ],
+      "card_license_name": null,
+      "card_license_link": null
+    },
+    {
+      "repo_id": "sarvamai/indic-ocr-bench",
+      "api_url": "https://huggingface.co/api/datasets/sarvamai/indic-ocr-bench",
+      "readme_url": "https://huggingface.co/datasets/sarvamai/indic-ocr-bench/raw/main/README.md",
+      "http_status": 200,
+      "exists": true,
+      "gated": false,
+      "private": false,
+      "card_license": "apache-2.0",
+      "license_tags": [
+        "license:apache-2.0"
+      ],
+      "language_tags": [
+        "language:as",
+        "language:bn",
+        "language:brx",
+        "language:doi",
+        "language:en",
+        "language:gu",
+        "language:hi",
+        "language:kn",
+        "language:ks",
+        "language:kok",
+        "language:mai",
+        "language:ml",
+        "language:mni",
+        "language:mr",
+        "language:ne",
+        "language:or",
+        "language:pa",
+        "language:sa",
+        "language:sat",
+        "language:sd"
+      ],
+      "task_tags": [
+        "task_categories:image-to-text",
+        "task_categories:text-generation"
+      ],
+      "downloads": 1366,
+      "likes": 21,
+      "last_modified": "2026-09-21T14:49:18.000Z",
+      "sibling_count": 6,
+      "readme_http_status": 200,
+      "readme_license_lines": [
+        "license: apache-2.0"
+      ],
+      "baatcheet_policy_status": "SAFE_PERMISSIVE",
+      "baatcheet_policy_note": "Structured HF metadata confirms permissive license(s): ['apache-2.0'].",
+      "sample_files": [
+        ".gitattributes",
+        "README.md",
+        "metrics.py",
+        "small_representative/small_representative-00000-of-00001.parquet",
+        "test/test-00000-of-00002.parquet",
+        "test/test-00001-of-00002.parquet"
+      ],
+      "card_license_name": null,
+      "card_license_link": null
+    }
+  ]
+}

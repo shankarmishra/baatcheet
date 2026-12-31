@@ -322,7 +322,7 @@ class MainActivity : AppCompatActivity() {
         ttsEngine = AndroidTextToSpeechEngine(
             context = this,
             neuralTtsUrlProvider = { labBaseUrl },
-            neuralVoiceProvider = { "hf_alpha" },
+            neuralVoiceProvider = { "indic_hi_female" },
             onSpeakingChanged = { speaking ->
                 runOnUiThread {
                     if (!isFinishing && !isDestroyed) {

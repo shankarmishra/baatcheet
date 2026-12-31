@@ -14,6 +14,7 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 18:38 IST`:** **Kaggle `GPU T4 ×2` LIVE — `Baatcheet-DocGraph v1` OCR (`notebook71c5aa7615`) Running!** (`Internet ON`, `INSTALL_DEPS=True`, queued next: `Indic-Parler-TTS CC-BY-4.0 FT` → `Brain v7` `1,689` rows!)
 - **`2026-12-31 18:35 IST`:** **Fixed ALL 4 Phone Regressions + Added Safe On-Screen Control + Built `Brain v7` (`1,689` rows)!**
   1. **Why TTS regressed vs morning (`subah`) — FIXED:**
      - Morning used fast crisp **`Kokoro-82M`** + native **`SYSPIN Maithili`**. Switching default to stock `parler_divya` added `4–6.5s` latency & `WinError 10053` aborts, AND `_MAITHILI_MARKERS` missed Romanized Maithili (`"hamar naam ki chaiy"` / `"amar naam ki che"`).

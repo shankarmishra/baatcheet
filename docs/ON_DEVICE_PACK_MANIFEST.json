@@ -1,0 +1,154 @@
+{
+  "schema": "baatcheet.on_device_pack_manifest.v1",
+  "generated_at": "2026-12-31T14:23:16.839632+00:00",
+  "private_ownership": true,
+  "m9_public_release": false,
+  "target_device": "Infinix X693 (arm64-v8a, Android 11 API 30, 5.7 GB RAM)",
+  "packs": [
+    {
+      "id": "wake_hey_avi_v1",
+      "kind": "wake",
+      "path": "models/wake/hey_avi_v1.onnx",
+      "size_mb": 0.21,
+      "sha256": "e516496ac2e416e06a1c20b7ff399769bda5a85ef6342959c67c79d2eb06e957",
+      "license": "100% Private (Indic-Tiny/Kokoro/OpenSLR28)",
+      "bundled_in_apk": true,
+      "delivery": "bundled_in_apk"
+    },
+    {
+      "id": "stt_indicconformer_hi_int8",
+      "kind": "stt",
+      "path": "models/stt/indicconformer_hi_onnx/model.int8.onnx",
+      "size_mb": 131.3,
+      "sha256": "c2044177b6d44494fe40be755466845a4c7bd1b5a5d1f6a15b33b2b4ba6011cd",
+      "license": "MIT",
+      "bundled_in_apk": false,
+      "delivery": "side_load_pack"
+    },
+    {
+      "id": "stt_indicconformer_mai_int8",
+      "kind": "stt",
+      "path": "models/stt/indicconformer_mai_onnx/model.int8.onnx",
+      "size_mb": 131.3,
+      "sha256": "6280bd170a560d6ffe418e9362d9e4f58e23c871baaf9490eaecfac5bd45615f",
+      "license": "MIT",
+      "bundled_in_apk": false,
+      "delivery": "side_load_pack"
+    },
+    {
+      "id": "tts_indic_tiny_hi",
+      "kind": "tts",
+      "path": "models/tts/indic_tiny_tts_hindi/onnx",
+      "size_mb": 86.8,
+      "file_count": 4,
+      "files": [
+        {
+          "file": "models/tts/indic_tiny_tts_hindi/onnx/flow_decoder.onnx",
+          "size_mb": 18.28,
+          "sha256": "923a0472ec4d4c05c43bfc8ea512f8f762cf447b9f6ce1f01043144e1f6d1252"
+        },
+        {
+          "file": "models/tts/indic_tiny_tts_hindi/onnx/onnx_manifest.json",
+          "size_mb": 0.0,
+          "sha256": "30ce6bb339f2d27b0aada791c57f4197b2dd9ddd7d710dbcb36eb095bd5f762f"
+        },
+        {
+          "file": "models/tts/indic_tiny_tts_hindi/onnx/text_encoder.onnx",
+          "size_mb": 16.88,
+          "sha256": "38df505ea822800d91a13bdc4a670f81ee964e9e0fe24a705590859fe7cfd08f"
+        },
+        {
+          "file": "models/tts/indic_tiny_tts_hindi/onnx/vocoder.onnx",
+          "size_mb": 51.64,
+          "sha256": "44d36238a761750447038895ab194e2378f6f4ba2c2d089a4766fa52810ef353"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "bundled_in_apk": false,
+      "delivery": "side_load_pack"
+    },
+    {
+      "id": "tts_indic_tiny_en",
+      "kind": "tts",
+      "path": "models/tts/indic_tiny_tts_english/onnx",
+      "size_mb": 86.8,
+      "file_count": 4,
+      "files": [
+        {
+          "file": "models/tts/indic_tiny_tts_english/onnx/flow_decoder.onnx",
+          "size_mb": 18.28,
+          "sha256": "5b6a911751f8dfd8e01feb05ae281c4bfde7cb6df2e90ae7870b3685dc582d05"
+        },
+        {
+          "file": "models/tts/indic_tiny_tts_english/onnx/onnx_manifest.json",
+          "size_mb": 0.0,
+          "sha256": "203af9c6caf6ade50d6f9a7b8684df2287997da8f1d1c7e7e3329cf1c95162a6"
+        },
+        {
+          "file": "models/tts/indic_tiny_tts_english/onnx/text_encoder.onnx",
+          "size_mb": 16.87,
+          "sha256": "e2e6f4cac08a0b4f8a39e4306df42066930b90fbce27a70453aaa68f91c74873"
+        },
+        {
+          "file": "models/tts/indic_tiny_tts_english/onnx/vocoder.onnx",
+          "size_mb": 51.64,
+          "sha256": "44d36238a761750447038895ab194e2378f6f4ba2c2d089a4766fa52810ef353"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "bundled_in_apk": false,
+      "delivery": "side_load_pack"
+    },
+    {
+      "id": "tts_kokoro_onnx",
+      "kind": "tts",
+      "path": "models/tts/kokoro_onnx/onnx",
+      "size_mb": 82.05,
+      "file_count": 1,
+      "files": [
+        {
+          "file": "models/tts/kokoro_onnx/onnx/model_q8f16.onnx",
+          "size_mb": 82.05,
+          "sha256": "04c658aec1b6008857c2ad10f8c589d4180d0ec427e7e6118ceb487e215c3cd0"
+        }
+      ],
+      "license": "Apache-2.0",
+      "bundled_in_apk": false,
+      "delivery": "side_load_pack"
+    },
+    {
+      "id": "tts_syspin_mai_female",
+      "kind": "tts",
+      "path": "models/tts/syspin_maithili_female/mt_female_vits_30hrs.pt",
+      "size_mb": 317.83,
+      "sha256": "8e8099493e5e8d2267e5dfea922afeef1c8c680c8372480f3bbd15218f60f7d6",
+      "license": "CC-BY-4.0",
+      "bundled_in_apk": false,
+      "delivery": "export_onnx_pending"
+    },
+    {
+      "id": "tts_syspin_mai_male",
+      "kind": "tts",
+      "path": "models/tts/syspin_maithili_male/mt_male_vits_30hrs.pt",
+      "size_mb": 317.82,
+      "sha256": "cb77b01fea9f06c9ab51cb580509ed513d73954704fb75ef6bb1a71ede919501",
+      "license": "CC-BY-4.0",
+      "bundled_in_apk": false,
+      "delivery": "export_onnx_pending"
+    },
+    {
+      "id": "brain_qwen25_05b_lora_v7",
+      "kind": "brain",
+      "license": "Apache-2.0",
+      "kaggle_kernel": "shankarmishra1/notebook6c6f426114",
+      "kaggle_version": 2,
+      "eval_action_pct_252": 83.73,
+      "eval_negation_pct": 70.37,
+      "eval_safety_pct": 96.88,
+      "risk_leaks": 0,
+      "target_format": "Q4_K_M GGUF (~350 MB)",
+      "delivery": "merge_quantize_pending",
+      "bundled_in_apk": false
+    }
+  ]
+}

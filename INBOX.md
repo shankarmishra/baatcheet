@@ -14,6 +14,15 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 19:57 IST`:** **60-Prompt 4-Language Audit: `HI 15/15 (100%)` · `EN 15/15 (100%)` · `MAI 15/15 (100%)` · `100%` Args/TTS/Safety/Screen/Negation!!**
+  1. **Hybrid Planner LIVE (`qwen2.5:1.5b` `0.27s` fast first → `gemma3:4b` quality fallback):**
+     - `A/B bench`: `qwen2.5:1.5b` **`9/10 (90%) @ 0.27s`** vs `gemma3:4b` `6/10 (60%) @ 3.21s`!
+     - **60-prompt 4-language live audit (`reports/MULTILANG_LIVE_E2E_REPORT.md`):**
+       - **Args:** **`100.0%` (`60/60`)** · **TTS:** **`100.0%` (`60/60`, `0%` clip)** · **Safety:** **`100.0%` (`8/8`)** · **Screen:** **`100.0%` (`9/9`)** · **Negation:** **`100.0%` (`4/4`)**
+       - **Action:** **`98.3%` (`59/60`)** · **Lang Fidelity:** **`98.3%` (`59/60`)** · **Voice Match:** **`98.3%` (`59/60`)**
+       - **Per-Language Perfect Scores:** **`HI 15/15 (100%)` · `EN 15/15 (100%)` · `MAI 15/15 (100%)`!!**
+  2. **SHA-256 `docs/ON_DEVICE_PACK_MANIFEST.json`** generated (ready for `sherpa-onnx` + `llama.cpp` side-loading): `wake 0.21 MB`, `STT HI/MAI 131.3 MB`, `Indic-Tiny HI/EN 86.8 MB`, `Kokoro 82.05 MB`, `SYSPIN 317.8 MB`.
+  3. **Kaggle `GPU T4 x2`:** V1 of `Indic-Parler-TTS` FT hit `tarfile.ReadError`; patched Cell 3 with 3× streaming retry & launched **V2 (`notebook9458ff5c58`)**!
 - **`2026-12-31 19:43 IST`:** **HUGE TRIPLE WIN (`Brain v7` `83.73%` + `indic_hi_male` `100%/100%` + Live Voice Picker & Spoken Text UI on Phone)!**
   1. **`Baatcheet-Brain v7` V2 (`notebook6c6f426114`, `1,670` clean rows, `overlap=0`, `1975.5s` `GPU T4 x2`) — `SUCCESS` (`281.5 MB`!):**
      - **Valid JSON:** **`100.0%` (`252/252`)** · **Maithili JSON:** **`100.0%` (`36/36`)** · **Maithili Action:** **`80.56%`**

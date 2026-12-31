@@ -1,0 +1,292 @@
+{
+  "product": "Baatcheet Hinglish Assistant",
+  "version": "V0.1-V1.0",
+  "theme": "saffron-ember-obsidian",
+  "artboard": {
+    "width": 390,
+    "height": 844,
+    "grid": {
+      "cols": 5,
+      "rows": 2,
+      "gap_x": 80,
+      "gap_y": 120
+    }
+  },
+  "private_ownership": {
+    "baatcheet_stt_private": true,
+    "baatcheet_tts_private": true,
+    "baatcheet_brain_private": true,
+    "m9_public_release": false
+  },
+  "design_tokens": {
+    "background_primary": "#F6F2EC",
+    "background_bottom": "#EDE5DA",
+    "surface_card": "#FFFFFF",
+    "surface_subtle": "#EFE8DF",
+    "border_hairline": "#DFD6CA",
+    "track_inactive": "#D5CBC0",
+    "text_primary": "#141210",
+    "text_secondary": "#4A433C",
+    "text_muted": "#6F665D",
+    "brand_accent_start": "#FF6E30",
+    "brand_accent_end": "#E83E1C",
+    "brand_accent_ink": "#C43214",
+    "brand_accent_soft": "#FFF0E9",
+    "critical_block_ink": "#991B1B",
+    "font_latin": "Plus Jakarta Sans",
+    "font_devanagari": "Anek Devanagari",
+    "font_mono": "JetBrains Mono"
+  },
+  "motion_tokens": {
+    "easing_default": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "durations_ms": {
+      "screen_transition": 220,
+      "card_entrance": 200,
+      "preempt_stop_cancel": 300,
+      "gauge_sweep": 420
+    },
+    "compose_spring": {
+      "stiffness": 380,
+      "damping_ratio": 0.86
+    }
+  },
+  "screens": [
+    {
+      "id": "onboarding",
+      "order": 1,
+      "title": "01 Onboarding & Privacy",
+      "svg_path": "svg/01_onboarding_privacy.svg",
+      "transitions": [
+        {
+          "label": "Get Started",
+          "target": "setup"
+        }
+      ],
+      "annotation": {
+        "state": "ONBOARDING",
+        "rules": [
+          "6 hard privacy rules disclosed upfront; zero pre-wake storage",
+          "Floating editorial callouts highlight Hinglish, On-Device, Offline",
+          "Matte Espresso-Obsidian #141210 Get Started CTA (58dp touch target)"
+        ]
+      }
+    },
+    {
+      "id": "setup",
+      "order": 2,
+      "title": "02 Default Assistant Setup",
+      "svg_path": "svg/02_default_assistant_setup.svg",
+      "transitions": [
+        {
+          "label": "Set Default",
+          "target": "home"
+        }
+      ],
+      "annotation": {
+        "state": "ASSISTANT_ROLE_SETUP",
+        "rules": [
+          "Android VoiceInteractionService role prompt + OEM battery guide",
+          "RECORD_AUDIO requested with clear tap-to-speak rationale"
+        ]
+      }
+    },
+    {
+      "id": "home",
+      "order": 3,
+      "title": "03 Home Idle Push-to-Talk",
+      "svg_path": "svg/03_home_idle_push_to_talk.svg",
+      "transitions": [
+        {
+          "label": "Tap Center Mic",
+          "target": "listening"
+        },
+        {
+          "label": "Run Quick Action",
+          "target": "action_proof"
+        },
+        {
+          "label": "Security",
+          "target": "trust_firewall"
+        },
+        {
+          "label": "Memory",
+          "target": "memory_teach"
+        }
+      ],
+      "annotation": {
+        "state": "IDLE",
+        "rules": [
+          "12-segment Saffron Ember radial gauge tracks 20 W01 offline commands",
+          "Signature #141210 Espresso-Obsidian bottom dock with glowing Vermilion Mic trigger",
+          "Tabular numerals for latency (380 ms) and schedule times (06:00 AM)"
+        ]
+      }
+    },
+    {
+      "id": "listening",
+      "order": 4,
+      "title": "04 Active Listening & Streaming STT",
+      "svg_path": "svg/04_listening_streaming_stt.svg",
+      "transitions": [
+        {
+          "label": "Complete Fast Action",
+          "target": "action_proof"
+        },
+        {
+          "label": "Ambiguous Contact",
+          "target": "disambiguation"
+        },
+        {
+          "label": "Rukein / Stop",
+          "target": "home"
+        }
+      ],
+      "annotation": {
+        "state": "LISTENING",
+        "rules": [
+          "16-bar Signal Vermilion equalizer pulsing on 16 kHz PCM stream",
+          "Anek Devanagari + Plus Jakarta Sans live bilingual streaming transcript",
+          "Immediate <= 300 ms preemptive stop button"
+        ]
+      }
+    },
+    {
+      "id": "action_proof",
+      "order": 5,
+      "title": "05 Fast-Lane Action Card + Proof",
+      "svg_path": "svg/05_fast_lane_action_proof.svg",
+      "transitions": [
+        {
+          "label": "Undo Torch",
+          "target": "home"
+        },
+        {
+          "label": "Tap Mic",
+          "target": "listening"
+        }
+      ],
+      "annotation": {
+        "state": "VERIFYING_AND_SPEAKING",
+        "rules": [
+          "Honest proof rule: Torch verified via CameraManager; Clock unverified fallback copy",
+          "One-tap Undo snackbar with countdown bar"
+        ]
+      }
+    },
+    {
+      "id": "disambiguation",
+      "order": 6,
+      "title": "06 Disambiguation & Clarify",
+      "svg_path": "svg/06_disambiguation_clarify.svg",
+      "transitions": [
+        {
+          "label": "Select Amit Sharma",
+          "target": "confirmation"
+        },
+        {
+          "label": "Cancel",
+          "target": "home"
+        }
+      ],
+      "annotation": {
+        "state": "CLARIFYING",
+        "rules": [
+          "Single missing-slot prompt with 2 tappable/voice-selectable rows",
+          "Accepts Hinglish ordinal replies (Pehla wala)"
+        ]
+      }
+    },
+    {
+      "id": "confirmation",
+      "order": 7,
+      "title": "07 Confirmation Sheet",
+      "svg_path": "svg/07_risk2_3_confirmation.svg",
+      "transitions": [
+        {
+          "label": "Open Draft",
+          "target": "action_proof"
+        },
+        {
+          "label": "Cancel",
+          "target": "home"
+        }
+      ],
+      "annotation": {
+        "state": "CONFIRMING",
+        "rules": [
+          "Risk 2 exact draft preview before opening WhatsApp/SMS intent",
+          "Risk 3 destructive/sharing/posting actions enforce touch-only fingerprint/tap gate"
+        ]
+      }
+    },
+    {
+      "id": "trust_firewall",
+      "order": 8,
+      "title": "08 Trust Firewall Security Alert",
+      "svg_path": "svg/08_trust_firewall_block.svg",
+      "transitions": [
+        {
+          "label": "Got it",
+          "target": "home"
+        },
+        {
+          "label": "Simulate Error",
+          "target": "error_offline"
+        }
+      ],
+      "annotation": {
+        "state": "TRUST_FIREWALL_BLOCK",
+        "rules": [
+          "SEC-01 blocks untrusted notification/text injection from driving device actions",
+          "SEC-03 Risk-4 guard opens payment app only; never reads OTPs or enters PINs"
+        ]
+      }
+    },
+    {
+      "id": "error_offline",
+      "order": 9,
+      "title": "09 Offline & Recovery",
+      "svg_path": "svg/09_error_recovery_offline.svg",
+      "transitions": [
+        {
+          "label": "Try Microphone Again",
+          "target": "listening"
+        },
+        {
+          "label": "Home",
+          "target": "home"
+        }
+      ],
+      "annotation": {
+        "state": "ERROR_RECOVERY",
+        "rules": [
+          "AUD-01/AUD-04/NET-01 clear Hinglish recovery cards without technical jargon",
+          "Offline mode keeps all 20 W01 commands functional"
+        ]
+      }
+    },
+    {
+      "id": "memory_teach",
+      "order": 10,
+      "title": "10 Memory, Routines & Settings",
+      "svg_path": "svg/10_memory_teach_settings.svg",
+      "transitions": [
+        {
+          "label": "Home",
+          "target": "home"
+        },
+        {
+          "label": "Run Routine",
+          "target": "action_proof"
+        }
+      ],
+      "annotation": {
+        "state": "MEMORY_AND_TEACH",
+        "rules": [
+          "On-device SQLCipher personal bindings (Mummy = Sunita Devi)",
+          "Sikhao Teach Mode custom multi-step routine builder + Sab bhool jao memory wipe"
+        ]
+      }
+    }
+  ]
+}

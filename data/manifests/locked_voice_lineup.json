@@ -1,0 +1,32 @@
+{
+  "updated_at": "2026-12-31T08:52:00+05:30",
+  "decision_source": "user_feedback_blind_vote_pack",
+  "private_ownership": true,
+  "m9_public_release": false,
+  "kept_male_voices": [
+    {"code": "A", "name": "Rohit", "model": "RXD03/indic-parler-tts", "sr": 44100, "license": "Apache-2.0", "role": "deep_warm_hindi_maithili"},
+    {"code": "B", "name": "Aman", "model": "RXD03/indic-parler-tts", "sr": 44100, "license": "Apache-2.0", "role": "calm_empathy"},
+    {"code": "C", "name": "Agastya", "model": "maya-research/veena-tts", "sr": 24000, "license": "Apache-2.0", "role": "warm_hinglish_code_switch"},
+    {"code": "D", "name": "Vinaya", "model": "maya-research/veena-tts", "sr": 24000, "license": "Apache-2.0", "role": "english_hindi_mix"},
+    {"code": "E", "name": "Indic-Tiny Male", "model": "sulabhkatiyar/indic-tiny-tts-hindi", "sr": 24000, "license": "CC-BY-4.0", "role": "ultra_fast_cpu_fallback"}
+  ],
+  "kept_female_voices": [
+    {"code": "F", "name": "Divya", "model": "RXD03/indic-parler-tts", "sr": 44100, "license": "Apache-2.0", "role": "warm_hindi_maithili"},
+    {"code": "G", "name": "Ananya", "model": "RXD03/indic-parler-tts", "sr": 44100, "license": "Apache-2.0", "role": "excited_cheerful"},
+    {"code": "H", "name": "Maitri", "model": "maya-research/veena-tts", "sr": 24000, "license": "Apache-2.0", "role": "warm_hinglish_chat"},
+    {"code": "I", "name": "Kavya", "model": "maya-research/veena-tts", "sr": 24000, "license": "Apache-2.0", "role": "hinglish_story"}
+  ],
+  "dropped_voices": [
+    {"code": "J", "name": "Qwen3-TTS-0.6B Rasa hi_f", "reason": "user_did_not_like_ladki_5"}
+  ],
+  "maithili_ready_stack": {
+    "stt_on_device": "OpenVoiceOS-Model-Exports/ai4bharat-indicconformer-mai-onnx (MIT, gated=false)",
+    "tts_studio": "RXD03/indic-parler-tts (Apache-2.0, 95.36% native Maithili score!)",
+    "tts_datasets": [
+      "Firoj112/maithili_syspin_female_tts_22050 (CC-BY-4.0)",
+      "SYSPIN/tts_vits_coquiai_MaithiliMale (CC-BY-4.0)",
+      "SYSPIN/tts_vits_coquiai_MaithiliFemale (CC-BY-4.0)"
+    ],
+    "instruction_dataset": "Bansal123/maithili-instruction-tuning (MIT)"
+  }
+}

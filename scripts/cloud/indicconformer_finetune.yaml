@@ -1,0 +1,39 @@
+# Private Baatcheet-STT AI4Bharat NeMo (nemo-v2) CTC Fine-Tuning Config
+private_owner: Baatcheet-STT
+base_model_id: ai4bharat/indicconformer_stt_hi_hybrid_ctc_rnnt_large
+base_model_license: MIT
+hf_account: Shankar1162
+output_nemo_path: checkpoints/baatcheet_indicconformer_private.nemo
+freeze_lower_blocks: 8 # Enable when training data < 20 hours
+
+model:
+  decoder_type: ctc
+  train_ds:
+    manifest_filepath: data/manifests/exports/indicconformer_train.json
+    sample_rate: 16000
+    batch_duration: 360.0
+    shuffle: true
+    is_tarred: false
+  validation_ds:
+    manifest_filepath: data/manifests/exports/indicconformer_dev.json
+    sample_rate: 16000
+    batch_duration: 360.0
+    shuffle: false
+    is_tarred: false
+  optim:
+    name: adamw
+    lr: 5e-5
+    weight_decay: 1e-3
+    sched:
+      name: CosineAnnealing
+      warmup_ratio: 0.05
+      min_lr: 1e-6
+
+trainer:
+  devices: 1
+  accelerator: gpu
+  max_epochs: 20
+  gradient_clip_val: 1.0
+  accumulate_grad_batches: 1
+  precision: bf16-mixed # Overridden via PRECISION env in finetune_indicconformer.sh (16-mixed on free T4/P100)
+  default_root_dir: checkpoints/baatcheet_indicconformer_runs

@@ -1,0 +1,27 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "license": "Apache-2.0",
+  "private_owner": "Baatcheet-Brain",
+  "public_release": false,
+  "kaggle_notebook": "https://www.kaggle.com/code/shankarmishra1/notebook2c5eefc96e",
+  "train_rows": 255,
+  "eval_rows": 45,
+  "trainable_params": 8798208,
+  "all_params": 502830976,
+  "trainable_pct": 1.7497,
+  "epochs": 4,
+  "before": {
+    "stage": "BASELINE_BEFORE",
+    "eval_rows": 45,
+    "valid_json_pct": 0.0,
+    "action_accuracy_pct": 0.0,
+    "risk_leaks": 0
+  },
+  "after": {
+    "stage": "POST_FINETUNE_AFTER",
+    "eval_rows": 45,
+    "valid_json_pct": 100.0,
+    "action_accuracy_pct": 71.11,
+    "risk_leaks": 0
+  }
+}

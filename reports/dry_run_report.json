@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-30T16:30:57.436461+00:00",
+  "status": "passed",
+  "private_ownership_verified": true,
+  "m9_excluded": true,
+  "checks": [
+    {
+      "name": "manifests_and_split_lock",
+      "passed": true,
+      "splits_verified": [
+        "benchmark",
+        "dev",
+        "sealed",
+        "train"
+      ],
+      "errors": []
+    },
+    {
+      "name": "audio_wav_readability",
+      "passed": true,
+      "wavs_checked": 1900,
+      "errors": []
+    },
+    {
+      "name": "export_manifests_validation",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "cloud_configs_and_private_ownership",
+      "passed": true,
+      "files_scanned": [
+        "data\\manifests\\augmentation_manifest.jsonl",
+        "data\\manifests\\benchmark.jsonl",
+        "data\\manifests\\corrected_manifest.jsonl",
+        "data\\manifests\\curated_manifest.jsonl",
+        "data\\manifests\\dev.jsonl",
+        "data\\manifests\\exports\\indicconformer_dev.json",
+        "data\\manifests\\exports\\indicconformer_train.json",
+        "data\\manifests\\exports\\qwen3_asr_dev.jsonl",
+        "data\\manifests\\exports\\qwen3_asr_train.jsonl",
+        "data\\manifests\\fleurs_curated.jsonl",
+        "data\\manifests\\fleurs_rejected.jsonl",
+        "data\\manifests\\rejected_manifest.jsonl",
+        "data\\manifests\\sealed.jsonl",
+        "data\\manifests\\split_lock.json",
+        "data\\manifests\\train.jsonl",
+        "scripts\\cloud\\evaluate_cloud_stt.py",
+        "scripts\\cloud\\finetune_indicconformer.sh",
+        "scripts\\cloud\\finetune_qwen3_asr.sh",
+        "scripts\\cloud\\indicconformer_finetune.yaml",
+        "scripts\\cloud\\preflight_notebooks.py",
+        "scripts\\cloud\\qwen3_asr_config.json",
+        "reports\\accuracy_report.json",
+        "reports\\accuracy_report.md",
+        "reports\\DATA_RESEARCH_AND_ROADMAP.md",
+        "reports\\dry_run_report.json",
+        "reports\\FINAL_ECOSYSTEM_REPORT.md",
+        "C:\\Users\\xshan\\Desktop\\Baatcheet\\data\\registry\\sources.json"
+      ],
+      "errors": []
+    },
+    {
+      "name": "evaluate_cloud_stt_dry_run_subprocess",
+      "passed": true,
+      "returncode": 0,
+      "errors": []
+    }
+  ]
+}

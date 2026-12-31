@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-12-30T18:52:33.095423+00:00",
+  "total_sentences": 120,
+  "clean_sentences": 120,
+  "clean_pct": 100.0,
+  "unique_leaked_tokens": 0,
+  "top_leaks": [],
+  "sample_leaked_rows": []
+}

@@ -1,0 +1,62 @@
+# Private Baatcheet Repository — Strict Ignore Rules
+# Never commit models, raw audio, APKs, build caches, secrets, or tokens.
+
+# Secrets / credentials / tokens
+.env
+.env.*
+*.pem
+*.key
+kaggle.json
+*token*
+*secret*
+*credentials*
+
+# Large model weights & exports
+models/
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.ckpt
+*.engine
+*.tflite
+
+# Raw & generated audio / video / archives
+data/audio/
+reports/tts_samples/
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.mp4
+*.zip
+*.tar
+*.tar.gz
+
+# Android build outputs & local SDK config
+android/.gradle/
+android/build/
+android/app/build/
+android/core/build/
+android/local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Python / IDE / OS caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+scratch/

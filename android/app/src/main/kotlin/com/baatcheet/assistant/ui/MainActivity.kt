@@ -1,0 +1,1275 @@
+package com.baatcheet.assistant.ui
+
+import android.Manifest
+import android.animation.ObjectAnimator
+import android.animation.PropertyValuesHolder
+import android.animation.ValueAnimator
+import android.app.KeyguardManager
+import android.content.Context
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.Typeface
+import android.media.AudioManager
+import android.media.ToneGenerator
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.TextUtils
+import android.view.Gravity
+import android.view.KeyEvent
+import android.view.View
+import android.view.animation.AccelerateDecelerateInterpolator
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import android.widget.Button
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.ImageButton
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SwitchCompat
+import androidx.core.content.ContextCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import com.baatcheet.assistant.R
+import com.baatcheet.assistant.actions.AndroidActionExecutor
+import com.baatcheet.assistant.assistant.AssistantController
+import com.baatcheet.assistant.assistant.AssistantUiState
+import com.baatcheet.assistant.core.model.ActionId
+import com.baatcheet.assistant.core.model.DeviceState
+import com.baatcheet.assistant.core.model.Source
+import com.baatcheet.assistant.core.router.W01CommandRouter
+import com.baatcheet.assistant.core.wake.WakeMatch
+import com.baatcheet.assistant.core.wake.WakeWordMatcher
+import com.baatcheet.assistant.lab.ModelCardSnapshot
+import com.baatcheet.assistant.lab.ModelsSnapshot
+import com.baatcheet.assistant.lab.VoiceLabClient
+import com.baatcheet.assistant.speech.AndroidSpeechRecognizerWrapper
+import com.baatcheet.assistant.speech.AndroidTextToSpeechEngine
+import java.util.concurrent.Executors
+
+/**
+ * Baatcheet V3 Main Activity:
+ * - Warm Porcelain + Espresso Obsidian bottom nav bar with elevated Saffron Ember mic button.
+ * - 4 clean views: Home (Hey Mitter wake orb + quick cards), Voice Lab (in-app model inspection
+ *   & 1-5 human-feeling DPO ratings), Chat (auto-language switch HI/Hinglish/EN), and Settings.
+ * - Phase 1 wake gate ("Hey Mitter") with subtle chime + 8s active window + single-breath commands.
+ */
+class MainActivity : AppCompatActivity() {
+    companion object {
+        const val EXTRA_FROM_ASSIST_GESTURE = "extra_from_assist_gesture"
+        private const val PREFS_NAME = "baatcheet_v3_prefs"
+        private const val PREF_LAB_URL = "pref_lab_url"
+        private const val PREF_WAKE_MODE = "pref_wake_mode_v2"
+        private const val KEY_MIC_REQUESTED = "key_mic_requested"
+        private const val KEY_USER_PAUSED = "key_user_paused"
+        private const val SILENCE_RESTART_DELAY_MS = 1200L
+        private const val POST_COMMAND_RESTART_DELAY_MS = 1000L
+        private const val POST_TTS_RESTART_DELAY_MS = 450L
+        private const val TTS_SAFETY_TIMEOUT_MS = 16000L
+        private const val ACTIVE_WAKE_WINDOW_MS = 8500L
+        private const val TRANSIENT_ERROR_BASE_DELAY_MS = 850L
+        private const val MAX_CONSECUTIVE_ERRORS = 4
+    }
+
+    private enum class OrbMode {
+        STANDBY,
+        LISTENING,
+        WORKING,
+        PAUSED
+    }
+
+    private enum class Tab {
+        HOME,
+        LAB,
+        CHAT,
+        SETTINGS
+    }
+
+    private lateinit var controller: AssistantController
+    private var ttsEngine: AndroidTextToSpeechEngine? = null
+    private var speechWrapper: AndroidSpeechRecognizerWrapper? = null
+    private val wakeMatcher = WakeWordMatcher()
+    private val voiceLabClient = VoiceLabClient()
+    private val ioExecutor = Executors.newSingleThreadExecutor()
+    private var toneGenerator: ToneGenerator? = null
+
+    private lateinit var statusDot: View
+    private lateinit var statusLabel: TextView
+    private lateinit var statusPill: LinearLayout
+
+    private lateinit var homeView: ScrollView
+    private lateinit var labView: ScrollView
+    private lateinit var chatView: LinearLayout
+    private lateinit var settingsView: ScrollView
+
+    private lateinit var navHome: LinearLayout
+    private lateinit var navLab: LinearLayout
+    private lateinit var navChat: LinearLayout
+    private lateinit var navSettings: LinearLayout
+    private lateinit var navCenterMic: FrameLayout
+    private lateinit var navHomeIcon: ImageView
+    private lateinit var navLabIcon: ImageView
+    private lateinit var navChatIcon: ImageView
+    private lateinit var navSettingsIcon: ImageView
+    private lateinit var navHomeLabel: TextView
+    private lateinit var navLabLabel: TextView
+    private lateinit var navChatLabel: TextView
+    private lateinit var navSettingsLabel: TextView
+
+    private lateinit var orbRippleOuter: View
+    private lateinit var orbRippleInner: View
+    private lateinit var voiceOrbButton: FrameLayout
+    private lateinit var orbIcon: ImageView
+    private lateinit var messageContainer: LinearLayout
+    private lateinit var resultHeadlineText: TextView
+    private lateinit var transcriptSubText: TextView
+    private lateinit var approvalRow: LinearLayout
+    private lateinit var approveButton: Button
+    private lateinit var cancelButton: Button
+    private lateinit var undoButton: LinearLayout
+    private lateinit var homeWakeCard: LinearLayout
+    private lateinit var homeWakeSubtitle: TextView
+    private lateinit var homeModelsCard: LinearLayout
+    private lateinit var homeModelsSubtitle: TextView
+    private lateinit var commandInput: EditText
+    private lateinit var sendButton: ImageButton
+
+    private lateinit var labConnectionText: TextView
+    private lateinit var labRefreshButton: Button
+    private lateinit var modelCardsContainer: LinearLayout
+    private lateinit var ttsTestInput: EditText
+    private lateinit var ttsTestButton: Button
+    private lateinit var ttsNormalizedOutput: TextView
+    private lateinit var ttsRateStatus: TextView
+
+    private lateinit var chatLangBadge: TextView
+    private lateinit var chatScroll: ScrollView
+    private lateinit var chatMessagesContainer: LinearLayout
+    private lateinit var chatInput: EditText
+    private lateinit var chatSendButton: ImageButton
+
+    private lateinit var wakeModeSwitch: SwitchCompat
+    private lateinit var labUrlInput: EditText
+    private lateinit var saveLabUrlButton: Button
+    private lateinit var labUrlStatusText: TextView
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var currentTab = Tab.HOME
+    private var isResumed = false
+    private var userPaused = false
+    private var wakeModeEnabled = true
+    private var awakeUntilMs = 0L
+    private var micPermissionRequested = false
+    private var awaitingTtsCompletion = false
+    private var hasExecutedCommand = false
+    private var consecutiveErrors = 0
+    private var currentRms = 0f
+    private var lastNormalizedText = ""
+    private var labBaseUrl = VoiceLabClient.DEFAULT_BASE_URL
+
+    private var breathingAnimator: ObjectAnimator? = null
+    private var dotPulseAnimator: ObjectAnimator? = null
+
+    private val restartListeningRunnable = Runnable {
+        if (canAutoListen()) {
+            startVoiceCapture(updateHeadlineIfIdle = !hasExecutedCommand)
+        }
+    }
+
+    private val ttsSafetyResumeRunnable = Runnable {
+        if (awaitingTtsCompletion) {
+            awaitingTtsCompletion = false
+            scheduleListeningRestart(POST_TTS_RESTART_DELAY_MS)
+        }
+    }
+
+    private val wakeWindowTimeoutRunnable = Runnable {
+        if (wakeModeEnabled && !userPaused && !awaitingTtsCompletion) {
+            awakeUntilMs = 0L
+            setOrbMode(OrbMode.STANDBY)
+            showHeadline(
+                headline = getString(R.string.headline_standby),
+                subtext = getString(R.string.hint_standby),
+                isBlocked = false,
+                animateText = false
+            )
+        }
+    }
+
+    private val requestMicPermission = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            userPaused = false
+            consecutiveErrors = 0
+            if (isResumed) {
+                startVoiceCapture(updateHeadlineIfIdle = true)
+            }
+        } else {
+            userPaused = true
+            setOrbMode(OrbMode.PAUSED)
+            showHeadline(
+                headline = getString(R.string.headline_mic_needed),
+                subtext = getString(R.string.hint_mic_permission),
+                isBlocked = false
+            )
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        labBaseUrl = prefs.getString(PREF_LAB_URL, VoiceLabClient.DEFAULT_BASE_URL)
+            ?: VoiceLabClient.DEFAULT_BASE_URL
+        // Default false so Google SpeechRecognizer doesn't loop mic-on beeps in background.
+        wakeModeEnabled = prefs.getBoolean(PREF_WAKE_MODE, false)
+        micPermissionRequested = savedInstanceState?.getBoolean(KEY_MIC_REQUESTED, false) ?: false
+        userPaused = savedInstanceState?.getBoolean(KEY_USER_PAUSED, false) ?: false
+
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            isAppearanceLightStatusBars = true
+            isAppearanceLightNavigationBars = false
+        }
+
+        toneGenerator = try {
+            ToneGenerator(AudioManager.STREAM_NOTIFICATION, 48)
+        } catch (_: Throwable) {
+            null
+        }
+
+        bindViews()
+        setupEngines()
+        setupListeners()
+        seedChatWelcome()
+
+        wakeModeSwitch.isChecked = wakeModeEnabled
+        labUrlInput.setText(labBaseUrl)
+        updateWakeCardCopy()
+        switchTab(Tab.HOME)
+        refreshVoiceLab(silent = true)
+        renderOfflineModelCards()
+    }
+
+    private fun bindViews() {
+        statusDot = findViewById(R.id.statusDot)
+        statusLabel = findViewById(R.id.statusLabel)
+        statusPill = findViewById(R.id.statusPill)
+
+        homeView = findViewById(R.id.homeView)
+        labView = findViewById(R.id.labView)
+        chatView = findViewById(R.id.chatView)
+        settingsView = findViewById(R.id.settingsView)
+
+        navHome = findViewById(R.id.navHome)
+        navLab = findViewById(R.id.navLab)
+        navChat = findViewById(R.id.navChat)
+        navSettings = findViewById(R.id.navSettings)
+        navCenterMic = findViewById(R.id.navCenterMic)
+        navHomeIcon = findViewById(R.id.navHomeIcon)
+        navLabIcon = findViewById(R.id.navLabIcon)
+        navChatIcon = findViewById(R.id.navChatIcon)
+        navSettingsIcon = findViewById(R.id.navSettingsIcon)
+        navHomeLabel = findViewById(R.id.navHomeLabel)
+        navLabLabel = findViewById(R.id.navLabLabel)
+        navChatLabel = findViewById(R.id.navChatLabel)
+        navSettingsLabel = findViewById(R.id.navSettingsLabel)
+
+        orbRippleOuter = findViewById(R.id.orbRippleOuter)
+        orbRippleInner = findViewById(R.id.orbRippleInner)
+        voiceOrbButton = findViewById(R.id.voiceOrbButton)
+        orbIcon = findViewById(R.id.orbIcon)
+        messageContainer = findViewById(R.id.messageContainer)
+        resultHeadlineText = findViewById(R.id.resultHeadlineText)
+        transcriptSubText = findViewById(R.id.transcriptSubText)
+        approvalRow = findViewById(R.id.approvalRow)
+        approveButton = findViewById(R.id.approveButton)
+        cancelButton = findViewById(R.id.cancelButton)
+        undoButton = findViewById(R.id.undoButton)
+        homeWakeCard = findViewById(R.id.homeWakeCard)
+        homeWakeSubtitle = findViewById(R.id.homeWakeSubtitle)
+        homeModelsCard = findViewById(R.id.homeModelsCard)
+        homeModelsSubtitle = findViewById(R.id.homeModelsSubtitle)
+        commandInput = findViewById(R.id.commandInput)
+        sendButton = findViewById(R.id.sendButton)
+
+        labConnectionText = findViewById(R.id.labConnectionText)
+        labRefreshButton = findViewById(R.id.labRefreshButton)
+        modelCardsContainer = findViewById(R.id.modelCardsContainer)
+        ttsTestInput = findViewById(R.id.ttsTestInput)
+        ttsTestButton = findViewById(R.id.ttsTestButton)
+        ttsNormalizedOutput = findViewById(R.id.ttsNormalizedOutput)
+        ttsRateStatus = findViewById(R.id.ttsRateStatus)
+
+        chatLangBadge = findViewById(R.id.chatLangBadge)
+        chatScroll = findViewById(R.id.chatScroll)
+        chatMessagesContainer = findViewById(R.id.chatMessagesContainer)
+        chatInput = findViewById(R.id.chatInput)
+        chatSendButton = findViewById(R.id.chatSendButton)
+
+        wakeModeSwitch = findViewById(R.id.wakeModeSwitch)
+        labUrlInput = findViewById(R.id.labUrlInput)
+        saveLabUrlButton = findViewById(R.id.saveLabUrlButton)
+        labUrlStatusText = findViewById(R.id.labUrlStatusText)
+    }
+
+    private fun setupEngines() {
+        ttsEngine = AndroidTextToSpeechEngine(
+            context = this,
+            neuralTtsUrlProvider = { labBaseUrl },
+            neuralVoiceProvider = { "hf_alpha" },
+            onSpeakingChanged = { speaking ->
+                runOnUiThread {
+                    if (!isFinishing && !isDestroyed) {
+                        handleTtsSpeakingChanged(speaking)
+                    }
+                }
+            }
+        )
+
+        controller = AssistantController(
+            router = W01CommandRouter(),
+            executor = AndroidActionExecutor(this),
+            ttsEngine = ttsEngine
+        )
+
+        speechWrapper = AndroidSpeechRecognizerWrapper(
+            context = this,
+            onResultText = { text, _ ->
+                runOnUiThread {
+                    consecutiveErrors = 0
+                    handleRecognizedSpeech(text)
+                }
+            },
+            onPartialText = { partial ->
+                runOnUiThread {
+                    if (isResumed && !userPaused && !awaitingTtsCompletion) {
+                        if (!wakeModeEnabled || isAwakeWindowActive()) {
+                            showHeadline(
+                                headline = partial,
+                                subtext = getString(R.string.headline_hearing),
+                                isBlocked = false,
+                                animateText = false
+                            )
+                        } else if (wakeMatcher.match(partial) !is WakeMatch.None) {
+                            setOrbMode(OrbMode.LISTENING)
+                            showHeadline(
+                                headline = partial,
+                                subtext = getString(R.string.headline_hearing),
+                                isBlocked = false,
+                                animateText = false
+                            )
+                        }
+                    }
+                }
+            },
+            onRmsLevel = { level ->
+                runOnUiThread {
+                    if (!userPaused && (!wakeModeEnabled || isAwakeWindowActive())) {
+                        applyLiveRms(level)
+                    }
+                }
+            },
+            onReady = {
+                runOnUiThread {
+                    if (!userPaused && !awaitingTtsCompletion) {
+                        syncIdleOrbMode()
+                    }
+                }
+            },
+            onRecoverableSilence = {
+                runOnUiThread {
+                    if (canAutoListen()) {
+                        scheduleListeningRestart(SILENCE_RESTART_DELAY_MS)
+                    }
+                }
+            },
+            onError = { code, detail ->
+                runOnUiThread {
+                    handleSpeechError(code, detail)
+                }
+            }
+        )
+    }
+
+    private fun setupListeners() {
+        navHome.setOnClickListener { switchTab(Tab.HOME) }
+        navLab.setOnClickListener {
+            switchTab(Tab.LAB)
+            refreshVoiceLab(silent = false)
+        }
+        navChat.setOnClickListener { switchTab(Tab.CHAT) }
+        navSettings.setOnClickListener { switchTab(Tab.SETTINGS) }
+        navCenterMic.setOnClickListener { onCenterVoiceTrigger() }
+
+        homeWakeCard.setOnClickListener { switchTab(Tab.SETTINGS) }
+        homeModelsCard.setOnClickListener {
+            switchTab(Tab.LAB)
+            refreshVoiceLab(silent = false)
+        }
+        statusPill.setOnClickListener { onCenterVoiceTrigger() }
+        voiceOrbButton.setOnClickListener { onOrbTapped() }
+
+        approveButton.setOnClickListener {
+            val fp = controller.uiState().pendingFingerprint.orEmpty()
+            pauseListeningForExecution()
+            setOrbMode(OrbMode.WORKING)
+            val ui = controller.approvePending(Source.USER_TOUCH, fp)
+            hasExecutedCommand = true
+            renderState(ui)
+            resumeAfterFeedback(ui.ttsSpoken)
+        }
+
+        cancelButton.setOnClickListener {
+            val ui = controller.cancelActive()
+            renderState(ui)
+            if (canAutoListen()) scheduleListeningRestart(POST_COMMAND_RESTART_DELAY_MS)
+        }
+
+        undoButton.setOnClickListener {
+            pauseListeningForExecution()
+            setOrbMode(OrbMode.WORKING)
+            val ui = controller.undoLastAction()
+            renderState(ui)
+            resumeAfterFeedback(ui.ttsSpoken)
+        }
+
+        sendButton.setOnClickListener { submitTypedCommand() }
+        commandInput.setOnEditorActionListener { _, actionId, event ->
+            val isEnter = event?.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_DOWN
+            if (actionId == EditorInfo.IME_ACTION_SEND || actionId == EditorInfo.IME_ACTION_DONE || isEnter) {
+                submitTypedCommand()
+                true
+            } else false
+        }
+
+        labRefreshButton.setOnClickListener { refreshVoiceLab(silent = false) }
+        ttsTestButton.setOnClickListener { runTtsNormalizationTest() }
+        findViewById<Button>(R.id.rate1Btn).setOnClickListener { submitTtsRating(1) }
+        findViewById<Button>(R.id.rate2Btn).setOnClickListener { submitTtsRating(2) }
+        findViewById<Button>(R.id.rate3Btn).setOnClickListener { submitTtsRating(3) }
+        findViewById<Button>(R.id.rate4Btn).setOnClickListener { submitTtsRating(4) }
+        findViewById<Button>(R.id.rate5Btn).setOnClickListener { submitTtsRating(5) }
+
+        chatSendButton.setOnClickListener { submitChatMessage() }
+        chatInput.setOnEditorActionListener { _, actionId, event ->
+            val isEnter = event?.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_DOWN
+            if (actionId == EditorInfo.IME_ACTION_SEND || actionId == EditorInfo.IME_ACTION_DONE || isEnter) {
+                submitChatMessage()
+                true
+            } else false
+        }
+
+        wakeModeSwitch.setOnCheckedChangeListener { _, checked ->
+            wakeModeEnabled = checked
+            getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean(PREF_WAKE_MODE, checked)
+                .apply()
+            awakeUntilMs = 0L
+            updateWakeCardCopy()
+            if (!checked) {
+                cancelPendingTimers()
+                speechWrapper?.cancel()
+            }
+            if (!userPaused) {
+                syncIdleOrbMode()
+                if (!checked) {
+                    showHeadline(getString(R.string.headline_standby), getString(R.string.hint_standby), false)
+                } else {
+                    showHeadline(getString(R.string.headline_standby), getString(R.string.hint_standby), false)
+                    if (canAutoListen()) startVoiceCapture(updateHeadlineIfIdle = false)
+                }
+            }
+        }
+
+        saveLabUrlButton.setOnClickListener {
+            val url = labUrlInput.text?.toString()?.trim().orEmpty().trimEnd('/')
+            if (url.isNotEmpty()) {
+                labBaseUrl = url
+                getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString(PREF_LAB_URL, labBaseUrl)
+                    .apply()
+                labUrlStatusText.text = "Testing $labBaseUrl…"
+                refreshVoiceLab(silent = false)
+            }
+        }
+    }
+
+    private fun switchTab(tab: Tab) {
+        currentTab = tab
+        homeView.visibility = if (tab == Tab.HOME) View.VISIBLE else View.GONE
+        labView.visibility = if (tab == Tab.LAB) View.VISIBLE else View.GONE
+        chatView.visibility = if (tab == Tab.CHAT) View.VISIBLE else View.GONE
+        settingsView.visibility = if (tab == Tab.SETTINGS) View.VISIBLE else View.GONE
+
+        val activeColor = Color.parseColor("#FF8A5B")
+        val inactiveColor = Color.parseColor("#9B928A")
+        val activeTint = activeColor
+        val inactiveTint = Color.parseColor("#BDB4AC")
+
+        navHomeLabel.setTextColor(if (tab == Tab.HOME) activeColor else inactiveColor)
+        navLabLabel.setTextColor(if (tab == Tab.LAB) activeColor else inactiveColor)
+        navChatLabel.setTextColor(if (tab == Tab.CHAT) activeColor else inactiveColor)
+        navSettingsLabel.setTextColor(if (tab == Tab.SETTINGS) activeColor else inactiveColor)
+
+        navHomeIcon.setColorFilter(if (tab == Tab.HOME) activeTint else inactiveTint)
+        navLabIcon.setColorFilter(if (tab == Tab.LAB) activeTint else inactiveTint)
+        navChatIcon.setColorFilter(if (tab == Tab.CHAT) activeTint else inactiveTint)
+        navSettingsIcon.setColorFilter(if (tab == Tab.SETTINGS) activeTint else inactiveTint)
+
+        if (tab != Tab.HOME) {
+            // Stop continuous SpeechRecognizer on non-Home tabs to eliminate unwanted mic chimes.
+            cancelPendingTimers()
+            speechWrapper?.cancel()
+        } else if (canAutoListen()) {
+            startVoiceCapture(updateHeadlineIfIdle = false)
+        }
+    }
+
+    private fun onCenterVoiceTrigger() {
+        switchTab(Tab.HOME)
+        if (!hasMicPermission()) {
+            micPermissionRequested = true
+            requestMicPermission.launch(Manifest.permission.RECORD_AUDIO)
+            return
+        }
+        userPaused = false
+        awaitingTtsCompletion = false
+        consecutiveErrors = 0
+        ttsEngine?.stop()
+        openActiveWakeWindow(playChime = true)
+        startVoiceCapture(updateHeadlineIfIdle = true, forceReset = true)
+    }
+
+    private fun onOrbTapped() {
+        if (!hasMicPermission()) {
+            micPermissionRequested = true
+            requestMicPermission.launch(Manifest.permission.RECORD_AUDIO)
+            return
+        }
+        if (userPaused) {
+            userPaused = false
+            awaitingTtsCompletion = false
+            consecutiveErrors = 0
+            openActiveWakeWindow(playChime = true)
+            startVoiceCapture(updateHeadlineIfIdle = true, forceReset = true)
+        } else if (wakeModeEnabled && !isAwakeWindowActive()) {
+            awaitingTtsCompletion = false
+            openActiveWakeWindow(playChime = true)
+            startVoiceCapture(updateHeadlineIfIdle = true, forceReset = true)
+        } else {
+            userPaused = true
+            awakeUntilMs = 0L
+            cancelPendingTimers()
+            awaitingTtsCompletion = false
+            speechWrapper?.cancel()
+            ttsEngine?.stop()
+            setOrbMode(OrbMode.PAUSED)
+            showHeadline(
+                headline = getString(R.string.headline_paused),
+                subtext = getString(R.string.hint_tap_to_resume),
+                isBlocked = false
+            )
+        }
+    }
+
+    private fun handleRecognizedSpeech(rawText: String) {
+        if (awaitingTtsCompletion || userPaused) return
+
+        // Direct mode (no wake gate) OR already inside an active wake window:
+        if (!wakeModeEnabled || isAwakeWindowActive()) {
+            // Even if awake, strip optional leading "Hey Mitter" cleanly.
+            val cleaned = when (val m = wakeMatcher.match(rawText)) {
+                is WakeMatch.WakeOnly -> {
+                    openActiveWakeWindow(playChime = true)
+                    scheduleListeningRestart(SILENCE_RESTART_DELAY_MS)
+                    return
+                }
+                is WakeMatch.WakeWithCommand -> m.commandText
+                WakeMatch.None -> rawText
+            }
+            awakeUntilMs = 0L
+            mainHandler.removeCallbacks(wakeWindowTimeoutRunnable)
+            executeCommand(cleaned, Source.USER_VOICE)
+            return
+        }
+
+        // Standby Wake Mode: ignore everyday chatter unless utterance starts with "Hey Mitter".
+        when (val match = wakeMatcher.match(rawText)) {
+            WakeMatch.None -> {
+                setOrbMode(OrbMode.STANDBY)
+                if (canAutoListen()) {
+                    scheduleListeningRestart(SILENCE_RESTART_DELAY_MS)
+                }
+            }
+            is WakeMatch.WakeOnly -> {
+                openActiveWakeWindow(playChime = true)
+                if (canAutoListen()) {
+                    scheduleListeningRestart(SILENCE_RESTART_DELAY_MS)
+                }
+            }
+            is WakeMatch.WakeWithCommand -> {
+                playWakeChime()
+                executeCommand(match.commandText, Source.USER_VOICE)
+            }
+        }
+    }
+
+    private fun openActiveWakeWindow(playChime: Boolean) {
+        awakeUntilMs = System.currentTimeMillis() + ACTIVE_WAKE_WINDOW_MS
+        if (playChime) playWakeChime()
+        mainHandler.removeCallbacks(wakeWindowTimeoutRunnable)
+        mainHandler.postDelayed(wakeWindowTimeoutRunnable, ACTIVE_WAKE_WINDOW_MS)
+        setOrbMode(OrbMode.LISTENING)
+        showHeadline(
+            headline = getString(R.string.headline_listening),
+            subtext = getString(R.string.hint_tap_to_pause),
+            isBlocked = false,
+            animateText = true
+        )
+    }
+
+    private fun playWakeChime() {
+        try {
+            toneGenerator?.startTone(ToneGenerator.TONE_PROP_BEEP, 80)
+        } catch (_: Throwable) {
+            // Safe ignore if device audio stream is restricted.
+        }
+    }
+
+    private fun isAwakeWindowActive(): Boolean = System.currentTimeMillis() < awakeUntilMs
+
+    private fun updateWakeCardCopy() {
+        homeWakeSubtitle.text = if (wakeModeEnabled) "Hands-free · Say Hey Mitter" else "Quiet standby · Tap orb"
+    }
+
+    // --- Voice Lab Network Calls ---
+
+    private fun refreshVoiceLab(silent: Boolean) {
+        if (!silent) labConnectionText.text = "Connecting to $labBaseUrl…"
+        val url = labBaseUrl
+        ioExecutor.execute {
+            val snap = voiceLabClient.fetchModels(url)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                applyModelsSnapshot(snap)
+            }
+        }
+    }
+
+    private fun applyModelsSnapshot(snap: ModelsSnapshot) {
+        if (snap.connected) {
+            labConnectionText.text = "Connected · ${snap.benchmarkClips} benchmark clips · ${snap.ttsRatingsCount}/${snap.ttsDpoTarget} DPO ratings"
+            labUrlStatusText.text = "Connected to $labBaseUrl"
+            homeModelsSubtitle.text = "${snap.ttsRatingsCount}/${snap.ttsDpoTarget} ratings"
+            ttsRateStatus.text = "Saved ratings: ${snap.ttsRatingsCount}/${snap.ttsDpoTarget} (Vol 1 §10 DPO target)."
+            renderModelCards(snap.cards)
+        } else {
+            labConnectionText.text = snap.error ?: "Offline — start PC Voice Lab"
+            labUrlStatusText.text = "Couldn't reach $labBaseUrl (same Wi-Fi required)"
+            homeModelsSubtitle.text = "Offline · Tap Lab"
+            renderOfflineModelCards()
+        }
+    }
+
+    private fun renderOfflineModelCards() {
+        val fallback = listOf(
+            ModelCardSnapshot("stt-indic", "Baatcheet-STT · Indic", "IndicConformer 120M (MIT)", "Awaiting Kaggle GPU", null, null),
+            ModelCardSnapshot("stt-qwen", "Baatcheet-STT · Qwen3", "Qwen3-ASR (Apache-2.0)", "Awaiting Kaggle GPU", null, null),
+            ModelCardSnapshot("tts", "Baatcheet-TTS · Voice", "T1 Normalizer (417 rules) + DPO", "Connect LAN for ratings", null, null),
+            ModelCardSnapshot("wake", "Baatcheet-Wake · Hey Mitter", "Phase 1 Fuzzy Gate · Phase 2 openWakeWord", "Phase 1", null, null)
+        )
+        renderModelCards(fallback)
+    }
+
+    private fun renderModelCards(cards: List<ModelCardSnapshot>) {
+        modelCardsContainer.removeAllViews()
+        for (c in cards) {
+            val card = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundResource(R.drawable.bg_card_white)
+                val pad = dpToPx(16)
+                setPadding(pad, pad, pad, pad)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dpToPx(10) }
+            }
+
+            val topRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            val title = TextView(this).apply {
+                text = c.name
+                textSize = 15f
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
+                setTextColor(Color.parseColor("#141210"))
+                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginEnd = dpToPx(8)
+                }
+            }
+            val badge = TextView(this).apply {
+                text = c.status
+                textSize = 10f
+                setTextColor(Color.parseColor("#C83414"))
+                setBackgroundResource(R.drawable.bg_pill_soft_ember)
+                setPadding(dpToPx(9), dpToPx(3), dpToPx(9), dpToPx(3))
+            }
+            topRow.addView(title)
+            topRow.addView(badge)
+
+            val baseText = TextView(this).apply {
+                text = c.base
+                textSize = 12f
+                setTextColor(Color.parseColor("#786E65"))
+                setPadding(0, dpToPx(4), 0, 0)
+            }
+
+            val metricsStr = when {
+                c.postFtAccPct != null && c.baselineAccPct != null ->
+                    "Accuracy: ${c.baselineAccPct}% -> ${c.postFtAccPct}%"
+                c.baselineAccPct != null ->
+                    "Baseline Accuracy: ${c.baselineAccPct}% (Post-FT pending)"
+                c.id.contains("stt") ->
+                    "Accuracy: Not measured yet (run Kaggle 2×T4)"
+                else -> "Private on-device target"
+            }
+            val metricsView = TextView(this).apply {
+                text = metricsStr
+                textSize = 12f
+                setTextColor(Color.parseColor("#3E3731"))
+                setPadding(0, dpToPx(6), 0, 0)
+            }
+
+            card.addView(topRow)
+            card.addView(baseText)
+            card.addView(metricsView)
+            modelCardsContainer.addView(card)
+        }
+    }
+
+    private fun runTtsNormalizationTest() {
+        val text = ttsTestInput.text?.toString()?.trim().orEmpty()
+        if (text.isEmpty()) return
+        hideKeyboard(ttsTestInput)
+        ttsNormalizedOutput.text = "Normalizing via Baatcheet-TTS T1…"
+        val url = labBaseUrl
+        ioExecutor.execute {
+            val res = voiceLabClient.normalizeForTts(url, text)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (res.ok) {
+                    lastNormalizedText = res.normalizedText
+                    ttsNormalizedOutput.text = "[${res.languageLabel}]\n${res.normalizedText}"
+                    controller.speakSafely(res.normalizedText)
+                } else {
+                    lastNormalizedText = text
+                    ttsNormalizedOutput.text = "Offline preview (speaking raw text): $text"
+                    controller.speakSafely(text)
+                }
+            }
+        }
+    }
+
+    private fun submitTtsRating(score: Int) {
+        val text = ttsTestInput.text?.toString()?.trim().orEmpty()
+        if (text.isEmpty()) return
+        val norm = lastNormalizedText.ifBlank { text }
+        ttsRateStatus.text = "Saving rating $score/5…"
+        val url = labBaseUrl
+        ioExecutor.execute {
+            val res = voiceLabClient.rateTtsHumanFeeling(url, text, norm, score)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (res.ok) {
+                    ttsRateStatus.text = "Saved $score/5! Total DPO ratings: ${res.totalRatings}/200"
+                    homeModelsSubtitle.text = "${res.totalRatings}/200 ratings"
+                } else {
+                    ttsRateStatus.text = res.error ?: "Couldn't save rating"
+                }
+            }
+        }
+    }
+
+    // --- Auto-Language-Switch Chat ---
+
+    private fun seedChatWelcome() {
+        addChatBubble(
+            text = "Hi! Talk naturally in Hindi, Hinglish, or English — I'll detect the language and either run phone commands safely or reply here.",
+            isUser = false
+        )
+    }
+
+    private fun submitChatMessage() {
+        val msg = chatInput.text?.toString()?.trim().orEmpty()
+        if (msg.isEmpty()) return
+        chatInput.text?.clear()
+        hideKeyboard(chatInput)
+        addChatBubble(msg, isUser = true)
+
+        // Check if it maps cleanly to a known phone action first.
+        val routed = W01CommandRouter().route(msg, Source.USER_TOUCH)
+        if (routed.card.action != ActionId.ASK_USER && routed.card.action != ActionId.UNSUPPORTED && routed.clarifyQuestion == null) {
+            val ui = controller.handleCommand(msg, Source.USER_TOUCH, readDeviceState())
+            addChatBubble("Action: ${ui.displayMessage}", isUser = false)
+            return
+        }
+
+        val url = labBaseUrl
+        ioExecutor.execute {
+            val res = voiceLabClient.chat(url, msg)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                chatLangBadge.text = res.detectedLangLabel
+                val replyText = if (res.backendConnected && !res.reply.isNullOrBlank()) {
+                    res.reply
+                } else {
+                    res.detail ?: "Voice Lab offline — run Ollama (qwen2.5:1.5b) or train Baatcheet-Brain on Kaggle for open-ended replies."
+                }
+                addChatBubble(replyText, isUser = false)
+                if (res.backendConnected) {
+                    controller.speakSafely(res.replyTts?.takeIf { it.isNotBlank() } ?: replyText)
+                }
+            }
+        }
+    }
+
+    private fun addChatBubble(text: String, isUser: Boolean) {
+        val row = LinearLayout(this).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dpToPx(8) }
+            gravity = if (isUser) Gravity.END else Gravity.START
+        }
+        val bubble = TextView(this).apply {
+            this.text = text
+            textSize = 14f
+            setLineSpacing(0f, 1.2f)
+            setTextColor(if (isUser) Color.WHITE else Color.parseColor("#141210"))
+            setBackgroundResource(if (isUser) R.drawable.bg_chat_bubble_user else R.drawable.bg_chat_bubble_bot)
+            setPadding(dpToPx(14), dpToPx(10), dpToPx(14), dpToPx(10))
+            maxWidth = dpToPx(276)
+        }
+        row.addView(bubble)
+        chatMessagesContainer.addView(row)
+        chatScroll.post { chatScroll.fullScroll(View.FOCUS_DOWN) }
+    }
+
+    // --- Existing Core Command Execution & Lifecycle ---
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_MIC_REQUESTED, micPermissionRequested)
+        outState.putBoolean(KEY_USER_PAUSED, userPaused)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        isResumed = true
+        consecutiveErrors = 0
+
+        if (!hasMicPermission()) {
+            if (!micPermissionRequested) {
+                micPermissionRequested = true
+                requestMicPermission.launch(Manifest.permission.RECORD_AUDIO)
+            } else {
+                setOrbMode(OrbMode.PAUSED)
+                showHeadline(
+                    headline = getString(R.string.headline_mic_needed),
+                    subtext = getString(R.string.hint_mic_permission),
+                    isBlocked = false,
+                    animateText = false
+                )
+            }
+            return
+        }
+
+        if (canAutoListen()) {
+            syncIdleOrbMode()
+            startVoiceCapture(updateHeadlineIfIdle = !hasExecutedCommand)
+        } else if (userPaused) {
+            setOrbMode(OrbMode.PAUSED)
+        } else {
+            // Calm standby with ZERO looping Google mic-on chimes until user taps the orb/mic.
+            setOrbMode(OrbMode.STANDBY)
+            if (!hasExecutedCommand) {
+                showHeadline(getString(R.string.headline_standby), getString(R.string.hint_standby), false, false)
+            }
+        }
+    }
+
+    override fun onPause() {
+        isResumed = false
+        cancelPendingTimers()
+        mainHandler.removeCallbacks(wakeWindowTimeoutRunnable)
+        awaitingTtsCompletion = false
+        speechWrapper?.cancel()
+        ttsEngine?.stop()
+        stopAmbientAnimations()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        cancelPendingTimers()
+        mainHandler.removeCallbacks(wakeWindowTimeoutRunnable)
+        stopAmbientAnimations()
+        speechWrapper?.close()
+        speechWrapper = null
+        ttsEngine?.close()
+        ttsEngine = null
+        toneGenerator?.release()
+        toneGenerator = null
+        ioExecutor.shutdownNow()
+        super.onDestroy()
+    }
+
+    private fun submitTypedCommand() {
+        val text = commandInput.text?.toString()?.trim().orEmpty()
+        if (text.isEmpty()) return
+        commandInput.text?.clear()
+        hideKeyboard(commandInput)
+        val cleaned = when (val m = wakeMatcher.match(text)) {
+            is WakeMatch.WakeWithCommand -> m.commandText
+            is WakeMatch.WakeOnly -> {
+                openActiveWakeWindow(playChime = true)
+                return
+            }
+            WakeMatch.None -> text
+        }
+        executeCommand(cleaned, Source.USER_TOUCH)
+    }
+
+    private fun executeCommand(rawText: String, source: Source) {
+        pauseListeningForExecution()
+        if (!userPaused) setOrbMode(OrbMode.WORKING)
+        val ui = controller.handleCommand(
+            rawText = rawText,
+            source = source,
+            deviceState = readDeviceState()
+        )
+        hasExecutedCommand = true
+        val isFallbackMiss = ui.lastCard?.action == ActionId.UNSUPPORTED ||
+            ui.displayMessage == "I didn't quite catch that — say it another way?" ||
+            ui.displayMessage == "समझ नहीं आया — दोबारा बोलेंगे?"
+
+        if (isFallbackMiss) {
+            // Do NOT flash/speak fake "didn't catch that" before the real AI Brain replies!
+            ttsEngine?.stop()
+            showHeadline("Thinking…", getString(R.string.you_said_prefix, rawText), false, animateText = true)
+            val url = labBaseUrl
+            ioExecutor.execute {
+                val res = voiceLabClient.chat(url, rawText)
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    if (res.backendConnected && !res.reply.isNullOrBlank()) {
+                        val spokenText = res.replyTts?.takeIf { it.isNotBlank() } ?: res.reply
+                        showHeadline(res.reply, getString(R.string.you_said_prefix, rawText), false, animateText = true)
+                        val spoke = controller.speakSafely(spokenText)
+                        resumeAfterFeedback(spoke)
+                    } else {
+                        val offlineMsg = "PC Voice Lab offline — connect Wi-Fi to chat with Baatcheet Brain."
+                        showHeadline(offlineMsg, getString(R.string.you_said_prefix, rawText), false, animateText = true)
+                        val spoke = controller.speakSafely("I couldn't reach Baatcheet Brain on Wi-Fi.")
+                        resumeAfterFeedback(spoke)
+                    }
+                }
+            }
+            return
+        }
+
+        renderState(ui)
+        resumeAfterFeedback(ui.ttsSpoken)
+    }
+
+    private fun pauseListeningForExecution() {
+        cancelPendingTimers()
+        mainHandler.removeCallbacks(wakeWindowTimeoutRunnable)
+        awaitingTtsCompletion = false
+        speechWrapper?.cancel()
+    }
+
+    private fun startVoiceCapture(updateHeadlineIfIdle: Boolean, forceReset: Boolean = false) {
+        if (!canAutoListen()) return
+        cancelPendingTimers()
+        syncIdleOrbMode()
+        if (updateHeadlineIfIdle) {
+            if (wakeModeEnabled && !isAwakeWindowActive()) {
+                showHeadline(getString(R.string.headline_standby), getString(R.string.hint_standby), false, false)
+            } else {
+                showHeadline(getString(R.string.headline_listening), getString(R.string.hint_tap_to_pause), false, false)
+            }
+        }
+        speechWrapper?.startListening(forceReset = forceReset)
+    }
+
+    private fun syncIdleOrbMode() {
+        if (userPaused || !hasMicPermission()) {
+            setOrbMode(OrbMode.PAUSED)
+        } else if (wakeModeEnabled && !isAwakeWindowActive()) {
+            setOrbMode(OrbMode.STANDBY)
+        } else {
+            setOrbMode(OrbMode.LISTENING)
+        }
+    }
+
+    private fun resumeAfterFeedback(ttsSpoken: Boolean) {
+        if (userPaused || !hasMicPermission() || !isResumed) {
+            syncIdleOrbMode()
+            return
+        }
+        if (ttsSpoken) {
+            awaitingTtsCompletion = true
+            mainHandler.removeCallbacks(ttsSafetyResumeRunnable)
+            mainHandler.postDelayed(ttsSafetyResumeRunnable, TTS_SAFETY_TIMEOUT_MS)
+        } else {
+            awaitingTtsCompletion = false
+            scheduleListeningRestart(POST_COMMAND_RESTART_DELAY_MS)
+        }
+    }
+
+    private fun handleTtsSpeakingChanged(speaking: Boolean) {
+        if (speaking) {
+            if (!userPaused) {
+                awaitingTtsCompletion = true
+                speechWrapper?.cancel()
+                mainHandler.removeCallbacks(restartListeningRunnable)
+                setOrbMode(OrbMode.WORKING)
+            }
+        } else if (awaitingTtsCompletion) {
+            awaitingTtsCompletion = false
+            mainHandler.removeCallbacks(ttsSafetyResumeRunnable)
+            if (canAutoListen()) {
+                scheduleListeningRestart(POST_TTS_RESTART_DELAY_MS)
+            } else {
+                syncIdleOrbMode()
+            }
+        }
+    }
+
+    private fun handleSpeechError(code: String, detail: String) {
+        if (code == "AUD-02") {
+            userPaused = true
+            setOrbMode(OrbMode.PAUSED)
+            showHeadline(getString(R.string.headline_mic_needed), getString(R.string.hint_mic_permission), false)
+            return
+        }
+        if (code == "STT-01") {
+            userPaused = true
+            setOrbMode(OrbMode.PAUSED)
+            showHeadline(detail, getString(R.string.hint_command), false)
+            return
+        }
+        consecutiveErrors++
+        if (canAutoListen()) {
+            // Calm capped backoff so quiet rooms never auto-pause Standby unexpectedly.
+            val delayMs = when {
+                consecutiveErrors <= 1 -> 900L
+                consecutiveErrors == 2 -> 1800L
+                consecutiveErrors == 3 -> 3500L
+                else -> 6500L
+            }
+            scheduleListeningRestart(delayMs)
+        }
+    }
+
+    private fun scheduleListeningRestart(delayMs: Long) {
+        mainHandler.removeCallbacks(restartListeningRunnable)
+        mainHandler.postDelayed(restartListeningRunnable, delayMs)
+    }
+
+    private fun cancelPendingTimers() {
+        mainHandler.removeCallbacks(restartListeningRunnable)
+        mainHandler.removeCallbacks(ttsSafetyResumeRunnable)
+    }
+
+    private fun canAutoListen(): Boolean =
+        isResumed &&
+            !userPaused &&
+            !awaitingTtsCompletion &&
+            hasMicPermission() &&
+            currentTab == Tab.HOME &&
+            (wakeModeEnabled || isAwakeWindowActive())
+
+    private fun hasMicPermission(): Boolean = ContextCompat.checkSelfPermission(
+        this, Manifest.permission.RECORD_AUDIO
+    ) == PackageManager.PERMISSION_GRANTED
+
+    private fun readDeviceState(): DeviceState {
+        val kg = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+        return DeviceState(locked = kg.isKeyguardLocked)
+    }
+
+    private fun renderState(ui: AssistantUiState) {
+        val subtext = ui.lastTranscript?.takeIf { it.isNotBlank() }?.let {
+            getString(R.string.you_said_prefix, it)
+        }
+        showHeadline(ui.displayMessage, subtext, ui.isBlocked, animateText = true)
+        if (ui.awaitingApproval) {
+            approveButton.text = if (ui.awaitingTouchOnly) getString(R.string.btn_confirm_touch) else getString(R.string.btn_confirm)
+            fadeVisibility(approvalRow, true)
+            fadeVisibility(undoButton, false)
+        } else {
+            fadeVisibility(approvalRow, false)
+            fadeVisibility(undoButton, ui.undoAvailable)
+        }
+    }
+
+    private fun showHeadline(headline: String, subtext: String?, isBlocked: Boolean, animateText: Boolean = true) {
+        if (isBlocked) {
+            messageContainer.setBackgroundResource(R.drawable.bg_alert_blocked)
+            messageContainer.setPadding(dpToPx(18), dpToPx(14), dpToPx(18), dpToPx(14))
+            resultHeadlineText.textSize = 18f
+            resultHeadlineText.setTextColor(Color.parseColor("#991B1B"))
+            transcriptSubText.setTextColor(Color.parseColor("#7F1D1D"))
+        } else {
+            messageContainer.background = null
+            messageContainer.setPadding(dpToPx(10), dpToPx(4), dpToPx(10), dpToPx(4))
+            resultHeadlineText.textSize = 24f
+            resultHeadlineText.setTextColor(Color.parseColor("#141210"))
+            transcriptSubText.setTextColor(Color.parseColor("#6F665D"))
+        }
+        val textChanged = resultHeadlineText.text.toString() != headline
+        resultHeadlineText.text = headline
+        if (subtext.isNullOrBlank()) {
+            transcriptSubText.visibility = View.GONE
+        } else {
+            transcriptSubText.visibility = View.VISIBLE
+            transcriptSubText.text = subtext
+        }
+        if (animateText && textChanged) {
+            messageContainer.animate().cancel()
+            messageContainer.alpha = 0.35f
+            messageContainer.animate().alpha(1f).setDuration(220L).start()
+        } else {
+            messageContainer.alpha = 1f
+        }
+    }
+
+    private fun fadeVisibility(view: View, show: Boolean) {
+        if (show) {
+            if (view.visibility != View.VISIBLE) {
+                view.alpha = 0f
+                view.visibility = View.VISIBLE
+                view.animate().alpha(1f).setDuration(200L).start()
+            }
+        } else {
+            if (view.visibility == View.VISIBLE) {
+                view.animate().cancel()
+                view.visibility = View.GONE
+            }
+        }
+    }
+
+    private fun setOrbMode(mode: OrbMode) {
+        when (mode) {
+            OrbMode.STANDBY -> {
+                statusDot.setBackgroundResource(R.drawable.bg_status_dot_standby)
+                statusLabel.text = getString(R.string.status_standby)
+                voiceOrbButton.setBackgroundResource(R.drawable.bg_voice_orb_standby)
+                voiceOrbButton.contentDescription = getString(R.string.cd_voice_orb_resume)
+                orbIcon.setImageResource(R.drawable.ic_mic)
+                orbRippleOuter.setBackgroundResource(R.drawable.bg_orb_ripple_idle)
+                orbRippleInner.setBackgroundResource(R.drawable.bg_orb_ripple_idle)
+                stopAmbientAnimations()
+                resetOrbScale()
+            }
+            OrbMode.LISTENING -> {
+                statusDot.setBackgroundResource(R.drawable.bg_status_dot_listening)
+                statusLabel.text = getString(R.string.status_listening)
+                voiceOrbButton.setBackgroundResource(R.drawable.bg_voice_orb_active)
+                voiceOrbButton.contentDescription = getString(R.string.cd_voice_orb_pause)
+                orbIcon.setImageResource(R.drawable.ic_mic)
+                orbRippleOuter.setBackgroundResource(R.drawable.bg_orb_ripple_outer)
+                orbRippleInner.setBackgroundResource(R.drawable.bg_orb_ripple_inner)
+                startAmbientAnimations()
+            }
+            OrbMode.WORKING -> {
+                statusDot.setBackgroundResource(R.drawable.bg_status_dot_working)
+                statusLabel.text = getString(R.string.status_working)
+                voiceOrbButton.setBackgroundResource(R.drawable.bg_voice_orb_active)
+                orbIcon.setImageResource(R.drawable.ic_mic)
+                orbRippleOuter.setBackgroundResource(R.drawable.bg_orb_ripple_outer)
+                orbRippleInner.setBackgroundResource(R.drawable.bg_orb_ripple_inner)
+                startAmbientAnimations()
+            }
+            OrbMode.PAUSED -> {
+                statusDot.setBackgroundResource(R.drawable.bg_status_dot_paused)
+                statusLabel.text = getString(R.string.status_paused)
+                voiceOrbButton.setBackgroundResource(R.drawable.bg_voice_orb_idle)
+                voiceOrbButton.contentDescription = getString(R.string.cd_voice_orb_resume)
+                orbIcon.setImageResource(R.drawable.ic_mic_off)
+                orbRippleOuter.setBackgroundResource(R.drawable.bg_orb_ripple_idle)
+                orbRippleInner.setBackgroundResource(R.drawable.bg_orb_ripple_idle)
+                stopAmbientAnimations()
+                resetOrbScale()
+            }
+        }
+    }
+
+    private fun applyLiveRms(level: Float) {
+        if (userPaused) return
+        currentRms = (currentRms * 0.52f) + (level * 0.48f)
+        val orbScale = 1.0f + (currentRms * 0.09f)
+        val innerScale = 1.0f + (currentRms * 0.16f)
+        val outerScale = 1.0f + (currentRms * 0.25f)
+        voiceOrbButton.animate().scaleX(orbScale).scaleY(orbScale).setDuration(80L).start()
+        orbRippleInner.animate().scaleX(innerScale).scaleY(innerScale).setDuration(90L).start()
+        orbRippleOuter.animate().scaleX(outerScale).scaleY(outerScale).setDuration(110L).start()
+    }
+
+    private fun startAmbientAnimations() {
+        if (breathingAnimator == null) {
+            val alpha = PropertyValuesHolder.ofFloat(View.ALPHA, 0.45f, 1.0f)
+            breathingAnimator = ObjectAnimator.ofPropertyValuesHolder(orbRippleOuter, alpha).apply {
+                duration = 2100L
+                repeatCount = ValueAnimator.INFINITE
+                repeatMode = ValueAnimator.REVERSE
+                interpolator = AccelerateDecelerateInterpolator()
+                start()
+            }
+        }
+        if (dotPulseAnimator == null) {
+            dotPulseAnimator = ObjectAnimator.ofFloat(statusDot, View.ALPHA, 0.45f, 1.0f).apply {
+                duration = 1200L
+                repeatCount = ValueAnimator.INFINITE
+                repeatMode = ValueAnimator.REVERSE
+                interpolator = AccelerateDecelerateInterpolator()
+                start()
+            }
+        }
+    }
+
+    private fun stopAmbientAnimations() {
+        breathingAnimator?.cancel()
+        breathingAnimator = null
+        dotPulseAnimator?.cancel()
+        dotPulseAnimator = null
+        statusDot.alpha = 1f
+    }
+
+    private fun resetOrbScale() {
+        voiceOrbButton.animate().scaleX(1f).scaleY(1f).setDuration(180L).start()
+        orbRippleInner.animate().scaleX(1f).scaleY(1f).setDuration(180L).start()
+        orbRippleOuter.animate().scaleX(1f).scaleY(1f).alpha(0.75f).setDuration(180L).start()
+        currentRms = 0f
+    }
+
+    private fun hideKeyboard(view: View) {
+        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+        imm?.hideSoftInputFromWindow(view.windowToken, 0)
+        view.clearFocus()
+    }
+
+    private fun dpToPx(dp: Int): Int = (dp * resources.displayMetrics.density).toInt()
+}

@@ -1,0 +1,320 @@
+{
+  "generated_at": "2026-12-30T17:36:08.228449+00:00",
+  "models": {
+    "qwen2.5:1.5b": {
+      "avg_score": 86.7,
+      "avg_latency_s": 3.39,
+      "lang_ok_count": 12,
+      "rows": [
+        {
+          "lang": "hi-en",
+          "prompt": "yaar aaj bahut thak gaya hoon kuch achha bolo",
+          "reply": "Yaar, it's okay. Let's talk about something you're excited about.",
+          "latency_s": 6.3,
+          "score": 40,
+          "lang_ok": false,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi-en",
+          "prompt": "kal interview hai thoda nervous feel ho raha hai",
+          "reply": "Nervous feel is normal. Just breathe in and out slowly, and focus on the question. You got this!",
+          "latency_s": 1.8,
+          "score": 40,
+          "lang_ok": false,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi-en",
+          "prompt": "chai peene ka mann ho raha hai baarish bhi ho rahi hai",
+          "reply": "Chai hai, apna chai, aur apna chutney. Jaise kya hai, toh jaise ho!",
+          "latency_s": 2.0,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi-en",
+          "prompt": "bhai phone slow chal raha hai kya karoon",
+          "reply": "Arre yaar, kya nahi kar raha hai? Kahan chalte hai? Kaise hai bhi? Kuch to samajh nahi aaya?",
+          "latency_s": 2.66,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi-en",
+          "prompt": "neend nahi aa rahi kuch halka idea do",
+          "reply": "बस इसके सामने खेलें और इसके बाहर भी खेलें. सभी बातें आम रहेंगी।",
+          "latency_s": 3.52,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi",
+          "prompt": "आज बहुत ज़्यादा काम था, थकान हो गई है।",
+          "reply": "तो जीत कर लीजिए, जीत ने आज का अनुभव दिखाई। काम करने में विसंचालन कर लीजिए।",
+          "latency_s": 5.14,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi",
+          "prompt": "सुबह जल्दी उठने का एक अच्छा तरीका बताओ।",
+          "reply": "जल्दी उठने का एक अच्छा तरीका है: जल्दी स्वागत करें, फिर ज्यादा ध्यान देंगे।",
+          "latency_s": 4.44,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi",
+          "prompt": "क्या मुझे अभी थोड़ा पानी पी लेना चाहिए?",
+          "reply": "ठीक है, तुम अभी भी पानी पी सकते हो। अगर आपको लगता है कि पानी पी लेने से अच्छे सार",
+          "latency_s": 4.59,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi",
+          "prompt": "मेरा मन पढ़ाई में नहीं लग रहा है।",
+          "reply": "हे, मन आराम में रहेगा, ताकि आपकी आराम कम आए हो। देखो, आप अपनी शिक्षा को खोजने",
+          "latency_s": 4.94,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi",
+          "prompt": "तुम कौन हो और मेरी क्या मदद कर सकते हो?",
+          "reply": "मैं बहुत आसान हो और आपकी मदद कर सकता हूँ। आप कैसे जलाते हैं?",
+          "latency_s": 3.88,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "en",
+          "prompt": "Give me one practical tip to stay calm before an exam.",
+          "reply": "Take a deep breath, visualize the positive outcomes, and start with a simple, focused exercise or two.",
+          "latency_s": 2.42,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "en",
+          "prompt": "Summarize why sleep helps memory in one line.",
+          "reply": "Sleep helps consolidate memories by cleaning the brain's neural pathways.",
+          "latency_s": 0.95,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "en",
+          "prompt": "Suggest a quick 5-minute break idea at my desk.",
+          "reply": "Do some quick stretches, switch to a different work area, or take a short walk around the office.",
+          "latency_s": 1.75,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "en",
+          "prompt": "How do I stop procrastinating tonight?",
+          "reply": "Start by breaking your task into small, manageable steps and tackle them one by one. Then, set a timer for a short duration, like 25 minutes, and focus fully on each task without any distractions. After that, take a 5-minute break. This method helps keep you motivated and focused.",
+          "latency_s": 4.39,
+          "score": 80,
+          "lang_ok": true,
+          "concise_ok": false,
+          "bad_slang": []
+        },
+        {
+          "lang": "en",
+          "prompt": "Wish me good luck for tomorrow morning.",
+          "reply": "बुक्स ले, आज का मजबूरी बढ़िया!",
+          "latency_s": 2.08,
+          "score": 40,
+          "lang_ok": false,
+          "concise_ok": true,
+          "bad_slang": []
+        }
+      ]
+    },
+    "qwen2.5:3b": {
+      "avg_score": 100.0,
+      "avg_latency_s": 6.44,
+      "lang_ok_count": 15,
+      "rows": [
+        {
+          "lang": "hi-en",
+          "prompt": "yaar aaj bahut thak gaya hoon kuch achha bolo",
+          "reply": "Hey buddy, take it easy. Kuch achhe sehns aur dhyan rakho, apne zindagi mein bahut zyada shukriya.",
+          "latency_s": 16.56,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi-en",
+          "prompt": "kal interview hai thoda nervous feel ho raha hai",
+          "reply": "Interview ka khel hai, relax karo. Apne adada ka khel hota hai. Sabka saamne waale kaam hai.",
+          "latency_s": 4.36,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi-en",
+          "prompt": "chai peene ka mann ho raha hai baarish bhi ho rahi hai",
+          "reply": "Chai peena hai, baarish se bhi bhool jaao, apne zindagi se badal jaao.",
+          "latency_s": 3.88,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi-en",
+          "prompt": "bhai phone slow chal raha hai kya karoon",
+          "reply": "Phone se zidd bana lo yaar, yaani dono cheezein pe time out lena. Kyuki jaldi nahi nahi, phone se zidd bhi karne ka option hai.",
+          "latency_s": 5.84,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi-en",
+          "prompt": "neend nahi aa rahi kuch halka idea do",
+          "reply": "Thoda deep breath karke, har ek shakht ka idea likho. Isse baap karke task bhi easy ho jaye.",
+          "latency_s": 4.41,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi",
+          "prompt": "आज बहुत ज़्यादा काम था, थकान हो गई है।",
+          "reply": "कलाकार, यह एक खुशियाँ या गाँठाव की अवशेष है। अब आराम करके रात को बिटा लें।",
+          "latency_s": 11.41,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi",
+          "prompt": "सुबह जल्दी उठने का एक अच्छा तरीका बताओ।",
+          "reply": "सुबह जल्दी उठने के लिए, आप सुबह की जागरुकता बढ़ाने के लिए एक नया टिप ले सकते",
+          "latency_s": 9.45,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi",
+          "prompt": "क्या मुझे अभी थोड़ा पानी पी लेना चाहिए?",
+          "reply": "हाँ, अभी तीन टाइम्स पानी पी लीजिए और आप लागू हो जाएंगे।",
+          "latency_s": 6.95,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi",
+          "prompt": "मेरा मन पढ़ाई में नहीं लग रहा है।",
+          "reply": "तो अच्छा, तुम्हारा मन व्यक्तिता बन जाए। खुशियों का एक याद बनाए, याद करें कि",
+          "latency_s": 9.51,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "hi",
+          "prompt": "तुम कौन हो और मेरी क्या मदद कर सकते हो?",
+          "reply": "हाइ मिट्टर, मेरी मदद करने के लिए आपका सर्वोच्च समर्थन है। कैसे मदद कर सकता हूं?",
+          "latency_s": 8.89,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "en",
+          "prompt": "Give me one practical tip to stay calm before an exam.",
+          "reply": "Try deep breathing exercises for a few minutes before your exam to calm your mind.",
+          "latency_s": 4.41,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "en",
+          "prompt": "Summarize why sleep helps memory in one line.",
+          "reply": "Sleep helps consolidate memories by strengthening neural connections during the night.",
+          "latency_s": 2.17,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "en",
+          "prompt": "Suggest a quick 5-minute break idea at my desk.",
+          "reply": "Sure! Try the 5-Second Breathing Exercise: Breathe in for 5 seconds, hold for 5, exhale for 5. Repeat.",
+          "latency_s": 4.52,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "en",
+          "prompt": "How do I stop procrastinating tonight?",
+          "reply": "Try breaking the task into small steps and start with the easiest one.",
+          "latency_s": 2.0,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        },
+        {
+          "lang": "en",
+          "prompt": "Wish me good luck for tomorrow morning.",
+          "reply": "Wish you all the best for tomorrow morning! Have a great day ahead.",
+          "latency_s": 2.28,
+          "score": 100,
+          "lang_ok": true,
+          "concise_ok": true,
+          "bad_slang": []
+        }
+      ]
+    }
+  },
+  "winner": "qwen2.5:3b"
+}

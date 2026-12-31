@@ -1,0 +1,6738 @@
+{
+  "schema_version": "1.0",
+  "description": "Baatcheet-TTS T1 seed pronunciation and expansion exception dictionary (clean-room, zero copyleft dependencies).",
+  "entries": [
+    {
+      "token": "Dr.",
+      "spoken": "डॉक्टर",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Dr",
+      "spoken": "डॉक्टर",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Mr.",
+      "spoken": "मिस्टर",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Mr",
+      "spoken": "मिस्टर",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Mrs.",
+      "spoken": "मिसेज़",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Mrs",
+      "spoken": "मिसेज़",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Ms.",
+      "spoken": "मिस",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Prof.",
+      "spoken": "प्रोफेसर",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Prof",
+      "spoken": "प्रोफेसर",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "No.",
+      "spoken": "नंबर",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": true
+    },
+    {
+      "token": "Sr.",
+      "spoken": "सीनियर",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Jr.",
+      "spoken": "जूनियर",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "St.",
+      "spoken": "सेंट",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": true
+    },
+    {
+      "token": "Pvt.",
+      "spoken": "प्राइवेट",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Ltd.",
+      "spoken": "लिमिटेड",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Govt.",
+      "spoken": "गवर्नमेंट",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Dept.",
+      "spoken": "डिपार्टमेंट",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "Engg.",
+      "spoken": "इंजीनियरिंग",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "approx.",
+      "spoken": "लगभग",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "etc.",
+      "spoken": "इत्यादि",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "vs.",
+      "spoken": "वर्सेज़",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "vs",
+      "spoken": "वर्सेज़",
+      "lang": "en",
+      "category": "abbreviation",
+      "case_sensitive": false
+    },
+    {
+      "token": "MRI",
+      "spoken": "एम आर आई",
+      "phonemes": "e m aa r aa ii",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "UPI",
+      "spoken": "यू पी आई",
+      "phonemes": "y uu p ii aa ii",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "OTP",
+      "spoken": "ओ टी पी",
+      "phonemes": "o T ii p ii",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "PIN",
+      "spoken": "पिन",
+      "phonemes": "p i n",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": false
+    },
+    {
+      "token": "SMS",
+      "spoken": "एस एम एस",
+      "phonemes": "e s e m e s",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "URL",
+      "spoken": "यू आर एल",
+      "phonemes": "y uu aa r e l",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "NASA",
+      "spoken": "नासा",
+      "phonemes": "n aa s aa",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "AI",
+      "spoken": "ए आई",
+      "phonemes": "e aa ii",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "ATM",
+      "spoken": "ए टी एम",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "SIM",
+      "spoken": "सिम",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "KYC",
+      "spoken": "के वाई सी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "PAN",
+      "spoken": "पैन",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "EMI",
+      "spoken": "ई एम आई",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "PDF",
+      "spoken": "पी डी एफ़",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "GPS",
+      "spoken": "जी पी एस",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "USB",
+      "spoken": "यू एस बी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "CPU",
+      "spoken": "सी पी यू",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "GPU",
+      "spoken": "जी पी यू",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "RAM",
+      "spoken": "रैम",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "LED",
+      "spoken": "एल ई डी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "HD",
+      "spoken": "एच डी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "TV",
+      "spoken": "टी वी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "AC",
+      "spoken": "ए सी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": false
+    },
+    {
+      "token": "ICU",
+      "spoken": "आई सी यू",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "OPD",
+      "spoken": "ओ पी डी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "FIR",
+      "spoken": "एफ़ आई आर",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "ISRO",
+      "spoken": "इसरो",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "NEET",
+      "spoken": "नीट",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "JEE",
+      "spoken": "जे ई ई",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "GST",
+      "spoken": "जी एस टी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "TDS",
+      "spoken": "टी डी एस",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "SIP",
+      "spoken": "एस आई पी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "FD",
+      "spoken": "एफ़ डी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "UIDAI",
+      "spoken": "यू आई डी ए आई",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "PM",
+      "spoken": "पी एम",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "CM",
+      "spoken": "सी एम",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "IT",
+      "spoken": "आई टी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "HR",
+      "spoken": "एच आर",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "CEO",
+      "spoken": "सी ई ओ",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "IAS",
+      "spoken": "आई ए एस",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "IPS",
+      "spoken": "आई पी एस",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "DND",
+      "spoken": "डी एन डी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "TTS",
+      "spoken": "टी टी एस",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "STT",
+      "spoken": "एस टी टी",
+      "lang": "en",
+      "category": "acronym",
+      "case_sensitive": true
+    },
+    {
+      "token": "WhatsApp",
+      "spoken": "व्हाट्सएप",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Bluetooth",
+      "spoken": "ब्लूटूथ",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Wi-Fi",
+      "spoken": "वाई फाई",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "WiFi",
+      "spoken": "वाई फाई",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Google",
+      "spoken": "गूगल",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "YouTube",
+      "spoken": "यूट्यूब",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Instagram",
+      "spoken": "इंस्टाग्राम",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Facebook",
+      "spoken": "फेसबुक",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Telegram",
+      "spoken": "टेलीग्राम",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "PhonePe",
+      "spoken": "फ़ोन पे",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Paytm",
+      "spoken": "पेटीएम",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "GPay",
+      "spoken": "जी पे",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Amazon",
+      "spoken": "अमेज़न",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Flipkart",
+      "spoken": "फ्लिपकार्ट",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Swiggy",
+      "spoken": "स्विगी",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Zomato",
+      "spoken": "ज़ोमैटो",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Uber",
+      "spoken": "उबर",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Ola",
+      "spoken": "ओला",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Android",
+      "spoken": "एंड्रॉइड",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "iPhone",
+      "spoken": "आईफ़ोन",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Chrome",
+      "spoken": "क्रोम",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Zoom",
+      "spoken": "ज़ूम",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Netflix",
+      "spoken": "नेटफ्लिक्स",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Spotify",
+      "spoken": "स्पॉटिफ़ाई",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Microsoft",
+      "spoken": "माइक्रोसॉफ्ट",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Apple",
+      "spoken": "एप्पल",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Samsung",
+      "spoken": "सैमसंग",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Jio",
+      "spoken": "जियो",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Airtel",
+      "spoken": "एयरटेल",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Gmail",
+      "spoken": "जीमेल",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Maps",
+      "spoken": "मैप्स",
+      "lang": "en",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Baatcheet",
+      "spoken": "बातचीत",
+      "lang": "hi_roman",
+      "category": "brand",
+      "case_sensitive": false
+    },
+    {
+      "token": "Sharma",
+      "spoken": "शर्मा",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Verma",
+      "spoken": "वर्मा",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Gupta",
+      "spoken": "गुप्ता",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Patel",
+      "spoken": "पटेल",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Singh",
+      "spoken": "सिंह",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Kumar",
+      "spoken": "कुमार",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Rahul",
+      "spoken": "राहुल",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Rohit",
+      "spoken": "रोहित",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Amit",
+      "spoken": "अमित",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Priya",
+      "spoken": "प्रिया",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Neha",
+      "spoken": "नेहा",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Anjali",
+      "spoken": "अंजलि",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Sunita",
+      "spoken": "सुनीता",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Devi",
+      "spoken": "देवी",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Ramesh",
+      "spoken": "रमेश",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "Suresh",
+      "spoken": "सुरेश",
+      "lang": "hi_roman",
+      "category": "name",
+      "case_sensitive": false
+    },
+    {
+      "token": "order",
+      "spoken": "ऑर्डर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "dispatch",
+      "spoken": "डिस्पैच",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "call",
+      "spoken": "कॉल",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "fail",
+      "spoken": "फ़ेल",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "failed",
+      "spoken": "फ़ेल्ड",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "cancel",
+      "spoken": "कैंसल",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "meeting",
+      "spoken": "मीटिंग",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "message",
+      "spoken": "मैसेज",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "alarm",
+      "spoken": "अलार्म",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "timer",
+      "spoken": "टाइमर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "torch",
+      "spoken": "टॉर्च",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "flashlight",
+      "spoken": "फ़्लैशलाइट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "battery",
+      "spoken": "बैटरी",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "brightness",
+      "spoken": "ब्राइटनेस",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "volume",
+      "spoken": "वॉल्यूम",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "silent",
+      "spoken": "साइलेंट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "settings",
+      "spoken": "सेटिंग्स",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "camera",
+      "spoken": "कैमरा",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "office",
+      "spoken": "ऑफ़िस",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "home",
+      "spoken": "होम",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "download",
+      "spoken": "डाउनलोड",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "upload",
+      "spoken": "अपलोड",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "file",
+      "spoken": "फ़ाइल",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "folder",
+      "spoken": "फ़ोल्डर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "password",
+      "spoken": "पासवर्ड",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "email",
+      "spoken": "ईमेल",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "phone",
+      "spoken": "फ़ोन",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "mobile",
+      "spoken": "मोबाइल",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "network",
+      "spoken": "नेटवर्क",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "internet",
+      "spoken": "इंटरनेट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "offline",
+      "spoken": "ऑफ़लाइन",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "online",
+      "spoken": "ऑनलाइन",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "update",
+      "spoken": "अपडेट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "install",
+      "spoken": "इंस्टॉल",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "account",
+      "spoken": "अकाउंट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "bank",
+      "spoken": "बैंक",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "balance",
+      "spoken": "बैलेंस",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "payment",
+      "spoken": "पेमेंट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "transfer",
+      "spoken": "ट्रांसफ़र",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "receipt",
+      "spoken": "रिसीट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "ticket",
+      "spoken": "टिकट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "booking",
+      "spoken": "बुकिंग",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "delivery",
+      "spoken": "डिलीवरी",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "tracking",
+      "spoken": "ट्रैकिंग",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "status",
+      "spoken": "स्टेटस",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "confirm",
+      "spoken": "कन्फ़र्म",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "please",
+      "spoken": "प्लीज़",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "sorry",
+      "spoken": "सॉरी",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "thank",
+      "spoken": "थैंक",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "thanks",
+      "spoken": "थैंक्स",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "hello",
+      "spoken": "हेलो",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "ok",
+      "spoken": "ओके",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "okay",
+      "spoken": "ओके",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "check",
+      "spoken": "चेक",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "send",
+      "spoken": "सेंड",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "open",
+      "spoken": "ओपन",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "close",
+      "spoken": "क्लोज़",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "start",
+      "spoken": "स्टार्ट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "stop",
+      "spoken": "स्टॉप",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "play",
+      "spoken": "प्ले",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "pause",
+      "spoken": "पॉज़",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "next",
+      "spoken": "नेक्स्ट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "video",
+      "spoken": "वीडियो",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "audio",
+      "spoken": "ऑडियो",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "photo",
+      "spoken": "फ़ोटो",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "screen",
+      "spoken": "स्क्रीन",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "app",
+      "spoken": "ऐप",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "apps",
+      "spoken": "ऐप्स",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "notification",
+      "spoken": "नोटिफ़िकेशन",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "notifications",
+      "spoken": "नोटिफ़िकेशन्स",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "reminder",
+      "spoken": "रिमाइंडर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "calendar",
+      "spoken": "कैलेंडर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "weather",
+      "spoken": "वेदर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "time",
+      "spoken": "टाइम",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "traffic",
+      "spoken": "ट्रैफ़िक",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "route",
+      "spoken": "रूट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "location",
+      "spoken": "लोकेशन",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "recharge",
+      "spoken": "रिचार्ज",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "bill",
+      "spoken": "बिल",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "plan",
+      "spoken": "प्लान",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "offer",
+      "spoken": "ऑफ़र",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "discount",
+      "spoken": "डिस्काउंट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "card",
+      "spoken": "कार्ड",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "number",
+      "spoken": "नंबर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "contact",
+      "spoken": "कॉन्टैक्ट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "save",
+      "spoken": "सेव",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "delete",
+      "spoken": "डिलीट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "share",
+      "spoken": "शेयर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "link",
+      "spoken": "लिंक",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "login",
+      "spoken": "लॉगिन",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "logout",
+      "spoken": "लॉगआउट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "verify",
+      "spoken": "वेरिफ़ाई",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "verified",
+      "spoken": "वेरिफ़ाइड",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "pending",
+      "spoken": "पेंडिंग",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "success",
+      "spoken": "सक्सेस",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "error",
+      "spoken": "एरर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "server",
+      "spoken": "सर्वर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "busy",
+      "spoken": "बिज़ी",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "wait",
+      "spoken": "वेट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "minute",
+      "spoken": "मिनट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "minutes",
+      "spoken": "मिनट्स",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "second",
+      "spoken": "सेकंड",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "seconds",
+      "spoken": "सेकंड्स",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "hour",
+      "spoken": "आवर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "hours",
+      "spoken": "आवर्स",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "data",
+      "spoken": "डेटा",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "backup",
+      "spoken": "बैकअप",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "sync",
+      "spoken": "सिंक",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "mode",
+      "spoken": "मोड",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "speaker",
+      "spoken": "स्पीकर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "mic",
+      "spoken": "माइक",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "headphone",
+      "spoken": "हेडफ़ोन",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "earphone",
+      "spoken": "ईयरफ़ोन",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "ready",
+      "spoken": "रेडी",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "report",
+      "spoken": "रिपोर्ट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "doctor",
+      "spoken": "डॉक्टर",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "hospital",
+      "spoken": "हॉस्पिटल",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "train",
+      "spoken": "ट्रेन",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "flight",
+      "spoken": "फ़्लाइट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "cab",
+      "spoken": "कैब",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "fast",
+      "spoken": "फ़ास्ट",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "slow",
+      "spoken": "स्लो",
+      "lang": "en",
+      "category": "en_loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "kal",
+      "spoken": "कल",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "milte",
+      "spoken": "मिलते",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "milenge",
+      "spoken": "मिलेंगे",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "hain",
+      "spoken": "हैं",
+      "phonemes": "h ai~",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "hai",
+      "spoken": "है",
+      "phonemes": "h ai",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "hoon",
+      "spoken": "हूं",
+      "phonemes": "h uu~",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "hu",
+      "spoken": "हूं",
+      "phonemes": "h uu~",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "mein",
+      "spoken": "में",
+      "phonemes": "m e~",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "nahi",
+      "spoken": "नहीं",
+      "phonemes": "n a h ii~",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "nahin",
+      "spoken": "नहीं",
+      "phonemes": "n a h ii~",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "haan",
+      "spoken": "हां",
+      "phonemes": "h aa~",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "han",
+      "spoken": "हां",
+      "phonemes": "h aa~",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kya",
+      "spoken": "क्या",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "aap",
+      "spoken": "आप",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "aapka",
+      "spoken": "आपका",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "aapki",
+      "spoken": "आपकी",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "aapke",
+      "spoken": "आपके",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "tum",
+      "spoken": "तुम",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "hum",
+      "spoken": "हम",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "mera",
+      "spoken": "मेरा",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "meri",
+      "spoken": "मेरी",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "mere",
+      "spoken": "मेरे",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "mujhe",
+      "spoken": "मुझे",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "aaj",
+      "spoken": "आज",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "parso",
+      "spoken": "परसों",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "abhi",
+      "spoken": "अभी",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "phir",
+      "spoken": "फिर",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "fir",
+      "spoken": "फिर",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "baad",
+      "spoken": "बाद",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "pehle",
+      "spoken": "पहले",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "subah",
+      "spoken": "सुबह",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "shaam",
+      "spoken": "शाम",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "raat",
+      "spoken": "रात",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "baje",
+      "spoken": "बजे",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "karo",
+      "spoken": "करो",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "karna",
+      "spoken": "करना",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "karni",
+      "spoken": "करनी",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "karne",
+      "spoken": "करने",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "karte",
+      "spoken": "करते",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kholo",
+      "spoken": "खोलो",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "bhejo",
+      "spoken": "भेजो",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "bhejna",
+      "spoken": "भेजना",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "batao",
+      "spoken": "बताओ",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "sunao",
+      "spoken": "सुनाओ",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "padho",
+      "spoken": "पढ़ो",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "lagao",
+      "spoken": "लगाओ",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "chalao",
+      "spoken": "चलाओ",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "ruko",
+      "spoken": "रुको",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "chalo",
+      "spoken": "चलो",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "aao",
+      "spoken": "आओ",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "jao",
+      "spoken": "जाओ",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "dekho",
+      "spoken": "देखो",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "suno",
+      "spoken": "सुनो",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "bolo",
+      "spoken": "बोलो",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "jala",
+      "spoken": "जला",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "band",
+      "spoken": "बंद",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "chalu",
+      "spoken": "चालू",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "theek",
+      "spoken": "ठीक",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "thik",
+      "spoken": "ठीक",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "accha",
+      "spoken": "अच्छा",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "achha",
+      "spoken": "अच्छा",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "bahut",
+      "spoken": "बहुत",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "thoda",
+      "spoken": "थोड़ा",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "thodi",
+      "spoken": "थोड़ी",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "zyada",
+      "spoken": "ज़्यादा",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kam",
+      "spoken": "कम",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "bada",
+      "spoken": "बड़ा",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "chhota",
+      "spoken": "छोटा",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "naya",
+      "spoken": "नया",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "purana",
+      "spoken": "पुराना",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "sahi",
+      "spoken": "सही",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "galat",
+      "spoken": "ग़लत",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "jaldi",
+      "spoken": "जल्दी",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "zaroor",
+      "spoken": "ज़रूर",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "zaroori",
+      "spoken": "ज़रूरी",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "bilkul",
+      "spoken": "बिल्कुल",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "chahiye",
+      "spoken": "चाहिए",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "gaya",
+      "spoken": "गया",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "gayi",
+      "spoken": "गयी",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "gaye",
+      "spoken": "गये",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "hua",
+      "spoken": "हुआ",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "hui",
+      "spoken": "हुई",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "hue",
+      "spoken": "हुए",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kiya",
+      "spoken": "किया",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "liya",
+      "spoken": "लिया",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "diya",
+      "spoken": "दिया",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "raha",
+      "spoken": "रहा",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "rahi",
+      "spoken": "रही",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "rahe",
+      "spoken": "रहे",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "tha",
+      "spoken": "था",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "thi",
+      "spoken": "थी",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "aur",
+      "spoken": "और",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kaise",
+      "spoken": "कैसे",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kab",
+      "spoken": "कब",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kahan",
+      "spoken": "कहां",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kyun",
+      "spoken": "क्यूं",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kaun",
+      "spoken": "कौन",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kitna",
+      "spoken": "कितना",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kitne",
+      "spoken": "कितने",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kuch",
+      "spoken": "कुछ",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "sab",
+      "spoken": "सब",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "yeh",
+      "spoken": "यह",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "woh",
+      "spoken": "वह",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "bhi",
+      "spoken": "भी",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "toh",
+      "spoken": "तो",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "par",
+      "spoken": "पर",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "pe",
+      "spoken": "पे",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "se",
+      "spoken": "से",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "ko",
+      "spoken": "को",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "ka",
+      "spoken": "का",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "ki",
+      "spoken": "की",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "ke",
+      "spoken": "के",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "mat",
+      "spoken": "मत",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "saath",
+      "spoken": "साथ",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "paas",
+      "spoken": "पास",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "ghar",
+      "spoken": "घर",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kaam",
+      "spoken": "काम",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "paise",
+      "spoken": "पैसे",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "paani",
+      "spoken": "पानी",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "khana",
+      "spoken": "खाना",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "namaste",
+      "spoken": "नमस्ते",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "shukriya",
+      "spoken": "शुक्रिया",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "dhanyawad",
+      "spoken": "धन्यवाद",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "maaf",
+      "spoken": "माफ़",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kijiye",
+      "spoken": "कीजिए",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "zara",
+      "spoken": "ज़रा",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "jara",
+      "spoken": "जरा",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "namak",
+      "spoken": "नमक",
+      "phonemes": "n a m a k",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "kamal",
+      "spoken": "कमल",
+      "phonemes": "k a m a l",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "samajhna",
+      "spoken": "समझना",
+      "phonemes": "s a m a jh n aa",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "janta",
+      "spoken": "जनता",
+      "phonemes": "j a n t aa",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "mummy",
+      "spoken": "मम्मी",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "papa",
+      "spoken": "पापा",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "bhai",
+      "spoken": "भाई",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "dost",
+      "spoken": "दोस्त",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "waqt",
+      "spoken": "वक़्त",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "samay",
+      "spoken": "समय",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "baat",
+      "spoken": "बात",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "haal",
+      "spoken": "हाल",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "awaaz",
+      "spoken": "आवाज़",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "gaana",
+      "spoken": "गाना",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "mausam",
+      "spoken": "मौसम",
+      "lang": "hi_roman",
+      "category": "roman_hi",
+      "case_sensitive": false
+    },
+    {
+      "token": "नमक",
+      "spoken": "नमक",
+      "phonemes": "n a m a k",
+      "lang": "hi_deva",
+      "category": "schwa",
+      "case_sensitive": false
+    },
+    {
+      "token": "समझना",
+      "spoken": "समझना",
+      "phonemes": "s a m a jh n aa",
+      "lang": "hi_deva",
+      "category": "schwa",
+      "case_sensitive": false
+    },
+    {
+      "token": "कमल",
+      "spoken": "कमल",
+      "phonemes": "k a m a l",
+      "lang": "hi_deva",
+      "category": "schwa",
+      "case_sensitive": false
+    },
+    {
+      "token": "जनता",
+      "spoken": "जनता",
+      "phonemes": "j a n t aa",
+      "lang": "hi_deva",
+      "category": "schwa",
+      "case_sensitive": false
+    },
+    {
+      "token": "बचपन",
+      "spoken": "बचपन",
+      "phonemes": "b a ch p a n",
+      "lang": "hi_deva",
+      "category": "schwa",
+      "case_sensitive": false
+    },
+    {
+      "token": "दरवाज़ा",
+      "spoken": "दरवाज़ा",
+      "phonemes": "d a r v aa z aa",
+      "lang": "hi_deva",
+      "category": "schwa",
+      "case_sensitive": false
+    },
+    {
+      "token": "सफलता",
+      "spoken": "सफलता",
+      "phonemes": "s a ph a l t aa",
+      "lang": "hi_deva",
+      "category": "schwa",
+      "case_sensitive": false
+    },
+    {
+      "token": "चमत्कार",
+      "spoken": "चमत्कार",
+      "phonemes": "ch a m a t k aa r",
+      "lang": "hi_deva",
+      "category": "schwa",
+      "case_sensitive": false
+    },
+    {
+      "token": "ज़रा",
+      "spoken": "ज़रा",
+      "phonemes": "z a r aa",
+      "lang": "hi_deva",
+      "category": "nukta",
+      "case_sensitive": false
+    },
+    {
+      "token": "जरा",
+      "spoken": "जरा",
+      "phonemes": "j a r aa",
+      "lang": "hi_deva",
+      "category": "nukta",
+      "case_sensitive": false
+    },
+    {
+      "token": "फ़ोन",
+      "spoken": "फ़ोन",
+      "phonemes": "f o n",
+      "lang": "hi_deva",
+      "category": "nukta",
+      "case_sensitive": false
+    },
+    {
+      "token": "फोन",
+      "spoken": "फोन",
+      "phonemes": "ph o n",
+      "lang": "hi_deva",
+      "category": "nukta",
+      "case_sensitive": false
+    },
+    {
+      "token": "माफ़",
+      "spoken": "माफ़",
+      "phonemes": "m aa f",
+      "lang": "hi_deva",
+      "category": "nukta",
+      "case_sensitive": false
+    },
+    {
+      "token": "हैं",
+      "spoken": "हैं",
+      "phonemes": "h ai~",
+      "lang": "hi_deva",
+      "category": "nasal",
+      "case_sensitive": false
+    },
+    {
+      "token": "है",
+      "spoken": "है",
+      "phonemes": "h ai",
+      "lang": "hi_deva",
+      "category": "nasal",
+      "case_sensitive": false
+    },
+    {
+      "token": "में",
+      "spoken": "में",
+      "phonemes": "m e~",
+      "lang": "hi_deva",
+      "category": "nasal",
+      "case_sensitive": false
+    },
+    {
+      "token": "मे",
+      "spoken": "मे",
+      "phonemes": "m e",
+      "lang": "hi_deva",
+      "category": "nasal",
+      "case_sensitive": false
+    },
+    {
+      "token": "हूं",
+      "spoken": "हूं",
+      "phonemes": "h uu~",
+      "lang": "hi_deva",
+      "category": "nasal",
+      "case_sensitive": false
+    },
+    {
+      "token": "हूँ",
+      "spoken": "हूँ",
+      "phonemes": "h uu~",
+      "lang": "hi_deva",
+      "category": "nasal",
+      "case_sensitive": false
+    },
+    {
+      "token": "bheja",
+      "spoken": "भेजा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "bheji",
+      "spoken": "भेजी",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "diye",
+      "spoken": "दिये",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "liye",
+      "spoken": "लिये",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "aaya",
+      "spoken": "आया",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "aayi",
+      "spoken": "आयी",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "aaye",
+      "spoken": "आये",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "bola",
+      "spoken": "बोला",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "boli",
+      "spoken": "बोली",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "bole",
+      "spoken": "बोले",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "laga",
+      "spoken": "लगा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "lagi",
+      "spoken": "लगी",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "lage",
+      "spoken": "लगे",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "kaha",
+      "spoken": "कहा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "suna",
+      "spoken": "सुना",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "dekha",
+      "spoken": "देखा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "mila",
+      "spoken": "मिला",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "mili",
+      "spoken": "मिली",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "rakha",
+      "spoken": "रखा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "rakho",
+      "spoken": "रखो",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "yaar",
+      "spoken": "यार",
+      "lang": "hi_roman",
+      "category": "hinglish_daily",
+      "case_sensitive": false
+    },
+    {
+      "token": "de",
+      "spoken": "दे",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "kar",
+      "spoken": "कर",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "do",
+      "spoken": "दो",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "ho",
+      "spoken": "हो",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "ne",
+      "spoken": "ने",
+      "lang": "hi_roman",
+      "category": "hinglish_particle",
+      "case_sensitive": false
+    },
+    {
+      "token": "ja",
+      "spoken": "जा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "aa",
+      "spoken": "आ",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "jaunga",
+      "spoken": "जाऊंगा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "jaungi",
+      "spoken": "जाऊंगी",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "aaunga",
+      "spoken": "आऊंगा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "aaungi",
+      "spoken": "आऊंगी",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "bacha",
+      "spoken": "बचा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "bachi",
+      "spoken": "बची",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "bache",
+      "spoken": "बचे",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "pahunch",
+      "spoken": "पहुंच",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "pahuncha",
+      "spoken": "पहुंचा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "pahunche",
+      "spoken": "पहुंचे",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "pahunchunga",
+      "spoken": "पहुंचूंगा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "kisi",
+      "spoken": "किसी",
+      "lang": "hi_roman",
+      "category": "hinglish_pronoun",
+      "case_sensitive": false
+    },
+    {
+      "token": "batana",
+      "spoken": "बताना",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "bata",
+      "spoken": "बता",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "andhera",
+      "spoken": "अंधेरा",
+      "lang": "hi_roman",
+      "category": "hinglish_noun",
+      "case_sensitive": false
+    },
+    {
+      "token": "neend",
+      "spoken": "नींद",
+      "lang": "hi_roman",
+      "category": "hinglish_noun",
+      "case_sensitive": false
+    },
+    {
+      "token": "chai",
+      "spoken": "चाय",
+      "lang": "hi_roman",
+      "category": "hinglish_noun",
+      "case_sensitive": false
+    },
+    {
+      "token": "peete",
+      "spoken": "पीते",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "peena",
+      "spoken": "पीना",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "chal",
+      "spoken": "चल",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "chalte",
+      "spoken": "चलते",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "mast",
+      "spoken": "मस्त",
+      "lang": "hi_roman",
+      "category": "hinglish_adj",
+      "case_sensitive": false
+    },
+    {
+      "token": "bhej",
+      "spoken": "भेज",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "dekh",
+      "spoken": "देख",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "lena",
+      "spoken": "लेना",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "dena",
+      "spoken": "देना",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "rakh",
+      "spoken": "रख",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "karke",
+      "spoken": "करके",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "karwana",
+      "spoken": "करवाना",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "karwa",
+      "spoken": "करवा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "pakka",
+      "spoken": "पक्का",
+      "lang": "hi_roman",
+      "category": "hinglish_adj",
+      "case_sensitive": false
+    },
+    {
+      "token": "sun",
+      "spoken": "सुन",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "bol",
+      "spoken": "बोल",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "kha",
+      "spoken": "खा",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "behen",
+      "spoken": "बहन",
+      "lang": "hi_roman",
+      "category": "hinglish_noun",
+      "case_sensitive": false
+    },
+    {
+      "token": "acha",
+      "spoken": "अच्छा",
+      "lang": "hi_roman",
+      "category": "hinglish_adj",
+      "case_sensitive": false
+    },
+    {
+      "token": "dhire",
+      "spoken": "धीरे",
+      "lang": "hi_roman",
+      "category": "hinglish_adj",
+      "case_sensitive": false
+    },
+    {
+      "token": "waise",
+      "spoken": "वैसे",
+      "lang": "hi_roman",
+      "category": "hinglish_daily",
+      "case_sensitive": false
+    },
+    {
+      "token": "mil",
+      "spoken": "मिल",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "wapas",
+      "spoken": "वापस",
+      "lang": "hi_roman",
+      "category": "hinglish_daily",
+      "case_sensitive": false
+    },
+    {
+      "token": "khul",
+      "spoken": "खुल",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "khol",
+      "spoken": "खोल",
+      "lang": "hi_roman",
+      "category": "hinglish_verb",
+      "case_sensitive": false
+    },
+    {
+      "token": "charge",
+      "spoken": "चार्ज",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "birthday",
+      "spoken": "बर्थडे",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "scene",
+      "spoken": "सीन",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "good",
+      "spoken": "गुड",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "night",
+      "spoken": "नाइट",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "morning",
+      "spoken": "मॉर्निंग",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "evening",
+      "spoken": "इवनिंग",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "desktop",
+      "spoken": "डेस्कटॉप",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "off",
+      "spoken": "ऑफ़",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "on",
+      "spoken": "ऑन",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "gym",
+      "spoken": "जिम",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "arijit",
+      "spoken": "अरिजीत",
+      "lang": "hi_roman",
+      "category": "proper_noun",
+      "case_sensitive": false
+    },
+    {
+      "token": "mitter",
+      "spoken": "मिटर",
+      "lang": "hi_roman",
+      "category": "wake_word",
+      "case_sensitive": false
+    },
+    {
+      "token": "mitra",
+      "spoken": "मित्र",
+      "lang": "hi_roman",
+      "category": "proper_noun",
+      "case_sensitive": false
+    },
+    {
+      "token": "vayu",
+      "spoken": "वायु",
+      "lang": "hi_roman",
+      "category": "proper_noun",
+      "case_sensitive": false
+    },
+    {
+      "token": "lag",
+      "spoken": "लग",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "ya",
+      "spoken": "या",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dunga",
+      "spoken": "दूंगा",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dungi",
+      "spoken": "दूंगी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "ghante",
+      "spoken": "घंटे",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "har",
+      "spoken": "हर",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sunna",
+      "spoken": "सुनना",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dikhao",
+      "spoken": "दिखाओ",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bhulna",
+      "spoken": "भूलना",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dubara",
+      "spoken": "दोबारा",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tune",
+      "spoken": "तूने",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "le",
+      "spoken": "ले",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "barish",
+      "spoken": "बारिश",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bahar",
+      "spoken": "बाहर",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "padega",
+      "spoken": "पड़ेगा",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tak",
+      "spoken": "तक",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "hey",
+      "spoken": "हे",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "ek",
+      "spoken": "एक",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "udhaar",
+      "spoken": "उधार",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "salary",
+      "spoken": "सैलरी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "emis",
+      "spoken": "ई एम आईज़",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "cut",
+      "spoken": "कट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "electricity",
+      "spoken": "इलेक्ट्रिसिटी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "debit",
+      "spoken": "डेबिट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "hogi",
+      "spoken": "होगी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "aadhe",
+      "spoken": "आधे",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "yaad",
+      "spoken": "याद",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dilana",
+      "spoken": "दिलाना",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "uthana",
+      "spoken": "उठाना",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "roz",
+      "spoken": "रोज़",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "medicine",
+      "spoken": "मेडिसिन",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "aankh",
+      "spoken": "आंख",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "aankhon",
+      "spoken": "आंखों",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "full",
+      "spoken": "फुल",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "connect",
+      "spoken": "कनेक्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bolna",
+      "spoken": "बोलना",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "likho",
+      "spoken": "लिखो",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "phansa",
+      "spoken": "फंसा",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "didi",
+      "spoken": "दीदी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "milao",
+      "spoken": "मिलाओ",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "miss",
+      "spoken": "मिस",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kisne",
+      "spoken": "किसने",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "maari",
+      "spoken": "मारी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "group",
+      "spoken": "ग्रुप",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "naam",
+      "spoken": "नाम",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bolun",
+      "spoken": "बोलूं",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "thak",
+      "spoken": "थक",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "badhiya",
+      "spoken": "बढ़िया",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tension",
+      "spoken": "टेंशन",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jayega",
+      "spoken": "जायेगा",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bhookh",
+      "spoken": "भूख",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "mangwate",
+      "spoken": "मंगवाते",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "mood",
+      "spoken": "मूड",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bas",
+      "spoken": "बस",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "weekend",
+      "spoken": "वीकेंड",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kahin",
+      "spoken": "कहीं",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "ghumne",
+      "spoken": "घूमने",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "agla",
+      "spoken": "अगला",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "boring",
+      "spoken": "बोरिंग",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "music",
+      "spoken": "म्यूज़िक",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "rasta",
+      "spoken": "रास्ता",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "nearest",
+      "spoken": "नियरैस्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "petrol",
+      "spoken": "पेट्रोल",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "pump",
+      "spoken": "पंप",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "search",
+      "spoken": "सर्च",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "cricket",
+      "spoken": "क्रिकेट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "score",
+      "spoken": "स्कोर",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "paneer",
+      "spoken": "पनीर",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tikka",
+      "spoken": "टिक्का",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "recipe",
+      "spoken": "रेसिपी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dhoondho",
+      "spoken": "ढूंढो",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "selfie",
+      "spoken": "सेल्फ़ी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "leni",
+      "spoken": "लेनी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "calculator",
+      "spoken": "कैलकुलेटर",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "hisaab",
+      "spoken": "हिसाब",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "lagana",
+      "spoken": "लगाना",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "chill",
+      "spoken": "चिल",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "playlist",
+      "spoken": "प्लेलिस्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "speed",
+      "spoken": "स्पीड",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "laptop",
+      "spoken": "लैपटॉप",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "restart",
+      "spoken": "रीस्टार्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bhool",
+      "spoken": "भूल",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "screenshot",
+      "spoken": "स्क्रीनशॉट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "lo",
+      "spoken": "लो",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "koi",
+      "spoken": "कोई",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "urgent",
+      "spoken": "अर्जेंट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "mail",
+      "spoken": "मेल",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "code",
+      "spoken": "कोड",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "test",
+      "spoken": "टेस्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "station",
+      "spoken": "स्टेशन",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jaane",
+      "spoken": "जाने",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "lagega",
+      "spoken": "लगेगा",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "delhi",
+      "spoken": "दिल्ली",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "mumbai",
+      "spoken": "मुंबई",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "auto",
+      "spoken": "ऑटो",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "book",
+      "spoken": "बुक",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "metro",
+      "spoken": "मेट्रो",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "late",
+      "spoken": "लेट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "raaste",
+      "spoken": "रास्ते",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jaam",
+      "spoken": "जाम",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "waiting",
+      "spoken": "वेटिंग",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "hotel",
+      "spoken": "होटल",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "in",
+      "spoken": "इन",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "airport",
+      "spoken": "एयरपोर्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "nikalna",
+      "spoken": "निकलना",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "doodh",
+      "spoken": "दूध",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bread",
+      "spoken": "ब्रेड",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "khatam",
+      "spoken": "ख़त्म",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "appointment",
+      "spoken": "अपॉइंटमेंट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "pani",
+      "spoken": "पानी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "peene",
+      "spoken": "पीने",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "garam",
+      "spoken": "गर्म",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "pila",
+      "spoken": "पिला",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sardiyon",
+      "spoken": "सर्दियों",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "aayegi",
+      "spoken": "आयेगी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dawai",
+      "spoken": "दवाई",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "pet",
+      "spoken": "पेट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dard",
+      "spoken": "दर्द",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "aaram",
+      "spoken": "आराम",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "banana",
+      "spoken": "बनाना",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "mangwayein",
+      "spoken": "मंगवाएं",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "split",
+      "spoken": "स्प्लिट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dete",
+      "spoken": "देते",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "help",
+      "spoken": "हेल्प",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "galti",
+      "spoken": "ग़लती",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kabhi",
+      "spoken": "कभी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sirf",
+      "spoken": "सिर्फ़",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "price",
+      "spoken": "प्राइस",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "lagti",
+      "spoken": "लगती",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "clear",
+      "spoken": "क्लियर",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "college",
+      "spoken": "कॉलेज",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jaana",
+      "spoken": "जाना",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "assignment",
+      "spoken": "असाइनमेंट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "submit",
+      "spoken": "सबमिट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "padhai",
+      "spoken": "पढ़ाई",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "mann",
+      "spoken": "मन",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "movie",
+      "spoken": "मूवी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dekhne",
+      "spoken": "देखने",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tera",
+      "spoken": "तेरा",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "park",
+      "spoken": "पार्क",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "walk",
+      "spoken": "वॉक",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "chalenge",
+      "spoken": "चलेंगे",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "nayi",
+      "spoken": "नई",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "shirt",
+      "spoken": "शर्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kaisi",
+      "spoken": "कैसी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "nikalne",
+      "spoken": "निकलने",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "wajah",
+      "spoken": "वजह",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "signal",
+      "spoken": "सिग्नल",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "weak",
+      "spoken": "वीक",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "der",
+      "spoken": "देर",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bye",
+      "spoken": "बाय",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "uth",
+      "spoken": "उठ",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sabse",
+      "spoken": "सबसे",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "charger",
+      "spoken": "चार्जर",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "saver",
+      "spoken": "सेवर",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kheench",
+      "spoken": "खींच",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bazaar",
+      "spoken": "बाज़ार",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sabzi",
+      "spoken": "सब्ज़ी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "laani",
+      "spoken": "लानी",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "khidki",
+      "spoken": "खिड़की",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "hawa",
+      "spoken": "हवा",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tez",
+      "spoken": "तेज़",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "pankha",
+      "spoken": "पंखा",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dheere",
+      "spoken": "धीरे",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "thand",
+      "spoken": "ठंड",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "degree",
+      "spoken": "डिग्री",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "set",
+      "spoken": "सेट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "fridge",
+      "spoken": "फ़्रिज",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "darwaza",
+      "spoken": "दरवाज़ा",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "khula",
+      "spoken": "खुला",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "reh",
+      "spoken": "रह",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "light",
+      "spoken": "लाइट",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "nikala",
+      "spoken": "निकला",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "samajh",
+      "spoken": "समझ",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "lagai",
+      "spoken": "लगाई",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "karen",
+      "spoken": "करें",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "check-in",
+      "spoken": "चेक इन",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "utha",
+      "spoken": "उठा",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jalao",
+      "spoken": "जलाओ",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "wala",
+      "spoken": "वाला",
+      "lang": "hi_roman",
+      "category": "hinglish_marathon_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kaafi",
+      "spoken": "काफ़ी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "daal",
+      "spoken": "दाल",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "di",
+      "spoken": "दी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "match",
+      "spoken": "मैच",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "is",
+      "spoken": "इस",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "line",
+      "spoken": "लाइन",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "khelne",
+      "spoken": "खेलने",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sunte",
+      "spoken": "सुनते",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "rakhna",
+      "spoken": "रखना",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "mahine",
+      "spoken": "महीने",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "masala",
+      "spoken": "मसाला",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "aana",
+      "spoken": "आना",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "khane",
+      "spoken": "खाने",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "pehen",
+      "spoken": "पहन",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kat",
+      "spoken": "कट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "din",
+      "spoken": "दिन",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "pass",
+      "spoken": "पास",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kohli",
+      "spoken": "कोहली",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "century",
+      "spoken": "सेंचुरी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "maar",
+      "spoken": "मार",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bawal",
+      "spoken": "बवाल",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "last",
+      "spoken": "लास्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "over",
+      "spoken": "ओवर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "run",
+      "spoken": "रन",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jeetne",
+      "spoken": "जीतने",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "rcb",
+      "spoken": "आर सी बी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "baar",
+      "spoken": "बार",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "trophy",
+      "spoken": "ट्रॉफ़ी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jeetegi",
+      "spoken": "जीतेगी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "toss",
+      "spoken": "टॉस",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jeeta",
+      "spoken": "जीता",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "batting",
+      "spoken": "बैटिंग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "wicket",
+      "spoken": "विकेट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "gir",
+      "spoken": "गिर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "umpire",
+      "spoken": "अंपायर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "out",
+      "spoken": "आउट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "india",
+      "spoken": "इंडिया",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "australia",
+      "spoken": "ऑस्ट्रेलिया",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "semifinal",
+      "spoken": "सेमीफ़ाइनल",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bowling",
+      "spoken": "बॉलिंग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "up",
+      "spoken": "अप",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "strong",
+      "spoken": "स्ट्रॉन्ग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "draw",
+      "spoken": "ड्रॉ",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "football",
+      "spoken": "फ़ुटबॉल",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "ground",
+      "spoken": "ग्राउंड",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "badminton",
+      "spoken": "बैडमिंटन",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "racket",
+      "spoken": "रैकेट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "reel",
+      "spoken": "रील",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "viral",
+      "spoken": "वायरल",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dekhna",
+      "spoken": "देखना",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "story",
+      "spoken": "स्टोरी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tag",
+      "spoken": "टैग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "meme",
+      "spoken": "मीम",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "hasenge",
+      "spoken": "हसेंगे",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "subscribe",
+      "spoken": "सब्सक्राइब",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bell",
+      "spoken": "बेल",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "icon",
+      "spoken": "आइकन",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "daba",
+      "spoken": "दबा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "comment",
+      "spoken": "कमेंट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "section",
+      "spoken": "सेक्शन",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "debate",
+      "spoken": "डिबेट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "trending",
+      "spoken": "ट्रेंडिंग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "song",
+      "spoken": "सॉन्ग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "car",
+      "spoken": "कार",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "vibe",
+      "spoken": "वाइब",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "banate",
+      "spoken": "बनाते",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "podcast",
+      "spoken": "पॉडकास्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "edit",
+      "spoken": "एडिट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "quality",
+      "spoken": "क्वालिटी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "export",
+      "spoken": "एक्सपोर्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "filter",
+      "spoken": "फ़िल्टर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "livestream",
+      "spoken": "लाइवस्ट्रीम",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "shuru",
+      "spoken": "शुरू",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "alert",
+      "spoken": "अलर्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "viva",
+      "spoken": "वाइवा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "padha",
+      "spoken": "पढ़ा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "notes",
+      "spoken": "नोट्स",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "scan",
+      "spoken": "स्कैन",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "resume",
+      "spoken": "रिज़्यूमे",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "internship",
+      "spoken": "इंटर्नशिप",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "interview",
+      "spoken": "इंटरव्यू",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "attendance",
+      "spoken": "अटेंडेंस",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "short",
+      "spoken": "शॉर्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "proxy",
+      "spoken": "प्रॉक्सी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "lagwana",
+      "spoken": "लगवाना",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "exam",
+      "spoken": "एग्ज़ाम",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "postponed",
+      "spoken": "पोस्टपोन",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "agle",
+      "spoken": "अगले",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "hafte",
+      "spoken": "हफ़्ते",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "library",
+      "spoken": "लाइब्रेरी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "shaanti",
+      "spoken": "शांति",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "hoti",
+      "spoken": "होती",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "wahan",
+      "spoken": "वहां",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "padhenge",
+      "spoken": "पढ़ेंगे",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "presentation",
+      "spoken": "प्रेज़ेंटेशन",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "slides",
+      "spoken": "स्लाइड्स",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "marks",
+      "spoken": "मार्क्स",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sheet",
+      "spoken": "शीट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "portal",
+      "spoken": "पोर्टल",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "coding",
+      "spoken": "कोडिंग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "practice",
+      "spoken": "प्रैक्टिस",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "daily",
+      "spoken": "डेली",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "urgently",
+      "spoken": "अर्जेंटली",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "back",
+      "spoken": "बैक",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "chachu",
+      "spoken": "चाचू",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "shaadi",
+      "spoken": "शादी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "month",
+      "spoken": "मंथ",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jaipur",
+      "spoken": "जयपुर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bua",
+      "spoken": "बुआ",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sunday",
+      "spoken": "संडे",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dopahar",
+      "spoken": "दोपहर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "room",
+      "spoken": "रूम",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "saaf",
+      "spoken": "साफ़",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "mehmaan",
+      "spoken": "मेहमान",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "aane",
+      "spoken": "आने",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "wale",
+      "spoken": "वाले",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "gas",
+      "spoken": "गैस",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "laundry",
+      "spoken": "लॉन्ड्री",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kapde",
+      "spoken": "कपड़े",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sukhane",
+      "spoken": "सुखाने",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bijli",
+      "spoken": "बिजली",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "meter",
+      "spoken": "मीटर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "reading",
+      "spoken": "रीडिंग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tanki",
+      "spoken": "टंकी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bhar",
+      "spoken": "भर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "motor",
+      "spoken": "मोटर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "chhat",
+      "spoken": "छत",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "patang",
+      "spoken": "पतंग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "udane",
+      "spoken": "उड़ाने",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dal",
+      "spoken": "दाल",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tadka",
+      "spoken": "तड़का",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jeera",
+      "spoken": "जीरा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "rice",
+      "spoken": "राइस",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "adrak",
+      "spoken": "अदरक",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "elaichi",
+      "spoken": "इलायची",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "biryani",
+      "spoken": "बिरयानी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "mirchi",
+      "spoken": "मिर्ची",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "samosa",
+      "spoken": "समोसा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jalebi",
+      "spoken": "जलेबी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "market",
+      "spoken": "मार्केट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dosa",
+      "spoken": "डोसा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sambhar",
+      "spoken": "सांभर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "upar",
+      "spoken": "ऊपर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "roti",
+      "spoken": "रोटी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "khaunga",
+      "spoken": "खाऊंगा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "maggi",
+      "spoken": "मैगी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "banti",
+      "spoken": "बनती",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sabko",
+      "spoken": "सबको",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "pata",
+      "spoken": "पता",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "cold",
+      "spoken": "कोल्ड",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "coffee",
+      "spoken": "कॉफ़ी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bina",
+      "spoken": "बिना",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "cheeni",
+      "spoken": "चीनी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bana",
+      "spoken": "बना",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "butter",
+      "spoken": "बटर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "pack",
+      "spoken": "पैक",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "irctc",
+      "spoken": "आई आर सी टी सी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tatkal",
+      "spoken": "तत्काल",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "khulti",
+      "spoken": "खुलती",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "pnr",
+      "spoken": "पी एन आर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "rac",
+      "spoken": "आर ए सी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "platform",
+      "spoken": "प्लेटफ़ॉर्म",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "rajdhani",
+      "spoken": "राजधानी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "khadi",
+      "spoken": "खड़ी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dono",
+      "spoken": "दोनों",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "surge",
+      "spoken": "सर्ज",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "toll",
+      "spoken": "टोल",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "plaza",
+      "spoken": "प्लाज़ा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "lambi",
+      "spoken": "लंबी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "highway",
+      "spoken": "हाईवे",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "fog",
+      "spoken": "फ़ॉग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "gaadi",
+      "spoken": "गाड़ी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "chalana",
+      "spoken": "चलना",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "helmet",
+      "spoken": "हेलमेट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "challan",
+      "spoken": "चालान",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bharwana",
+      "spoken": "भरवाना",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tank",
+      "spoken": "टैंक",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "reserve",
+      "spoken": "रिज़र्व",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bypass",
+      "spoken": "बायपास",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "road",
+      "spoken": "रोड",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "shortcut",
+      "spoken": "शॉर्टकट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "diwali",
+      "spoken": "दिवाली",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "lights",
+      "spoken": "लाइट्स",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "lagani",
+      "spoken": "लगानी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "holi",
+      "spoken": "होली",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "rang",
+      "spoken": "रंग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "navratri",
+      "spoken": "नवरात्रि",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "garba",
+      "spoken": "गरबा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "eid",
+      "spoken": "ईद",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sewaiyan",
+      "spoken": "सेवइयां",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "thandi",
+      "spoken": "ठंडी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jacket",
+      "spoken": "जैकेट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "garmi",
+      "spoken": "गर्मी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dhoop",
+      "spoken": "धूप",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "baithne",
+      "spoken": "बैठने",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kohra",
+      "spoken": "कोहरा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "chhaya",
+      "spoken": "छाया",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tyohaar",
+      "spoken": "त्योहार",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "seat",
+      "spoken": "सीट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "milti",
+      "spoken": "मिलती",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "cake",
+      "spoken": "केक",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "midnight",
+      "spoken": "मिडनाइट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kaatenge",
+      "spoken": "काटेंगे",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bgmi",
+      "spoken": "बी जी एम आई",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "squad",
+      "spoken": "स्क्वॉड",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "lobby",
+      "spoken": "लॉबी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "fps",
+      "spoken": "एफ़ पी एस",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "drop",
+      "spoken": "ड्रॉप",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "heat",
+      "spoken": "हीट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "storage",
+      "spoken": "स्टोरेज",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dikha",
+      "spoken": "दिखा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "cache",
+      "spoken": "कैश",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "earbuds",
+      "spoken": "ईयरबड्स",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "case",
+      "spoken": "केस",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "khali",
+      "spoken": "खाली",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "hotspot",
+      "spoken": "हॉटस्पॉट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "net",
+      "spoken": "नेट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "dark",
+      "spoken": "डार्क",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "enable",
+      "spoken": "इनेबल",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "better",
+      "spoken": "बेटर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "pair",
+      "spoken": "पेयर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "crash",
+      "spoken": "क्रैश",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "reinstall",
+      "spoken": "रीइंस्टॉल",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "detect",
+      "spoken": "डिटेक्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "slot",
+      "spoken": "स्लॉट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "cloud",
+      "spoken": "क्लाउड",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jugaad",
+      "spoken": "जुगाड़",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sorted",
+      "spoken": "सॉर्टेड",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "ekdum",
+      "spoken": "एकदम",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kadak",
+      "spoken": "कड़क",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "banayi",
+      "spoken": "बनाई",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "maza",
+      "spoken": "मज़ा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "mind",
+      "spoken": "माइंड",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "fresh",
+      "spoken": "फ़्रेश",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "confuse",
+      "spoken": "कन्फ़्यूज़",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "seedha",
+      "spoken": "सीधा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bharosa",
+      "spoken": "भरोसा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "hoga",
+      "spoken": "होगा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "himmat",
+      "spoken": "हिम्मत",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "haar",
+      "spoken": "हार",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "aage",
+      "spoken": "आगे",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "badhte",
+      "spoken": "बढ़ते",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "guilt",
+      "spoken": "गिल्ट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "trip",
+      "spoken": "ट्रिप",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "maine",
+      "spoken": "मैंने",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "jaan",
+      "spoken": "जान",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bujh",
+      "spoken": "बूझ",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "overthinking",
+      "spoken": "ओवरथिंकिंग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "so",
+      "spoken": "सो",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "ab",
+      "spoken": "अब",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "vibes",
+      "spoken": "वाइब्स",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "only",
+      "spoken": "ओनली",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "apna",
+      "spoken": "अपना",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "flat",
+      "spoken": "फ़्लैट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tower",
+      "spoken": "टावर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "b",
+      "spoken": "बी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "noida",
+      "spoken": "नोएडा",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "sector",
+      "spoken": "सेक्टर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "budget",
+      "spoken": "बजट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "health",
+      "spoken": "हेल्थ",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "naye",
+      "spoken": "नये",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "bangalore",
+      "spoken": "बेंगलुरु",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "tareekh",
+      "spoken": "तारीख़",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "ti",
+      "spoken": "ती",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "secure",
+      "spoken": "सिक्योर",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "new",
+      "spoken": "न्यू",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "chhootegi",
+      "spoken": "छूटेगी",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "weight",
+      "spoken": "वेट",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "distance",
+      "spoken": "डिस्टेंस",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "lagbhag",
+      "spoken": "लगभग",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "lagenge",
+      "spoken": "लगेंगे",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "4k",
+      "spoken": "फ़ोर के",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "kat-ti",
+      "spoken": "कटती",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "k",
+      "spoken": "के",
+      "lang": "hi_roman",
+      "category": "hinglish_cycle2_v1",
+      "case_sensitive": false
+    },
+    {
+      "token": "arey",
+      "spoken": "अरे",
+      "lang": "hi_roman",
+      "category": "hinglish_chat",
+      "case_sensitive": false
+    },
+    {
+      "token": "na",
+      "spoken": "ना",
+      "lang": "hi_roman",
+      "category": "hinglish_chat",
+      "case_sensitive": false
+    },
+    {
+      "token": "itni",
+      "spoken": "इतनी",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "itna",
+      "spoken": "इतना",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "itne",
+      "spoken": "इतने",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "meetings",
+      "spoken": "मीटिंग्स",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "sach",
+      "spoken": "सच",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "kahun",
+      "spoken": "कहूँ",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "pahunchkar",
+      "spoken": "पहुँचकर",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "balcony",
+      "spoken": "बालकनी",
+      "lang": "en",
+      "category": "loanword",
+      "case_sensitive": false
+    },
+    {
+      "token": "baithna",
+      "spoken": "बैठना",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "halki",
+      "spoken": "हल्की",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "halka",
+      "spoken": "हल्का",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "baarish",
+      "spoken": "बारिश",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "garma",
+      "spoken": "गरमा",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "wali",
+      "spoken": "वाली",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "tumhara",
+      "spoken": "तुम्हारा",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "tumhari",
+      "spoken": "तुम्हारी",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "kaisa",
+      "spoken": "कैसा",
+      "lang": "hi_roman",
+      "category": "hinglish_common",
+      "case_sensitive": false
+    },
+    {
+      "token": "garma-garam",
+      "spoken": "गरमा-गरम",
+      "lang": "hi_roman",
+      "category": "hinglish_chat",
+      "case_sensitive": false
+    }
+  ]
+}

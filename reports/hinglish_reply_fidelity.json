@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-12-30T19:27:38.370678+00:00",
+  "model": "gemma3:4b",
+  "total_cases": 12,
+  "passed": 12,
+  "fidelity_pct": 100.0,
+  "cases": [
+    {
+      "message": "yaar aaj office mein bahut kaam tha, thak gaya hoon",
+      "expected_lang": "hi-en",
+      "detected_lang": "hi-en",
+      "reply": "ओहो यार, आज ऑफिस में कितना काम था! अब थोड़ा आराम करो और अच्छी नींद लो।",
+      "has_devanagari": true,
+      "passed": true
+    },
+    {
+      "message": "bhai chai peene ka mann hai, baarish ho rahi hai",
+      "expected_lang": "hi-en",
+      "detected_lang": "hi-en",
+      "reply": "हाँ यार, बारिश में चाय का तो क्या बात है! चलो, जल्दी फ़ोन पर चाय की ऑर्डर कर लेते हैं।",
+      "has_devanagari": true,
+      "passed": true
+    },
+    {
+      "message": "kal subah 7 baje uthna hai, kuch tip de",
+      "expected_lang": "hi-en",
+      "detected_lang": "hi-en",
+      "reply": "सुबह 7 बजे उठने के लिए, कल रात को जल्दी ‘अलार्म’ सेट कर लीजिए!",
+      "has_devanagari": true,
+      "passed": true
+    },
+    {
+      "message": "aaj dinner mein kya banau? kuch easy btao",
+      "expected_lang": "hi-en",
+      "detected_lang": "hi-en",
+      "reply": "आज दाल-चावल या रोटी-सब्जी बना सकते हो, एकदम आसान और स्वादिष्ट!",
+      "has_devanagari": true,
+      "passed": true
+    },
+    {
+      "message": "bhai mera phone garam ho rha hai, kya kru?",
+      "expected_lang": "hi-en",
+      "detected_lang": "hi-en",
+      "reply": "अरे ओहो, फ़ोन गरम हो रहा है? उसे तुरंत बंद कर दो, कोई बात नहीं।",
+      "has_devanagari": true,
+      "passed": true
+    },
+    {
+      "message": "mera mood thoda off hai yaar",
+      "expected_lang": "hi-en",
+      "detected_lang": "hi-en",
+      "reply": "अरे यार, मूड खराब मत करो! चलो, कुछ हल्का-फुल्का करते हैं, जैसे कि चाय पीना।",
+      "has_devanagari": true,
+      "passed": true
+    },
+    {
+      "message": "aaj ka din kaisa tha tumhare liye?",
+      "expected_lang": "hi-en",
+      "detected_lang": "hi-en",
+      "reply": "मेरे लिए आज का दिन बढ़िया था, आपका साथ पाकर और आपकी बातें सुनके।",
+      "has_devanagari": true,
+      "passed": true
+    },
+    {
+      "message": "ek chhota motivational line sunao hinglish mein",
+      "expected_lang": "hi-en",
+      "detected_lang": "hi-en",
+      "reply": "\"Just keep going, मेरे दोस्त! तुम कर सकते हो, बस थोड़ा और मेहनत करो।\"",
+      "has_devanagari": true,
+      "passed": true
+    },
+    {
+      "message": "मुझे आज बहुत नींद आ रही है।",
+      "expected_lang": "hi",
+      "detected_lang": "hi",
+      "reply": "अरे, नींद आ रही है? एक कप चाय बनाकर पी लीजिए, आराम से सो जाइए।",
+      "has_devanagari": true,
+      "passed": true
+    },
+    {
+      "message": "बारिश के मौसम में क्या करना चाहिए?",
+      "expected_lang": "hi",
+      "detected_lang": "hi",
+      "reply": "बारिश में घर के अंदर कुछ किताबें पढ़ सकते हो या फिर चाय बना कर आराम कर सकते हो!",
+      "has_devanagari": true,
+      "passed": true
+    },
+    {
+      "message": "Give me one quick focus tip.",
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "reply": "Try the Pomodoro Technique: work for 25 minutes, then take a short break.",
+      "has_devanagari": false,
+      "passed": true
+    },
+    {
+      "message": "Wish me luck for tomorrow morning.",
+      "expected_lang": "en",
+      "detected_lang": "en",
+      "reply": "Of course! Sending you all the positive energy for a fantastic start to your day tomorrow.",
+      "has_devanagari": false,
+      "passed": true
+    }
+  ]
+}

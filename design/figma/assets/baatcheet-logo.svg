@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <title>Baatcheet Brand Mark</title>
+  <defs>
+    <linearGradient id="ember" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6E30"/>
+      <stop offset="100%" stop-color="#E83E1C"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FF6E30" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#141210" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="#141210"/>
+  <circle cx="24" cy="24" r="18" fill="url(#halo)"/>
+  <rect x="14.5" y="19" width="4" height="10" rx="2" fill="#FFFFFF" fill-opacity="0.88"/>
+  <rect x="22" y="12.5" width="4" height="23" rx="2" fill="url(#ember)"/>
+  <rect x="29.5" y="17" width="4" height="14" rx="2" fill="#FFFFFF" fill-opacity="0.88"/>
+</svg>

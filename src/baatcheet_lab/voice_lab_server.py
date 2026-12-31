@@ -1,0 +1,692 @@
+"""Baatcheet Voice Lab: private local STT/TTS testing & auto-language-switch sandbox."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+from datetime import datetime, timezone
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import mimetypes
+from pathlib import Path
+import re
+import sys
+from typing import Any
+import urllib.parse
+import urllib.request
+
+from baatcheet_stt.indic_onnx import get_indic_stt
+from baatcheet_stt.scoring.metrics import oi_wer, wer
+from baatcheet_tts import DEFAULT_SEED_PATH, normalize_for_tts
+from baatcheet_tts.indic_tiny import INDIC_VOICE_MAP, get_indic_tiny_tts
+from baatcheet_tts.kokoro_ipa import DEFAULT_VOICE as KOKORO_DEFAULT_VOICE, get_kokoro_tts
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+FONTS_DIR = REPO_ROOT / "design" / "figma" / "assets" / "fonts"
+LOGO_PATH = REPO_ROOT / "design" / "figma" / "assets" / "baatcheet-logo.svg"
+RATINGS_FILE = REPO_ROOT / "data" / "tts_ratings.jsonl"
+
+_DEVA_RE = re.compile(r"[\u0900-\u097f]")
+_HINGLISH_MARKERS = frozenset(
+    {
+        "hai", "hain", "hoon", "hun", "hu", "nahi", "nahin", "nhi", "kya", "kyu", "kyun",
+        "kaise", "kaisa", "kaisi", "karo", "kro", "kar", "kr", "karna", "karni", "karne",
+        "kal", "aaj", "subah", "shaam", "raat", "baje", "bje", "ko", "ka", "ki", "ke",
+        "mein", "pe", "par", "se", "ne", "de", "do", "le", "lo", "ja", "aa", "ho",
+        "mera", "meri", "mere", "tera", "teri", "apna", "apni", "mujhe", "tum", "aap",
+        "batao", "btao", "bhejo", "bhej", "bheja", "lagao", "laga", "lag", "jala", "jalao",
+        "band", "chalu", "ruko", "yaar", "bhai", "didi", "behen", "mummy", "papa", "dost",
+        "paise", "theek", "accha", "acha", "badhiya", "mast", "bawal", "jugaad", "samajh",
+        "khol", "kholo", "kam", "zyada", "thoda", "bahut", "mat", "aur", "toh", "woh", "yeh",
+        "kitna", "kitni", "kitne", "kaun", "kab", "kahan", "wala", "wali", "wale", "abhi",
+        "fir", "phir", "bilkul", "pata", "mann", "kaam", "thak", "bhookh", "neend", "baat",
+        "ghar", "paani", "pani", "chai", "gaana", "suno", "sun", "bol", "bolo", "dekh", "dekho",
+        "hua", "hui", "hue", "gaya", "gayi", "gaye", "aaya", "aayi", "aaye", "raha", "rahi",
+        "rahe", "rha", "rhi", "rhe", "sab", "kuch", "koi", "idhar", "udhar", "yahan", "wahan",
+        "mausam", "barish", "baarish", "chal", "chalo", "pahunch", "nikal", "baad", "pehle",
+        "jaao", "aao", "sahi", "galat", "darr", "chahiye", "chahie", "bhejdo", "kardo", "bata",
+    }
+)
+
+
+def detect_language(text: str) -> dict[str, Any]:
+    """Lightweight deterministic Hindi / Hinglish / English auto-detector."""
+    clean = (text or "").strip()
+    if not clean:
+        return {"code": "unknown", "label": "Unknown", "reply_hint": "en", "confidence": 0.0}
+    has_deva = bool(_DEVA_RE.search(clean))
+    latin_words = [w.lower() for w in re.findall(r"[A-Za-z]+", clean)]
+    hi_roman_hits = sum(1 for w in latin_words if w in _HINGLISH_MARKERS)
+
+    if has_deva and latin_words:
+        return {"code": "hi-en", "label": "Hinglish (Mixed Script)", "reply_hint": "hi-en", "confidence": 0.94}
+    if has_deva:
+        return {"code": "hi", "label": "Hindi (Devanagari)", "reply_hint": "hi", "confidence": 0.96}
+    if hi_roman_hits >= 1 and latin_words:
+        ratio = hi_roman_hits / max(len(latin_words), 1)
+        return {
+            "code": "hi-en",
+            "label": "Hinglish (Roman)",
+            "reply_hint": "hi-en",
+            "confidence": round(min(0.95, 0.62 + ratio * 0.4), 2),
+        }
+    return {"code": "en", "label": "English", "reply_hint": "en", "confidence": 0.90}
+
+
+def load_benchmark_clips(limit: int = 30) -> list[dict[str, Any]]:
+    bench = REPO_ROOT / "data" / "manifests" / "benchmark.jsonl"
+    if not bench.is_file():
+        return []
+    clips: list[dict[str, Any]] = []
+    for line in bench.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        audio_rel = str(rec.get("audio_filepath") or "")
+        ref_text = str(rec.get("corrected_transcript") or rec.get("text") or "")
+        mt = rec.get("model_transcripts") or {}
+        clips.append(
+            {
+                "id": rec.get("id"),
+                "duration": rec.get("duration"),
+                "lang_mix": rec.get("lang_mix"),
+                "license": rec.get("license"),
+                "source_id": rec.get("source_id"),
+                "audio_rel": audio_rel,
+                "reference": ref_text,
+                "model_transcripts": {
+                    "indicconformer": mt.get("indicconformer"),
+                    "qwen3_asr": mt.get("qwen3_asr"),
+                },
+            }
+        )
+        if len(clips) >= limit:
+            break
+    return clips
+
+
+def load_accuracy_summary() -> dict[str, Any]:
+    path = REPO_ROOT / "reports" / "accuracy_report.json"
+    if not path.is_file():
+        return {"status": "unmeasured", "models": {}}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {"status": "unmeasured", "models": {}}
+
+
+def save_tts_rating(payload: dict[str, Any]) -> dict[str, Any]:
+    raw_rating = str(payload.get("rating") or "").strip().lower()
+    raw_score = payload.get("score")
+    score_val: int | None = None
+    if raw_score is not None and str(raw_score).strip() != "":
+        score_val = int(raw_score)
+        if score_val < 1 or score_val > 5:
+            raise ValueError("Invalid score; expected 1..5")
+        if not raw_rating:
+            raw_rating = "natural" if score_val >= 4 else ("robotic" if score_val == 3 else "pronunciation_error")
+
+    entry = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "text": str(payload.get("text") or "").strip(),
+        "normalized_text": str(payload.get("normalized_text") or "").strip(),
+        "voice_label": str(payload.get("voice_label") or "android_or_browser_tts"),
+        "rating": raw_rating,
+        "score": score_val,
+        "note": str(payload.get("note") or "").strip(),
+        "private_owner": "Baatcheet-TTS",
+        "purpose": "dpo_human_preference_vol1_s10",
+    }
+    if entry["rating"] not in {"natural", "robotic", "pronunciation_error"}:
+        raise ValueError("Invalid rating; expected natural, robotic, pronunciation_error, or score 1..5")
+    RATINGS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with RATINGS_FILE.open("a", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    total = sum(1 for l in RATINGS_FILE.read_text(encoding="utf-8").splitlines() if l.strip())
+    return {"saved": True, "total_ratings": total, "entry": entry}
+
+
+def build_models_summary() -> dict[str, Any]:
+    acc = load_accuracy_summary()
+    models_raw = acc.get("models") or {}
+    ind = models_raw.get("indicconformer") or {}
+    qwen = models_raw.get("qwen3_asr") or {}
+    ind_base = (ind.get("baseline") or {}).get("word_accuracy_pct")
+    ind_ft = (ind.get("post_finetune") or {}).get("word_accuracy_pct")
+    qwen_base = (qwen.get("baseline") or {}).get("word_accuracy_pct")
+    qwen_ft = (qwen.get("post_finetune") or {}).get("word_accuracy_pct")
+    ratings_count = (
+        sum(1 for l in RATINGS_FILE.read_text(encoding="utf-8").splitlines() if l.strip())
+        if RATINGS_FILE.is_file()
+        else 0
+    )
+
+    # Read real measured Whisper baseline/teacher report (MIT, non-gated) if present.
+    whisper_acc = None
+    whisper_status = "Running baseline..."
+    whisper_base_label = "Whisper-Small (MIT, local CPU)"
+    for cand, label in (
+        (REPO_ROOT / "reports" / "whisper_turbo_eval.json", "Whisper-Large-v3-Turbo (MIT)"),
+        (REPO_ROOT / "reports" / "whisper_small_cpu_baseline.json", "Whisper-Small (MIT, 10 clips)"),
+    ):
+        if cand.is_file():
+            try:
+                wd = json.loads(cand.read_text(encoding="utf-8"))
+                if wd.get("word_accuracy_pct") is not None:
+                    whisper_acc = wd.get("word_accuracy_pct")
+                    whisper_status = f"Measured: {whisper_acc}%"
+                    whisper_base_label = label
+                    break
+            except json.JSONDecodeError:
+                pass
+
+    # Read real live Brain zero-drift fidelity report + private LoRA Before->After eval if present.
+    brain_status = "gemma3:4b live"
+    brain_acc = None
+    brain_ft = None
+    brain_base_label = "gemma3:4b (LAN) · Qwen2.5 LoRA"
+    fid_path = REPO_ROOT / "reports" / "hinglish_reply_fidelity.json"
+    if fid_path.is_file():
+        try:
+            fd = json.loads(fid_path.read_text(encoding="utf-8"))
+            brain_acc = fd.get("fidelity_pct")
+            brain_status = f"Fidelity {brain_acc}%" if brain_acc is not None else brain_status
+        except json.JSONDecodeError:
+            pass
+    brain_eval_path = REPO_ROOT / "reports" / "brain_eval_report.json"
+    if brain_eval_path.is_file():
+        try:
+            bd = json.loads(brain_eval_path.read_text(encoding="utf-8"))
+            after_obj = bd.get("after") or {}
+            before_obj = bd.get("before") or {}
+            if after_obj.get("action_accuracy_pct") is not None:
+                brain_ft = after_obj.get("action_accuracy_pct")
+                brain_acc = before_obj.get("action_accuracy_pct")
+                brain_status = f"LoRA {brain_ft}%"
+                brain_base_label = "Qwen2.5-0.5B LoRA (Apache-2.0) · 100% JSON"
+        except json.JSONDecodeError:
+            pass
+
+    t1_count = 0
+    if DEFAULT_SEED_PATH.is_file():
+        try:
+            seed_data = json.loads(DEFAULT_SEED_PATH.read_text(encoding="utf-8"))
+            t1_count = len(seed_data.get("entries", seed_data) if isinstance(seed_data, dict) else seed_data)
+        except Exception:
+            t1_count = 0
+    t1_label = f"T1 ({t1_count})" if t1_count else "T1"
+    return {
+        "brand": "Baatcheet",
+        "private_ownership": True,
+        "wake_word": "Hey Mitter",
+        "tts_ratings_count": ratings_count,
+        "tts_dpo_round_target": 200,
+        "benchmark_clips": len(load_benchmark_clips(limit=500)),
+        "cards": [
+            {
+                "id": "baatcheet-stt-whisper",
+                "name": "Baatcheet-STT · Whisper",
+                "base": whisper_base_label,
+                "status": whisper_status,
+                "baseline_acc_pct": whisper_acc,
+                "post_ft_acc_pct": None,
+            },
+            {
+                "id": "baatcheet-stt-qwen",
+                "name": "Baatcheet-STT · Qwen3",
+                "base": "Qwen3-ASR 1.7B (Apache-2.0)",
+                "status": "Trained" if qwen_ft is not None else ("Baseline ready" if qwen_base is not None else "Kaggle V3 Pending"),
+                "baseline_acc_pct": qwen_base,
+                "post_ft_acc_pct": qwen_ft,
+            },
+            {
+                "id": "baatcheet-stt-indic",
+                "name": "Baatcheet-STT · Indic",
+                "base": "IndicConformer 120M int8 ONNX (MIT)",
+                "status": "Trained" if ind_ft is not None else (f"Measured: {ind_base}%" if ind_base is not None else "Ready"),
+                "baseline_acc_pct": ind_base,
+                "post_ft_acc_pct": ind_ft,
+            },
+            {
+                "id": "baatcheet-brain",
+                "name": "Baatcheet-Brain · Live",
+                "base": brain_base_label,
+                "status": brain_status,
+                "baseline_acc_pct": brain_acc,
+                "post_ft_acc_pct": brain_ft,
+            },
+            {
+                "id": "baatcheet-tts",
+                "name": "Baatcheet-TTS · Voice",
+                "base": f"Kokoro-82M + Indic-Tiny + {t1_label}",
+                "status": f"Neural live · {ratings_count}/200",
+                "baseline_acc_pct": 100.0,
+                "post_ft_acc_pct": None,
+            },
+            {
+                "id": "baatcheet-wake",
+                "name": "Baatcheet-Wake · Hey Mitter",
+                "base": "Phase 1 Fuzzy · Phase 2 openWakeWord",
+                "status": "Phase 1",
+                "baseline_acc_pct": None,
+                "post_ft_acc_pct": None,
+            },
+        ],
+    }
+
+
+def score_transcript_pair(reference: str, hypothesis: str) -> dict[str, Any]:
+    w = wer(reference, hypothesis)
+    toks = reference.split()
+    oi = oi_wer([[t] for t in toks], hypothesis) if toks else (0.0 if not hypothesis.strip() else 1.0)
+    return {
+        "reference": reference,
+        "hypothesis": hypothesis,
+        "wer": round(w, 4),
+        "word_accuracy_pct": round(max(0.0, (1.0 - w) * 100.0), 2),
+        "oi_wer": round(oi, 4),
+        "oi_word_accuracy_pct": round(max(0.0, (1.0 - oi) * 100.0), 2),
+    }
+
+
+def _ollama_generate(messages: list[dict[str, str]], timeout: int = 35) -> dict[str, Any]:
+    body = json.dumps(
+        {
+            "model": "gemma3:4b",
+            "stream": False,
+            "options": {"num_predict": 80, "temperature": 0.55},
+            "messages": messages,
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        "http://127.0.0.1:11434/api/chat",
+        data=body,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def try_local_ollama_chat(message: str, lang_info: dict[str, Any]) -> dict[str, Any]:
+    """Call local Ollama gemma3:4b with strict Hindi/Hinglish Devanagari fidelity (zero cross-language drift)."""
+    code = lang_info.get("code", "en")
+    if code in ("hi", "hi-en"):
+        lang_rule = (
+            "CRITICAL: User spoke Hindi or Hinglish! You MUST reply ONLY in warm, natural, spoken "
+            "HINDI (Devanagari script) like a close Indian friend (everyday words like 'ऑफ़िस', 'फ़ोन', "
+            "'चाय', 'अलार्म' in Devanagari). NEVER write English sentences!"
+        )
+        messages = [
+            {"role": "system", "content": f"You are Baatcheet (wake word: Hey Mitter), a warm human-feeling Indian assistant. {lang_rule} Keep replies strictly 1-2 short natural sentences. Never say 'beta'."},
+            {"role": "user", "content": "yaar aaj office mein bahut kaam tha thak gaya hoon"},
+            {"role": "assistant", "content": "अरे यार, आज सच में बहुत काम रहा होगा! थोड़ा आराम करो और एक गिलास पानी पी लो।"},
+            {"role": "user", "content": "chai peene ka mann ho raha hai baarish bhi ho rahi hai"},
+            {"role": "assistant", "content": "वाह, बारिश और गरम अदरक वाली चाय — एकदम मस्त कॉम्बो है यार!"},
+            {"role": "user", "content": "मैं बहुत थक गया हूं"},
+            {"role": "assistant", "content": "थोड़ा आराम कर लीजिए, पानी पीजिए और गहरी सांस लीजिए। सब ठीक हो जाएगा।"},
+            {"role": "user", "content": message},
+        ]
+    else:
+        lang_rule = "CRITICAL: User spoke ENGLISH. Reply ONLY in warm, natural, concise ENGLISH. Zero Hindi words."
+        messages = [
+            {"role": "system", "content": f"You are Baatcheet (wake word: Hey Mitter), a warm human-feeling personal assistant. {lang_rule} Keep replies strictly 1-2 short natural sentences."},
+            {"role": "user", "content": "Quick focus tip please."},
+            {"role": "assistant", "content": "Mute distractions for twenty minutes and finish just one small step first."},
+            {"role": "user", "content": "Wish me luck for my interview."},
+            {"role": "assistant", "content": "Wishing you all the best — stay calm, trust yourself, and go crush it!"},
+            {"role": "user", "content": message},
+        ]
+    try:
+        data = _ollama_generate(messages, timeout=35)
+        reply = str((data.get("message") or {}).get("content") or "").strip()
+
+        # Zero-English-drift safety net: if hi/hi-en slipped into Latin English, convert once.
+        if code in ("hi", "hi-en") and reply and not _DEVA_RE.search(reply):
+            fix_msgs = [
+                {"role": "system", "content": "Rewrite the message in warm, natural spoken Hindi (Devanagari script only, zero English words). Max 2 short sentences."},
+                {"role": "user", "content": reply},
+            ]
+            data2 = _ollama_generate(fix_msgs, timeout=25)
+            reply2 = str((data2.get("message") or {}).get("content") or "").strip()
+            if _DEVA_RE.search(reply2):
+                reply = reply2
+
+        return {"backend": "ollama_local", "connected": True, "reply": reply, "model": data.get("model")}
+    except Exception:
+        return {
+            "backend": "offline_no_llm",
+            "connected": False,
+            "reply": None,
+            "detail": (
+                "No local LLM detected at 127.0.0.1:11434. "
+                "Start Ollama (`ollama run gemma3:4b`) for live open-ended conversation."
+            ),
+        }
+
+
+def make_handler() -> type[BaseHTTPRequestHandler]:
+    class VoiceLabHandler(BaseHTTPRequestHandler):
+        def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+            return
+
+        def _send_json(self, payload: Any, status: int = 200) -> None:
+            raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def _send_file(self, path: Path, content_type: str | None = None) -> None:
+            if not path.is_file():
+                self._send_json({"error": "Not found"}, 404)
+                return
+            raw = path.read_bytes()
+            ctype = content_type or mimetypes.guess_type(str(path))[0] or "application/octet-stream"
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def _send_bytes(
+            self,
+            raw: bytes,
+            content_type: str,
+            extra_headers: dict[str, str] | None = None,
+        ) -> None:
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            if extra_headers:
+                for k, v in extra_headers.items():
+                    self.send_header(k, v)
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def _handle_tts_speak(self, text: str, voice: str, speed: float) -> None:
+            clean = (text or "").strip()
+            if not clean:
+                self._send_json({"error": "Missing text"}, 400)
+                return
+            if voice in INDIC_VOICE_MAP:
+                indic_tts = get_indic_tiny_tts()
+                if not indic_tts.is_available():
+                    self._send_json({"error": "Indic Tiny TTS ONNX not downloaded yet"}, 503)
+                    return
+                try:
+                    res = indic_tts.synthesize_wav(clean, voice=voice, speed=speed, normalize=True)
+                except Exception as exc:
+                    self._send_json({"error": f"Indic Tiny TTS failed: {exc}"}, 500)
+                    return
+            else:
+                tts = get_kokoro_tts()
+                if not tts.is_available():
+                    self._send_json({"error": "Kokoro ONNX model not downloaded yet"}, 503)
+                    return
+                try:
+                    res = tts.synthesize_wav(clean, voice=voice, speed=speed, normalize=True)
+                except Exception as exc:
+                    self._send_json({"error": f"Neural TTS failed: {exc}"}, 500)
+                    return
+            self._send_bytes(
+                res["wav_bytes"],
+                "audio/wav",
+                extra_headers={
+                    "X-Baatcheet-TTS-Engine": str(res["engine"]),
+                    "X-Baatcheet-TTS-Voice": str(res["voice"]),
+                    "X-Baatcheet-TTS-Duration": str(res["duration_sec"]),
+                    "X-Baatcheet-Normalized-Text": urllib.parse.quote(str(res["normalized_text"])),
+                },
+            )
+
+        def do_GET(self) -> None:  # noqa: N802
+            parsed = urllib.parse.urlparse(self.path)
+            path = parsed.path
+
+            if path == "/api/tts/voices":
+                tts = get_kokoro_tts()
+                indic_tts = get_indic_tiny_tts()
+                all_voices = list(tts.available_voices()) + list(indic_tts.available_voices())
+                self._send_json(
+                    {
+                        "available": tts.is_available() or indic_tts.is_available(),
+                        "engine": "kokoro-82m-onnx + indic-tiny-tts-onnx",
+                        "license": "Apache-2.0 / CC-BY-4.0 (zero copyleft runtime)",
+                        "default_voice": KOKORO_DEFAULT_VOICE,
+                        "voices": all_voices,
+                    }
+                )
+                return
+            if path == "/api/tts/speak":
+                qs = urllib.parse.parse_qs(parsed.query)
+                text = (qs.get("text") or [""])[0]
+                voice = (qs.get("voice") or [KOKORO_DEFAULT_VOICE])[0]
+                try:
+                    speed = float((qs.get("speed") or ["0.96"])[0])
+                except ValueError:
+                    speed = 0.96
+                self._handle_tts_speak(text, voice, speed)
+                return
+
+            if path in ("/", "/index.html"):
+                self._send_file(STATIC_DIR / "index.html", "text/html; charset=utf-8")
+                return
+            if path == "/assets/baatcheet-logo.svg":
+                self._send_file(LOGO_PATH, "image/svg+xml")
+                return
+            if path.startswith("/assets/fonts/"):
+                fname = Path(path).name
+                self._send_file(FONTS_DIR / fname, "font/woff2")
+                return
+            if path == "/api/models":
+                self._send_json(build_models_summary())
+                return
+            if path == "/api/health/full":
+                cur_p = REPO_ROOT / "data" / "manifests" / "curated_manifest.jsonl"
+                verified_cnt = 0
+                pending_cnt = 0
+                if cur_p.is_file():
+                    for ln in cur_p.read_text(encoding="utf-8", errors="replace").splitlines():
+                        if not ln.strip():
+                            continue
+                        try:
+                            rec = json.loads(ln)
+                        except json.JSONDecodeError:
+                            continue
+                        if rec.get("verification_status") == "verified":
+                            verified_cnt += 1
+                        else:
+                            pending_cnt += 1
+                ollama_up = False
+                try:
+                    with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=1.5) as r:
+                        ollama_up = r.status == 200
+                except Exception:
+                    ollama_up = False
+                self._send_json(
+                    {
+                        "status": "ok",
+                        "private_ownership": True,
+                        "curated_verified": verified_cnt,
+                        "curated_pending": pending_cnt,
+                        "ollama_connected": ollama_up,
+                        "models": build_models_summary(),
+                    }
+                )
+                return
+            if path == "/api/status":
+                acc = load_accuracy_summary()
+                ratings_count = (
+                    sum(1 for l in RATINGS_FILE.read_text(encoding="utf-8").splitlines() if l.strip())
+                    if RATINGS_FILE.is_file()
+                    else 0
+                )
+                self._send_json(
+                    {
+                        "brand": "Baatcheet Voice Lab",
+                        "private_ownership": True,
+                        "m9_public_release": False,
+                        "tts_ratings_count": ratings_count,
+                        "accuracy_report": acc,
+                        "benchmark_clips_available": len(load_benchmark_clips(limit=500)),
+                    }
+                )
+                return
+            if path == "/api/clips":
+                self._send_json({"clips": load_benchmark_clips(limit=30)})
+                return
+            if path == "/api/audio":
+                qs = urllib.parse.parse_qs(parsed.query)
+                rel = (qs.get("path") or [""])[0]
+                target = (REPO_ROOT / rel).resolve()
+                allowed_root = (REPO_ROOT / "data" / "audio" / "processed").resolve()
+                if allowed_root not in target.parents or not target.is_file():
+                    self._send_json({"error": "Audio path not allowed or missing"}, 403)
+                    return
+                self._send_file(target, "audio/wav")
+                return
+            self._send_json({"error": "Not found"}, 404)
+
+        def do_POST(self) -> None:  # noqa: N802
+            parsed = urllib.parse.urlparse(self.path)
+            length = int(self.headers.get("Content-Length") or "0")
+            body_bytes = self.rfile.read(length) if length > 0 else b"{}"
+            ctype = (self.headers.get("Content-Type") or "").lower()
+
+            if parsed.path == "/api/stt/transcribe":
+                stt = get_indic_stt()
+                if not stt.is_available():
+                    self._send_json({"error": "IndicConformer int8 ONNX not available"}, 503)
+                    return
+                try:
+                    if ctype.startswith("application/json"):
+                        req_obj = json.loads(body_bytes.decode("utf-8"))
+                        b64 = str(req_obj.get("audio_b64") or "").strip()
+                        if not b64:
+                            self._send_json({"error": "Missing audio_b64"}, 400)
+                            return
+                        audio_raw = base64.b64decode(b64)
+                        max_chunk_s = float(req_obj.get("max_chunk_s") or 20.0)
+                    else:
+                        audio_raw = body_bytes
+                        max_chunk_s = 20.0
+                    if not audio_raw:
+                        self._send_json({"error": "Empty audio payload"}, 400)
+                        return
+                    res = stt.transcribe_bytes(audio_raw, max_chunk_s=max_chunk_s)
+                    self._send_json(res)
+                except Exception as exc:
+                    self._send_json({"error": f"STT transcribe failed: {exc}"}, 500)
+                return
+
+            try:
+                payload = json.loads(body_bytes.decode("utf-8"))
+            except json.JSONDecodeError:
+                self._send_json({"error": "Invalid JSON"}, 400)
+                return
+
+            if parsed.path == "/api/tts/speak":
+                text = str(payload.get("text") or "").strip()
+                voice = str(payload.get("voice") or KOKORO_DEFAULT_VOICE).strip()
+                try:
+                    speed = float(payload.get("speed") if payload.get("speed") is not None else 0.96)
+                except (TypeError, ValueError):
+                    speed = 0.96
+                self._handle_tts_speak(text, voice, speed)
+                return
+
+            if parsed.path == "/api/tts/normalize":
+                text = str(payload.get("text") or "").strip()
+                res = normalize_for_tts(text)
+                lang = detect_language(text)
+                self._send_json(
+                    {
+                        "original_text": res.original_text,
+                        "normalized_text": res.normalized_text,
+                        "phonemes": res.phonemes,
+                        "detected_language": lang,
+                        "used_exceptions": list(res.used_exceptions),
+                        "token_tags": [
+                            {
+                                "token": t.token,
+                                "lang": t.lang,
+                                "normalized": t.normalized,
+                                "phonemes": t.phonemes,
+                                "from_exception": t.from_exception,
+                            }
+                            for t in res.token_tags
+                        ],
+                    }
+                )
+                return
+
+            if parsed.path == "/api/tts/rate":
+                try:
+                    self._send_json(save_tts_rating(payload))
+                except ValueError as exc:
+                    self._send_json({"error": str(exc)}, 400)
+                return
+
+            if parsed.path == "/api/stt/score":
+                ref = str(payload.get("reference") or "")
+                hyp = str(payload.get("hypothesis") or "")
+                self._send_json(score_transcript_pair(ref, hyp))
+                return
+
+            if parsed.path == "/api/chat":
+                msg = str(payload.get("message") or "").strip()
+                lang = detect_language(msg)
+                llm = try_local_ollama_chat(msg, lang)
+                reply_display = llm.get("reply")
+                reply_tts = reply_display
+                if reply_display and lang.get("code") in ("hi", "hi-en"):
+                    try:
+                        reply_tts = normalize_for_tts(str(reply_display)).normalized_text
+                    except Exception:
+                        reply_tts = reply_display
+                self._send_json(
+                    {
+                        "message": msg,
+                        "detected_language": lang,
+                        "reply_display": reply_display,
+                        "reply_tts": reply_tts,
+                        **llm,
+                    }
+                )
+                return
+
+            self._send_json({"error": "Not found"}, 404)
+
+    return VoiceLabHandler
+
+
+def main(host: str = "127.0.0.1", port: int = 8787) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    server = ThreadingHTTPServer((host, port), make_handler())
+    print(f"Baatcheet Voice Lab running privately at http://{host}:{port}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Baatcheet private Voice Lab server")
+    parser.add_argument("--host", default="127.0.0.1", help="Bind host (use 0.0.0.0 for LAN phone testing)")
+    parser.add_argument("--port", type=int, default=8787, help="Bind port")
+    args = parser.parse_args()
+    raise SystemExit(main(host=args.host, port=args.port))

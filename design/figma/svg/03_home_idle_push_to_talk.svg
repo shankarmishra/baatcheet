@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" fill="none">
+  <title>03 Home Idle Push-to-Talk</title>
+  <defs>
+    <pattern id="arch-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="0.85" fill="#141210" fill-opacity="0.055"/>
+    </pattern>
+    <clipPath id="hero-clip"><rect x="24" y="112" width="342" height="344" rx="28"/></clipPath>
+    <clipPath id="wave-clip"><circle cx="195" cy="266" r="142"/></clipPath>
+    <linearGradient id="bg-porcelain" x1="195" y1="0" x2="195" y2="844" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F2EC"/>
+      <stop offset="100%" stop-color="#EDE5DA"/>
+    </linearGradient>
+    <radialGradient id="ember-aura" cx="0.5" cy="0.3" r="0.55">
+      <stop offset="0%" stop-color="#FF6E30" stop-opacity="0.2"/>
+      <stop offset="55%" stop-color="#E83E1C" stop-opacity="0.056"/>
+      <stop offset="100%" stop-color="#F6F2EC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ember-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6E30"/>
+      <stop offset="100%" stop-color="#E83E1C"/>
+    </linearGradient>
+    <linearGradient id="ember-h" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF6E30"/>
+      <stop offset="100%" stop-color="#E83E1C"/>
+    </linearGradient>
+    <linearGradient id="obsidian-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#221E1A"/>
+      <stop offset="100%" stop-color="#110F0D"/>
+    </linearGradient>
+    <radialGradient id="dark-ember-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FF6E30" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#E83E1C" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#141210" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g id="screen-03">
+    <g id="background">
+      <rect width="390" height="844" rx="40" fill="url(#bg-porcelain)"/>
+      <rect width="390" height="844" rx="40" fill="url(#arch-dots)"/>
+      <rect width="390" height="844" rx="40" fill="url(#ember-aura)"/>
+      <rect x="0.5" y="0.5" width="389" height="843" rx="39.5" stroke="#DFD6CA"/>
+    </g>
+    <g id="status-bar">
+      <text x="28" y="30" fill="#141210" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="13.5" font-weight="700">9:41</text>
+      <g transform="translate(298,18)">
+        <rect x="0" y="7" width="2.6" height="4.5" rx="1" fill="#6F665D"/>
+        <rect x="4.6" y="5" width="2.6" height="6.5" rx="1" fill="#4A433C"/>
+        <rect x="9.2" y="2.5" width="2.6" height="9" rx="1" fill="#141210"/>
+        <rect x="13.8" y="0" width="2.6" height="11.5" rx="1" fill="#141210"/>
+        <path d="M23 3.5 C27 0.5 33 0.5 37 3.5 M25.5 6.5 C28 4.5 32 4.5 34.5 6.5" stroke="#141210" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <circle cx="30" cy="9.5" r="1.2" fill="#141210"/>
+        <rect x="43" y="1" width="23" height="10" rx="2.5" stroke="#4A433C" stroke-width="1.25" fill="none"/>
+        <rect x="45.2" y="3.2" width="16" height="5.6" rx="1" fill="#141210"/>
+        <rect x="67.2" y="4" width="1.8" height="4" rx="0.8" fill="#4A433C"/>
+      </g>
+    </g>
+    <g id="top-header">
+      <rect x="24" y="56" width="40" height="40" rx="20" fill="#FFFFFF" stroke="#DFD6CA" stroke-width="1"/><g transform="translate(35.00,67.00) scale(0.7500)" fill="none" stroke="#141210" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></g>
+      <text x="195" y="81" fill="#141210" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" letter-spacing="-0.2">Home</text>
+      <rect x="326" y="56" width="40" height="40" rx="20" fill="#FFFFFF" stroke="#DFD6CA" stroke-width="1"/><g transform="translate(337.00,67.00) scale(0.7500)" fill="none" stroke="#141210" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></g>
+    </g>
+    <g id="segmented-radial-gauge">
+      <path d="M 70.23 332.58 A 128.0 128.0 0 0 1 67.00 303.11 L 109.00 303.40 A 86.0 86.0 0 0 0 111.17 323.20 Z" fill="url(#ember-grad)" stroke="url(#ember-grad)" stroke-width="5" stroke-linejoin="round"/><path d="M 67.41 293.73 A 128.0 128.0 0 0 1 73.20 264.66 L 113.16 277.57 A 86.0 86.0 0 0 0 109.28 297.10 Z" fill="url(#ember-grad)" stroke="url(#ember-grad)" stroke-width="5" stroke-linejoin="round"/><path d="M 76.40 255.84 A 128.0 128.0 0 0 1 90.66 229.85 L 124.90 254.18 A 86.0 86.0 0 0 0 115.32 271.64 Z" fill="url(#ember-grad)" stroke="url(#ember-grad)" stroke-width="5" stroke-linejoin="round"/><path d="M 96.37 222.41 A 128.0 128.0 0 0 1 117.79 201.91 L 143.12 235.41 A 86.0 86.0 0 0 0 128.74 249.18 Z" fill="url(#ember-grad)" stroke="url(#ember-grad)" stroke-width="5" stroke-linejoin="round"/><path d="M 125.47 196.53 A 128.0 128.0 0 0 1 152.06 183.42 L 166.15 222.98 A 86.0 86.0 0 0 0 148.29 231.79 Z" fill="url(#ember-grad)" stroke="url(#ember-grad)" stroke-width="5" stroke-linejoin="round"/><path d="M 161.01 180.60 A 128.0 128.0 0 0 1 190.31 176.09 L 191.85 218.06 A 86.0 86.0 0 0 0 172.16 221.09 Z" fill="url(#ember-grad)" stroke="url(#ember-grad)" stroke-width="5" stroke-linejoin="round"/><path d="M 199.69 176.09 A 128.0 128.0 0 0 1 228.99 180.60 L 217.84 221.09 A 86.0 86.0 0 0 0 198.15 218.06 Z" fill="url(#ember-grad)" stroke="url(#ember-grad)" stroke-width="5" stroke-linejoin="round"/><path d="M 237.94 183.42 A 128.0 128.0 0 0 1 264.53 196.53 L 241.71 231.79 A 86.0 86.0 0 0 0 223.85 222.98 Z" fill="url(#ember-grad)" stroke="url(#ember-grad)" stroke-width="5" stroke-linejoin="round"/><path d="M 272.21 201.91 A 128.0 128.0 0 0 1 293.63 222.41 L 261.26 249.18 A 86.0 86.0 0 0 0 246.88 235.41 Z" fill="#D5CBC0" stroke="#D5CBC0" stroke-width="5" stroke-linejoin="round"/><path d="M 299.34 229.85 A 128.0 128.0 0 0 1 313.60 255.84 L 274.68 271.64 A 86.0 86.0 0 0 0 265.10 254.18 Z" fill="#D5CBC0" stroke="#D5CBC0" stroke-width="5" stroke-linejoin="round"/><path d="M 316.80 264.66 A 128.0 128.0 0 0 1 322.59 293.73 L 280.72 297.10 A 86.0 86.0 0 0 0 276.84 277.57 Z" fill="#D5CBC0" stroke="#D5CBC0" stroke-width="5" stroke-linejoin="round"/><path d="M 323.00 303.11 A 128.0 128.0 0 0 1 319.77 332.58 L 278.83 323.20 A 86.0 86.0 0 0 0 281.00 303.40 Z" fill="#D5CBC0" stroke="#D5CBC0" stroke-width="5" stroke-linejoin="round"/><circle cx="242.3" cy="208.0" r="5.5" fill="#FFFFFF" stroke="#E83E1C" stroke-width="2.5"/>
+      <g transform="translate(186.00,232.00) scale(0.7500)" fill="none" stroke="#C43214" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></g>
+      <text x="195" y="272" fill="#6F665D" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Today • On-Device</text>
+      <text x="195" y="308" fill="#141210" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="29" font-weight="700" text-anchor="middle" letter-spacing="-0.7">20 Ready</text>
+      <rect x="133" y="321" width="124" height="24" rx="12" fill="#FFF0E9" stroke="#F6C2AD"/>
+      <text x="195" y="337" fill="#C43214" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Fast Lane Active</text>
+    </g>
+    <g id="voice-prompt-bar">
+      <rect x="24" y="386" width="342" height="52" rx="26" fill="#EFE8DF" stroke="#DFD6CA" stroke-width="1"/>
+      <g transform="translate(44.00,403.00) scale(0.7500)" fill="none" stroke="#141210" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></g>
+      <text x="72" y="417" fill="#4A433C" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="14" font-weight="500">Tap mic or speak in Hinglish…</text>
+      <rect x="306" y="396" width="48" height="32" rx="16" fill="#141210"/>
+      <g transform="translate(322.00,404.00) scale(0.6667)" fill="none" stroke="#FF6E30" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></g>
+    </g>
+    <g id="command-cards">
+      <rect x="24" y="466" width="342" height="122" rx="24" fill="#141210" fill-opacity="0.06"/>
+      <rect x="24" y="460" width="342" height="122" rx="24" fill="#141210" fill-opacity="0.04"/>
+      <rect x="24" y="458" width="342" height="122" rx="24" fill="#FFFFFF" stroke="#DFD6CA" stroke-width="1"/>
+      <circle cx="64" cy="502" r="24" fill="#FFF0E9" stroke="#F6C2AD"/>
+      <g transform="translate(54.00,492.00) scale(0.8333)" fill="none" stroke="#C43214" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v1" /> <path d="M17 2a1 1 0 0 1 1 1v4a3 3 0 0 1-.6 1.8l-.6.8A4 4 0 0 0 16 12v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a4 4 0 0 0-.8-2.4l-.6-.8A3 3 0 0 1 6 7V3a1 1 0 0 1 1-1z" /> <path d="M6 6h12" /></g>
+      <text x="102" y="498" fill="#141210" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="15.5" font-weight="700">Torch on karo</text>
+      <text x="102" y="518" fill="#6F665D" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="12" font-weight="500">Instant toggle • Offline</text>
+      <text x="346" y="499" fill="#141210" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="18.5" font-weight="700" text-anchor="end" letter-spacing="-0.4">380 ms</text>
+      <text x="346" y="518" fill="#C43214" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="11.5" font-weight="700" text-anchor="end">Verified proof</text>
+      <line x1="42" y1="540" x2="348" y2="540" stroke="#EAE2D8"/>
+      <text x="42" y="562" fill="#6F665D" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="11.8" font-weight="500">Tap to run • Instant camera state check</text>
+      <g transform="translate(332.00,549.00) scale(0.6667)" fill="none" stroke="#4A433C" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></g>
+
+      <rect x="24" y="602" width="342" height="122" rx="24" fill="#141210" fill-opacity="0.06"/>
+      <rect x="24" y="596" width="342" height="122" rx="24" fill="#141210" fill-opacity="0.04"/>
+      <rect x="24" y="594" width="342" height="122" rx="24" fill="#FFFFFF" stroke="#DFD6CA" stroke-width="1"/>
+      <circle cx="64" cy="638" r="24" fill="#141210"/>
+      <g transform="translate(54.00,628.00) scale(0.8333)" fill="none" stroke="#FFFFFF" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8" /> <path d="M12 9v4l2 2" /> <path d="M5 3 2 6" /> <path d="m22 6-3-3" /> <path d="M6.38 18.7 4 21" /> <path d="M17.64 18.67 20 21" /></g>
+      <text x="102" y="634" fill="#141210" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="15.5" font-weight="700">6 baje ka alarm</text>
+      <text x="102" y="654" fill="#6F665D" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="12" font-weight="500">Morning routine • Local clock</text>
+      <text x="346" y="635" fill="#141210" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="18.5" font-weight="700" text-anchor="end" letter-spacing="-0.4">06:00 AM</text>
+      <text x="346" y="654" fill="#4A433C" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="11.5" font-weight="600" text-anchor="end">One tap undo</text>
+      <line x1="42" y1="676" x2="348" y2="676" stroke="#EAE2D8"/>
+      <text x="42" y="698" fill="#6F665D" font-family="Plus Jakarta Sans, Anek Devanagari, Noto Sans Devanagari, sans-serif" font-size="11.8" font-weight="500">Mummy ko call • Volume kam • Wi-Fi on</text>
+      <g transform="translate(332.00,685.00) scale(0.6667)" fill="none" stroke="#4A433C" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></g>
+    </g>
+    <g id="bottom-nav">
+      <path d="M0 752 H390 V804 A40 40 0 0 1 350 844 H40 A40 40 0 0 1 0 804 Z" fill="#141210"/>
+      <line x1="0" y1="752" x2="390" y2="752" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <g transform="translate(38.00,773.00) scale(0.8333)" fill="none" stroke="#FFFFFF" stroke-width="1.90" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></g>
+      <circle cx="48" cy="802" r="2.3" fill="#FF6E30"/>
+      <g transform="translate(104.00,773.00) scale(0.8333)" fill="none" stroke="#8B8178" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></g>
+      <g transform="translate(266.00,773.00) scale(0.8333)" fill="none" stroke="#8B8178" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01" /> <path d="M2 8.82a15 15 0 0 1 20 0" /> <path d="M5 12.859a10 10 0 0 1 14 0" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /></g>
+      <g transform="translate(332.00,773.00) scale(0.8333)" fill="none" stroke="#8B8178" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></g>
+      <rect x="169" y="766" width="52" height="52" rx="17" fill="#E83E1C" fill-opacity="0.30"/>
+      <rect x="170" y="762" width="50" height="50" rx="16" fill="url(#ember-grad)"/>
+      <g transform="translate(184.00,776.00) scale(0.9167)" fill="none" stroke="#FFFFFF" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></g>
+      <rect x="128" y="831" width="134" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.24"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-30T20:21:44.152886+00:00",
+  "split_name": "benchmark",
+  "split_sha256": "f9adc4756f381e4d8c9b8e5cf321c3a03dd3adcb77352cf02e461cca1a9f1916",
+  "private_ownership": {
+    "baatcheet_stt_private": true,
+    "baatcheet_tts_private": true,
+    "baatcheet_brain_private": true,
+    "m9_public_release": false
+  },
+  "cloud_gpu_commands": {
+    "finetune_qwen3_asr": "bash scripts/cloud/finetune_qwen3_asr.sh",
+    "finetune_indicconformer": "bash scripts/cloud/finetune_indicconformer.sh",
+    "evaluate_cloud_stt": "python scripts/cloud/evaluate_cloud_stt.py --stage both"
+  },
+  "models": {
+    "indicconformer": {
+      "model_id": "OpenVoiceOS-Model-Exports/ai4bharat-indicconformer-hi-onnx (int8)",
+      "license": "MIT",
+      "baseline": {
+        "status": "measured_local_cpu",
+        "clips": 200,
+        "size_mb": 137.68,
+        "rtf": 0.1919,
+        "word_accuracy_pct": 87.81,
+        "oi_word_accuracy_pct": 87.81,
+        "char_accuracy_pct": 94.88,
+        "wer": 0.1219,
+        "oi_wer": 0.1219,
+        "cer": 0.0512,
+        "long_41s_word_acc_pct": 89.53,
+        "long_41s_cer": 0.0592
+      },
+      "post_finetune": {
+        "status": "runtime_unavailable_local_cpu",
+        "word_accuracy_pct": null,
+        "oi_word_accuracy_pct": null,
+        "char_accuracy_pct": null,
+        "wer": null,
+        "oi_wer": null
+      }
+    },
+    "qwen3_asr": {
+      "model_id": "Qwen/Qwen3-ASR-1.7B",
+      "license": "Apache-2.0",
+      "device": "cuda (Kaggle Tesla T4 x2)",
+      "baseline": {
+        "status": "measured_cloud_gpu_auto_lang_v3",
+        "clips": 206,
+        "word_accuracy_pct": 88.13,
+        "oi_word_accuracy_pct": 88.13,
+        "char_accuracy_pct": 95.12,
+        "wer": 0.1187,
+        "oi_wer": 0.1187,
+        "cer": 0.0488,
+        "v2_forced_hindi_word_acc_pct": 81.19,
+        "v2_forced_hindi_char_acc_pct": 90.19,
+        "auto_lang_gain_pts": 6.94,
+        "digit_or_code_mix_acc_pct": 100.0,
+        "slices": {
+          "en": {
+            "clips": 4,
+            "word_accuracy_pct": 98.33
+          },
+          "en-in": {
+            "clips": 2,
+            "word_accuracy_pct": 100.0
+          },
+          "hi": {
+            "clips": 200,
+            "word_accuracy_pct": 87.8
+          },
+          "clean_hindi": {
+            "clips": 200,
+            "word_accuracy_pct": 81.58,
+            "oi_word_accuracy_pct": 81.58,
+            "oi_wer": 0.1842
+          },
+          "digits": {
+            "clips": 2,
+            "word_accuracy_pct": 50.0,
+            "oi_word_accuracy_pct": 50.0,
+            "oi_wer": 0.5
+          },
+          "english": {
+            "clips": 4,
+            "word_accuracy_pct": 48.21,
+            "oi_word_accuracy_pct": 48.21,
+            "oi_wer": 0.5179
+          },
+          "fleurs_en_us": {
+            "clips": 4,
+            "word_accuracy_pct": 48.21,
+            "oi_word_accuracy_pct": 48.21,
+            "oi_wer": 0.5179
+          },
+          "fleurs_en_us_dev": {
+            "clips": 4,
+            "word_accuracy_pct": 48.21,
+            "oi_word_accuracy_pct": 48.21,
+            "oi_wer": 0.5179
+          },
+          "fleurs_hi_in": {
+            "clips": 200,
+            "word_accuracy_pct": 81.58,
+            "oi_word_accuracy_pct": 81.58,
+            "oi_wer": 0.1842
+          },
+          "fleurs_hi_in_dev": {
+            "clips": 17,
+            "word_accuracy_pct": 80.61,
+            "oi_word_accuracy_pct": 80.61,
+            "oi_wer": 0.1939
+          },
+          "fleurs_hi_in_test": {
+            "clips": 26,
+            "word_accuracy_pct": 79.6,
+            "oi_word_accuracy_pct": 79.6,
+            "oi_wer": 0.204
+          },
+          "fleurs_hi_in_train": {
+            "clips": 157,
+            "word_accuracy_pct": 82.02,
+            "oi_word_accuracy_pct": 82.02,
+            "oi_wer": 0.1798
+          },
+          "indian_english": {
+            "clips": 2,
+            "word_accuracy_pct": 50.0,
+            "oi_word_accuracy_pct": 50.0,
+            "oi_wer": 0.5
+          },
+          "short_command": {
+            "clips": 2,
+            "word_accuracy_pct": 50.0,
+            "oi_word_accuracy_pct": 50.0,
+            "oi_wer": 0.5
+          }
+        }
+      },
+      "post_finetune": {
+        "status": "pending_v3_peft_lora_fix",
+        "word_accuracy_pct": null,
+        "oi_word_accuracy_pct": null,
+        "char_accuracy_pct": null,
+        "wer": null,
+        "oi_wer": null,
+        "note": "Kaggle V2 failed in In[9]: qwen_asr PyPI wheel lacks qwen_asr.finetuning.sft. Ready for pure PEFT/Transformers LoRA loop in V3."
+      }
+    }
+  }
+}

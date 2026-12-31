@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:recognitionService="com.baatcheet.assistant.assistant.BaatcheetRecognitionService"
+    android:sessionService="com.baatcheet.assistant.assistant.BaatcheetSessionService"
+    android:settingsActivity="com.baatcheet.assistant.ui.MainActivity"
+    android:supportsAssist="true" />

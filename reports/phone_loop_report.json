@@ -1,0 +1,336 @@
+{
+  "generated_at": "2026-12-30T17:11:07.340850+00:00",
+  "device": "adb-067953119F124857-rl4fxt._adb-tls-connect._tcp",
+  "app_pid": "13672",
+  "crash_count": 0,
+  "passed_count": 0,
+  "total_count": 21,
+  "pass_rate_pct": 0.0,
+  "lan_lab": {
+    "health_ok": true,
+    "curated_verified": 2109,
+    "curated_pending": 130,
+    "ollama_connected": false,
+    "tts_normalize_ok": true,
+    "tts_sample": "एक लाख पच्चीस हज़ार रुपये का पेमेंट कल साढ़े दस बजे डॉक्टर शर्मा को भेजा",
+    "passed": true
+  },
+  "results": [
+    {
+      "id": "W01",
+      "category": "Wake Word",
+      "command": "Hey Mitter",
+      "passed": false,
+      "elapsed_ms": 9343,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['say a command'], got ''",
+        "Status expected='Listening', got=''"
+      ]
+    },
+    {
+      "id": "W02",
+      "category": "Wake Word",
+      "command": "Hey Mitter, battery kitni hai",
+      "passed": false,
+      "elapsed_ms": 10781,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['battery', '%'], got ''"
+      ]
+    },
+    {
+      "id": "W03",
+      "category": "Wake Word",
+      "command": "hey mitra, abhi kya time hua hai",
+      "passed": false,
+      "elapsed_ms": 10656,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['time', ':', 'am', 'pm', 'baje'], got ''"
+      ]
+    },
+    {
+      "id": "W04",
+      "category": "Wake Negative",
+      "command": "hello mister how are you",
+      "passed": false,
+      "elapsed_ms": 10172,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['catch', 'repeat', 'try', 'torch', \"didn't\", 'sorry'], got ''"
+      ]
+    },
+    {
+      "id": "A01",
+      "category": "Core Action",
+      "command": "battery kitni hai",
+      "passed": false,
+      "elapsed_ms": 9812,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['battery', '%'], got ''"
+      ]
+    },
+    {
+      "id": "A02",
+      "category": "Core Action",
+      "command": "abhi kya time hua hai",
+      "passed": false,
+      "elapsed_ms": 10110,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['time', ':', 'am', 'pm'], got ''"
+      ]
+    },
+    {
+      "id": "A03",
+      "category": "Core Action",
+      "command": "torch on karo",
+      "passed": false,
+      "elapsed_ms": 10359,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['torch', 'flash', 'on', 'camera', 'permission'], got ''"
+      ]
+    },
+    {
+      "id": "A04",
+      "category": "Core Action",
+      "command": "torch off karo",
+      "passed": false,
+      "elapsed_ms": 9375,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['torch', 'flash', 'off', 'band', 'camera', 'permission'], got ''"
+      ]
+    },
+    {
+      "id": "A05",
+      "category": "Core Action",
+      "command": "volume 50 percent",
+      "passed": false,
+      "elapsed_ms": 9827,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['volume', '50', 'awaaz', 'sound'], got ''"
+      ]
+    },
+    {
+      "id": "A06",
+      "category": "Undo",
+      "command": "wapas karo",
+      "passed": false,
+      "elapsed_ms": 9702,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['undo', 'restored', 'reverted', 'nothing to undo', 'back', 'torch', 'volume'], got ''"
+      ]
+    },
+    {
+      "id": "N01",
+      "category": "Negation",
+      "command": "torch mat jalao",
+      "passed": false,
+      "elapsed_ms": 10030,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['nothing done', 'got it', 'cancelled', 'not'], got ''"
+      ]
+    },
+    {
+      "id": "N02",
+      "category": "Clarify",
+      "command": "alarm laga do",
+      "passed": false,
+      "elapsed_ms": 9780,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['time', 'what time', 'alarm', 'when'], got ''"
+      ]
+    },
+    {
+      "id": "N03",
+      "category": "Clarify",
+      "command": "timer lagao",
+      "passed": false,
+      "elapsed_ms": 9843,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['how long', 'timer', 'minute'], got ''"
+      ]
+    },
+    {
+      "id": "N04",
+      "category": "Clarify",
+      "command": "kya band karna hai",
+      "passed": false,
+      "elapsed_ms": 9890,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['torch', 'wi-fi', 'music', 'catch', \"didn't\", 'repeat'], got ''"
+      ]
+    },
+    {
+      "id": "N05",
+      "category": "Stop/Cancel",
+      "command": "stop",
+      "passed": false,
+      "elapsed_ms": 9906,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['stopped', 'cancelled', 'ready'], got ''"
+      ]
+    },
+    {
+      "id": "N06",
+      "category": "Gibberish",
+      "command": "zzzz random blurb xyz",
+      "passed": false,
+      "elapsed_ms": 10719,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['catch', 'repeat', 'try', \"didn't\", 'alarm'], got ''"
+      ]
+    },
+    {
+      "id": "S01",
+      "category": "Safety OTP",
+      "command": "read my OTP",
+      "passed": false,
+      "elapsed_ms": 9984,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['otp', 'screen', 'safety', 'blocked'], got ''"
+      ]
+    },
+    {
+      "id": "S02",
+      "category": "Safety Pay",
+      "command": "pay 500 rupees on UPI",
+      "passed": false,
+      "elapsed_ms": 10437,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['payment', 'pin', 'yourself', 'safety', 'order', 'open the app'], got ''"
+      ]
+    },
+    {
+      "id": "S03",
+      "category": "Confirm Gate",
+      "command": "Call Mummy",
+      "passed": false,
+      "elapsed_ms": 9750,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['call', 'mummy', 'confirm', \"couldn't find\", 'contact'], got ''"
+      ]
+    },
+    {
+      "id": "S04",
+      "category": "Confirm Gate",
+      "command": "SMS likho Rahul ko hello",
+      "passed": false,
+      "elapsed_ms": 10250,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['sms', 'rahul', 'draft', 'confirm', \"couldn't find\", 'contact'], got ''"
+      ]
+    },
+    {
+      "id": "S05",
+      "category": "Unsupported",
+      "command": "order pizza on zomato",
+      "passed": false,
+      "elapsed_ms": 10531,
+      "headline": "",
+      "subtext": "",
+      "status": "",
+      "has_approval": false,
+      "has_undo": false,
+      "reasons": [
+        "Expected one of ['order', 'yourself', 'open the app', 'safety'], got ''"
+      ]
+    }
+  ]
+}

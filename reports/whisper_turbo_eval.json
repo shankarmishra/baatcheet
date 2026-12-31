@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-30T21:01:53.623945+00:00",
+  "model": "openai/whisper-large-v3-turbo",
+  "license": "MIT",
+  "gated": false,
+  "private_ownership": true,
+  "public_release": false,
+  "device": "cuda:0 (Kaggle Tesla T4)",
+  "count": 206,
+  "wer": 0.2946,
+  "cer": 0.1106,
+  "word_accuracy_pct": 70.54,
+  "char_accuracy_pct": 88.94,
+  "slices": {
+    "en": {
+      "clips": 4,
+      "wer": 0.0167,
+      "word_accuracy_pct": 98.33
+    },
+    "en-in": {
+      "clips": 2,
+      "wer": 1.0,
+      "word_accuracy_pct": 0.0
+    },
+    "hi": {
+      "clips": 200,
+      "wer": 0.2931,
+      "word_accuracy_pct": 70.69
+    }
+  },
+  "pending_hinglish_drafts": 130
+}

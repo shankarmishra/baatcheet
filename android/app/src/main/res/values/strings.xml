@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baatcheet</string>
+    <string name="status_standby">Standby</string>
+    <string name="status_listening">Listening</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_working">Working</string>
+    <string name="headline_standby">Say “Hey Mitter”</string>
+    <string name="hint_standby">Speak naturally — or tap the orb</string>
+    <string name="headline_listening">Say a command</string>
+    <string name="headline_ready">Ready when you are</string>
+    <string name="headline_paused">Listening paused</string>
+    <string name="headline_hearing">Hearing you…</string>
+    <string name="headline_mic_needed">Microphone access needed</string>
+    <string name="hint_tap_to_pause">Tap the orb to pause</string>
+    <string name="hint_tap_to_resume">Tap the orb to listen</string>
+    <string name="hint_mic_permission">Tap the orb to allow microphone access</string>
+    <string name="hint_command">Type a command or say Hey Mitter…</string>
+    <string name="hint_chat_input">Talk in Hindi, Hinglish, or English…</string>
+    <string name="hint_tts_sample">₹1,25,000 ka payment kal 10:30 baje Dr. Sharma ko bheja</string>
+    <string name="cd_voice_orb_pause">Pause listening</string>
+    <string name="cd_voice_orb_resume">Resume listening</string>
+    <string name="cd_send_command">Send</string>
+    <string name="btn_confirm">Confirm</string>
+    <string name="btn_confirm_touch">Tap to confirm</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_undo">Undo</string>
+    <string name="you_said_prefix">You said: %1$s</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_lab">Lab</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_settings">Settings</string>
+</resources>

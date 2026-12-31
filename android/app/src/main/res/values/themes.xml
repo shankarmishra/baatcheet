@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Baatcheet" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#E83E1C</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#141210</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="android:windowBackground">#F6F2EC</item>
+        <item name="android:statusBarColor">#F6F2EC</item>
+        <item name="android:navigationBarColor">#171412</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

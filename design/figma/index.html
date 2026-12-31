@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baatcheet v4.0 — Saffron Ember + Espresso Obsidian Prototype</title>
+  <style>
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("assets/fonts/PlusJakartaSans-Variable.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: "Anek Devanagari"; src: url("assets/fonts/AnekDevanagari-Variable.woff2") format("woff2"); font-weight: 400 700; size-adjust: 95%; font-display: swap; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono-Variable.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+
+    :root {
+      --canvas: #F6F2EC;
+      --canvas-bot: #EDE5DA;
+      --card: #FFFFFF;
+      --border: #DFD6CA;
+      --subtle: #EFE8DF;
+      --track: #D5CBC0;
+      --ink: #141210;
+      --ink-2: #4A433C;
+      --muted: #6F665D;
+      --ember-a: #FF6E30;
+      --ember-b: #E83E1C;
+      --ember-ink: #C43214;
+      --ember-soft: #FFF0E9;
+      --ember-bd: #F6C2AD;
+      --shadow-card: 0 1px 2px rgba(20,17,15,0.04), 0 12px 32px rgba(20,17,15,0.07);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ui-font: "Plus Jakarta Sans", "Anek Devanagari", "Noto Sans Devanagari", sans-serif;
+      --mono-font: "JetBrains Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--ui-font);
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(65% 45% at 50% 0%, rgba(255, 110, 48, 0.12), transparent 70%),
+        linear-gradient(180deg, var(--canvas) 0%, var(--canvas-bot) 100%);
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: radial-gradient(rgba(20,17,15,0.45) 0.55px, transparent 0.55px);
+      background-size: 6px 6px;
+      z-index: 0;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 28px;
+      background: rgba(246, 242, 236, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: -0.025em; font-size: 16px; }
+    .brand img { width: 32px; height: 32px; border-radius: 10px; box-shadow: 0 4px 12px rgba(20,17,15,0.16); }
+    .pill {
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--ember-soft); border: 1px solid var(--ember-bd); color: var(--ember-ink);
+      font-size: 11.5px; font-weight: 700;
+    }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--ink);
+      font-family: var(--ui-font); font-size: 13px; font-weight: 700;
+      padding: 9px 15px; border-radius: 999px; cursor: pointer;
+      transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background 180ms var(--ease);
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(20,17,15,0.08); }
+    .btn:active { transform: scale(0.96); }
+    .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn.ember {
+      background: linear-gradient(135deg, var(--ember-a), var(--ember-b));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 6px 18px rgba(232, 62, 28, 0.30);
+    }
+
+    .workspace {
+      position: relative; z-index: 1;
+      max-width: 1440px; margin: 0 auto; padding: 28px;
+      display: grid; grid-template-columns: 280px 410px 1fr; gap: 28px; align-items: start;
+    }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 18px; box-shadow: var(--shadow-card);
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 6px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1px solid transparent; background: transparent; color: var(--ink-2);
+      padding: 10px 13px; border-radius: 14px; text-align: left; cursor: pointer;
+      font-family: var(--ui-font); font-size: 13px; font-weight: 600;
+      transition: all 180ms var(--ease);
+    }
+    .nav-item:hover { background: var(--subtle); color: var(--ink); }
+    .nav-item.active {
+      background: var(--ink); color: #fff;
+      box-shadow: 0 6px 16px rgba(20,17,15,0.16);
+    }
+    .nav-item.active .idx { color: var(--ember-a); }
+    .idx { font-family: var(--mono-font); font-size: 11px; opacity: 0.85; }
+
+    .device-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .phone-wrap {
+      position: relative; width: 390px; height: 844px; border-radius: 40px;
+      box-shadow: 0 28px 64px rgba(20,17,15,0.18), 0 4px 12px rgba(20,17,15,0.08);
+      overflow: hidden; background: var(--canvas);
+      transition: transform 240ms var(--ease);
+    }
+    .phone-wrap object, .phone-wrap img {
+      width: 390px; height: 844px; display: block; border: 0;
+      animation: screenIn 240ms var(--ease);
+    }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Live Animated Overlays (Listening EQ, Orb Pulse, Undo Bar, Toggle) */
+    .live-eq-overlay {
+      position: absolute; left: 50%; top: 266px; transform: translate(-50%, -50%);
+      display: none; align-items: center; gap: 5px; height: 110px; pointer-events: none;
+    }
+    .phone-wrap[data-screen="listening"] .live-eq-overlay { display: flex; }
+    .live-eq-overlay span {
+      width: 5px; border-radius: 99px;
+      background: linear-gradient(180deg, var(--ember-a), var(--ember-b));
+      animation: eqPulse 0.9s var(--ease) infinite alternate;
+      transform-origin: center;
+    }
+    @keyframes eqPulse {
+      0% { transform: scaleY(0.28); opacity: 0.65; }
+      100% { transform: scaleY(1.0); opacity: 1; }
+    }
+
+    .live-pulse-ring {
+      position: absolute; left: 50%; top: 266px; width: 170px; height: 170px;
+      transform: translate(-50%, -50%); border-radius: 50%;
+      border: 2px solid rgba(232, 62, 28, 0.35);
+      display: none; pointer-events: none;
+      animation: orbRipple 2.2s ease-out infinite;
+    }
+    .phone-wrap[data-screen="listening"] .live-pulse-ring { display: block; }
+    @keyframes orbRipple {
+      0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(1.45); opacity: 0; }
+    }
+
+    .live-undo-bar {
+      position: absolute; left: 24px; bottom: 124px; width: 342px; height: 5px;
+      border-radius: 99px; background: var(--track); overflow: hidden; display: none;
+    }
+    .live-undo-bar i {
+      display: block; height: 100%; width: 100%;
+      background: linear-gradient(90deg, var(--ember-a), var(--ember-b));
+      transform-origin: left; animation: shrinkBar 5s linear forwards;
+    }
+    .phone-wrap[data-screen="action_proof"] .live-undo-bar { display: block; }
+    @keyframes shrinkBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+    .live-toggle-btn {
+      position: absolute; left: 296px; top: 548px; width: 52px; height: 30px;
+      border-radius: 99px; border: 0; cursor: pointer; display: none;
+      background: linear-gradient(135deg, var(--ember-a), var(--ember-b));
+      transition: background 200ms var(--ease);
+    }
+    .live-toggle-btn::after {
+      content: ""; position: absolute; top: 4px; left: 26px; width: 22px; height: 22px;
+      border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 200ms var(--ease);
+    }
+    .live-toggle-btn.off { background: var(--track); }
+    .live-toggle-btn.off::after { transform: translateX(-22px); }
+    .phone-wrap[data-screen="memory_teach"] .live-toggle-btn { display: block; }
+
+    .meta-col { display: flex; flex-direction: column; gap: 18px; }
+    .state-pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: var(--ember-soft); border: 1px solid var(--ember-bd); color: var(--ember-ink);
+      font-family: var(--mono-font); font-size: 11px; font-weight: 700;
+    }
+    .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .rule-list { margin: 10px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
+    .rule-list li { margin-bottom: 6px; }
+    .mono-note { font-family: var(--mono-font); font-size: 12px; color: var(--muted); }
+
+    .swatch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .swatch { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; }
+    .dot { width: 28px; height: 28px; border-radius: 9px; border: 1px solid var(--border); flex-shrink: 0; }
+
+    .grid-view {
+      position: relative; z-index: 1;
+      max-width: 1440px; margin: 0 auto; padding: 28px;
+      display: none; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px;
+    }
+    .grid-view.open { display: grid; }
+    .grid-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 12px; cursor: pointer; box-shadow: var(--shadow-card);
+      transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+    }
+    .grid-card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(20,17,15,0.12); }
+    .grid-card img { width: 100%; border-radius: 14px; display: block; }
+    .grid-card span { display: block; margin-top: 8px; font-size: 12.5px; font-weight: 700; text-align: center; }
+
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 1fr; justify-items: center; }
+      .grid-view { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/baatcheet-logo.svg" alt="Baatcheet logo" />
+      <span>Baatcheet UI Flow</span>
+      <span class="pill">v5.0 • Industrial Craft + Live Motion</span>
+    </div>
+    <div class="controls">
+      <button class="btn ember" id="btnDemo">▶ Play Live Voice Flow</button>
+      <button class="btn" id="btnPrev">Previous</button>
+      <button class="btn" id="btnNext">Next</button>
+      <button class="btn primary" id="btnGrid">2×5 Grid Overview</button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <aside class="panel">
+      <div class="nav-list" id="navList"></div>
+    </aside>
+
+    <section class="device-stage">
+      <div class="phone-wrap" id="phoneWrap" data-screen="home">
+        <img id="screenImg" src="svg/03_home_idle_push_to_talk.svg" alt="Baatcheet screen preview" />
+        <div class="live-pulse-ring"></div>
+        <div class="live-eq-overlay" id="eqBars"></div>
+        <div class="live-undo-bar"><i id="undoBarFill"></i></div>
+        <button class="live-toggle-btn" id="chargerToggle" aria-label="Toggle wake word on charger only"></button>
+      </div>
+    </section>
+
+    <aside class="meta-col">
+      <div class="panel">
+        <span class="state-pill" id="statePill">IDLE</span>
+        <h2 id="screenTitle" style="margin:10px 0 6px; letter-spacing:-0.025em;">03 Home Idle Push-to-Talk</h2>
+        <p style="margin:0; color:var(--ink-2); font-size:14px;">Interactive transitions powered by Saffron Ember + Espresso Obsidian tokens.</p>
+        <div class="action-row" id="actionRow"></div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin:0 0 6px; font-size:15px;">Engineering &amp; UX Spec Notes</h3>
+        <ul class="rule-list" id="ruleList"></ul>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin:0 0 4px; font-size:15px;">v4.0 Brand Palette (High Contrast)</h3>
+        <div class="swatch-grid">
+          <div class="swatch"><span class="dot" style="background:linear-gradient(135deg,#FF6E30,#E83E1C)"></span>Saffron Ember</div>
+          <div class="swatch"><span class="dot" style="background:#141210"></span>Espresso Obsidian</div>
+          <div class="swatch"><span class="dot" style="background:#F6F2EC"></span>Porcelain Canvas</div>
+          <div class="swatch"><span class="dot" style="background:#DFD6CA"></span>Warm Stone Edge</div>
+        </div>
+        <p class="mono-note" style="margin:12px 0 0;">Fonts: Plus Jakarta Sans + Anek Devanagari (0.95 scale, 1.55 LH) + JetBrains Mono • SIL OFL 1.1</p>
+      </div>
+    </aside>
+  </main>
+
+  <section class="grid-view" id="gridView"></section>
+
+  <script>
+    const SCREENS = [{"id": "onboarding", "order": 1, "title": "01 Onboarding & Privacy", "svg_path": "svg/01_onboarding_privacy.svg", "transitions": [{"label": "Get Started", "target": "setup"}], "annotation": {"state": "ONBOARDING", "rules": ["6 hard privacy rules disclosed upfront; zero pre-wake storage", "Floating editorial callouts highlight Hinglish, On-Device, Offline", "Matte Espresso-Obsidian #141210 Get Started CTA (58dp touch target)"]}}, {"id": "setup", "order": 2, "title": "02 Default Assistant Setup", "svg_path": "svg/02_default_assistant_setup.svg", "transitions": [{"label": "Set Default", "target": "home"}], "annotation": {"state": "ASSISTANT_ROLE_SETUP", "rules": ["Android VoiceInteractionService role prompt + OEM battery guide", "RECORD_AUDIO requested with clear tap-to-speak rationale"]}}, {"id": "home", "order": 3, "title": "03 Home Idle Push-to-Talk", "svg_path": "svg/03_home_idle_push_to_talk.svg", "transitions": [{"label": "Tap Center Mic", "target": "listening"}, {"label": "Run Quick Action", "target": "action_proof"}, {"label": "Security", "target": "trust_firewall"}, {"label": "Memory", "target": "memory_teach"}], "annotation": {"state": "IDLE", "rules": ["12-segment Saffron Ember radial gauge tracks 20 W01 offline commands", "Signature #141210 Espresso-Obsidian bottom dock with glowing Vermilion Mic trigger", "Tabular numerals for latency (380 ms) and schedule times (06:00 AM)"]}}, {"id": "listening", "order": 4, "title": "04 Active Listening & Streaming STT", "svg_path": "svg/04_listening_streaming_stt.svg", "transitions": [{"label": "Complete Fast Action", "target": "action_proof"}, {"label": "Ambiguous Contact", "target": "disambiguation"}, {"label": "Rukein / Stop", "target": "home"}], "annotation": {"state": "LISTENING", "rules": ["16-bar Signal Vermilion equalizer pulsing on 16 kHz PCM stream", "Anek Devanagari + Plus Jakarta Sans live bilingual streaming transcript", "Immediate <= 300 ms preemptive stop button"]}}, {"id": "action_proof", "order": 5, "title": "05 Fast-Lane Action Card + Proof", "svg_path": "svg/05_fast_lane_action_proof.svg", "transitions": [{"label": "Undo Torch", "target": "home"}, {"label": "Tap Mic", "target": "listening"}], "annotation": {"state": "VERIFYING_AND_SPEAKING", "rules": ["Honest proof rule: Torch verified via CameraManager; Clock unverified fallback copy", "One-tap Undo snackbar with countdown bar"]}}, {"id": "disambiguation", "order": 6, "title": "06 Disambiguation & Clarify", "svg_path": "svg/06_disambiguation_clarify.svg", "transitions": [{"label": "Select Amit Sharma", "target": "confirmation"}, {"label": "Cancel", "target": "home"}], "annotation": {"state": "CLARIFYING", "rules": ["Single missing-slot prompt with 2 tappable/voice-selectable rows", "Accepts Hinglish ordinal replies (Pehla wala)"]}}, {"id": "confirmation", "order": 7, "title": "07 Confirmation Sheet", "svg_path": "svg/07_risk2_3_confirmation.svg", "transitions": [{"label": "Open Draft", "target": "action_proof"}, {"label": "Cancel", "target": "home"}], "annotation": {"state": "CONFIRMING", "rules": ["Risk 2 exact draft preview before opening WhatsApp/SMS intent", "Risk 3 destructive/sharing/posting actions enforce touch-only fingerprint/tap gate"]}}, {"id": "trust_firewall", "order": 8, "title": "08 Trust Firewall Security Alert", "svg_path": "svg/08_trust_firewall_block.svg", "transitions": [{"label": "Got it", "target": "home"}, {"label": "Simulate Error", "target": "error_offline"}], "annotation": {"state": "TRUST_FIREWALL_BLOCK", "rules": ["SEC-01 blocks untrusted notification/text injection from driving device actions", "SEC-03 Risk-4 guard opens payment app only; never reads OTPs or enters PINs"]}}, {"id": "error_offline", "order": 9, "title": "09 Offline & Recovery", "svg_path": "svg/09_error_recovery_offline.svg", "transitions": [{"label": "Try Microphone Again", "target": "listening"}, {"label": "Home", "target": "home"}], "annotation": {"state": "ERROR_RECOVERY", "rules": ["AUD-01/AUD-04/NET-01 clear Hinglish recovery cards without technical jargon", "Offline mode keeps all 20 W01 commands functional"]}}, {"id": "memory_teach", "order": 10, "title": "10 Memory, Routines & Settings", "svg_path": "svg/10_memory_teach_settings.svg", "transitions": [{"label": "Home", "target": "home"}, {"label": "Run Routine", "target": "action_proof"}], "annotation": {"state": "MEMORY_AND_TEACH", "rules": ["On-device SQLCipher personal bindings (Mummy = Sunita Devi)", "Sikhao Teach Mode custom multi-step routine builder + Sab bhool jao memory wipe"]}}];
+    let currentIdx = 2; // Start on 03 Home Idle
+    let demoTimer = null;
+
+    const navList = document.getElementById("navList");
+    const screenImg = document.getElementById("screenImg");
+    const phoneWrap = document.getElementById("phoneWrap");
+    const statePill = document.getElementById("statePill");
+    const screenTitle = document.getElementById("screenTitle");
+    const actionRow = document.getElementById("actionRow");
+    const ruleList = document.getElementById("ruleList");
+    const gridView = document.getElementById("gridView");
+    const workspace = document.getElementById("workspace");
+    const btnGrid = document.getElementById("btnGrid");
+    const btnDemo = document.getElementById("btnDemo");
+    const chargerToggle = document.getElementById("chargerToggle");
+
+    // Build animated equalizer bars for Screen 04
+    const eqHeights = [22, 34, 58, 84, 62, 92, 108, 80, 106, 86, 60, 90, 56, 36, 26, 18];
+    const eqWrap = document.getElementById("eqBars");
+    eqHeights.forEach((h, i) => {
+      const s = document.createElement("span");
+      s.style.height = h + "px";
+      s.style.animationDelay = (i * 0.065) + "s";
+      s.style.animationDuration = (0.68 + (i % 4) * 0.14) + "s";
+      eqWrap.appendChild(s);
+    });
+
+    chargerToggle.addEventListener("click", () => chargerToggle.classList.toggle("off"));
+
+    function stopDemo() {
+      if (demoTimer) { clearTimeout(demoTimer); demoTimer = null; }
+      btnDemo.textContent = "▶ Play Live Voice Flow";
+    }
+
+    function render(idx) {
+      currentIdx = (idx + SCREENS.length) % SCREENS.length;
+      const sc = SCREENS[currentIdx];
+      phoneWrap.setAttribute("data-screen", sc.id);
+      screenImg.style.animation = "none";
+      void screenImg.offsetWidth;
+      screenImg.src = sc.svg_path;
+      screenImg.alt = sc.title;
+      screenImg.style.animation = "";
+
+      if (sc.id === "action_proof") {
+        const fill = document.getElementById("undoBarFill");
+        fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = "";
+      }
+
+      statePill.textContent = sc.annotation.state;
+      screenTitle.textContent = sc.title;
+      ruleList.innerHTML = sc.annotation.rules.map(r => `<li>${r}</li>`).join("");
+      actionRow.innerHTML = "";
+      sc.transitions.forEach(t => {
+        const b = document.createElement("button");
+        b.className = "btn primary";
+        b.textContent = t.label;
+        b.onclick = () => {
+          stopDemo();
+          const ti = SCREENS.findIndex(x => x.id === t.target);
+          if (ti >= 0) render(ti);
+        };
+        actionRow.appendChild(b);
+      });
+      Array.from(navList.children).forEach((el, i) => el.classList.toggle("active", i === currentIdx));
+    }
+
+    SCREENS.forEach((sc, i) => {
+      const b = document.createElement("button");
+      b.className = "nav-item";
+      b.innerHTML = `<span>${sc.title.slice(3)}</span><span class="idx">${String(sc.order).padStart(2,"0")}</span>`;
+      b.onclick = () => { stopDemo(); render(i); };
+      navList.appendChild(b);
+
+      const gc = document.createElement("div");
+      gc.className = "grid-card";
+      gc.innerHTML = `<img src="${sc.svg_path}" alt="${sc.title}" /><span>${sc.title}</span>`;
+      gc.onclick = () => {
+        gridView.classList.remove("open");
+        workspace.style.display = "grid";
+        btnGrid.textContent = "2×5 Grid Overview";
+        render(i);
+      };
+      gridView.appendChild(gc);
+    });
+
+    document.getElementById("btnPrev").onclick = () => { stopDemo(); render(currentIdx - 1); };
+    document.getElementById("btnNext").onclick = () => { stopDemo(); render(currentIdx + 1); };
+    btnGrid.onclick = () => {
+      stopDemo();
+      const open = gridView.classList.toggle("open");
+      workspace.style.display = open ? "none" : "grid";
+      btnGrid.textContent = open ? "Single Screen View" : "2×5 Grid Overview";
+    };
+    btnDemo.onclick = () => {
+      if (demoTimer) { stopDemo(); return; }
+      gridView.classList.remove("open");
+      workspace.style.display = "grid";
+      btnGrid.textContent = "2×5 Grid Overview";
+      btnDemo.textContent = "■ Stop Demo";
+      render(2); // Home
+      demoTimer = setTimeout(() => {
+        render(3); // Listening (live EQ + pulse!)
+        demoTimer = setTimeout(() => {
+          render(4); // Action Proof (Obsidian card + Undo bar!)
+          demoTimer = setTimeout(() => stopDemo(), 3200);
+        }, 2800);
+      }, 1400);
+    };
+
+    render(2);
+  </script>
+</body>
+</html>

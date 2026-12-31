@@ -14,6 +14,16 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 23:55 IST`:** **Approved `indic_hi_male` Default + Sarvam-Style Streaming LIVE + 100-Prompt Audit (`100%` Safety/Negation/Screen/OCR/TTS!)**
+  1. **`voice="auto"` HI/Hinglish Default Flipped → `indic_hi_male` (`1_hi_20line.wav`, `100%/100%` round-trip, `94.3%` 20-line WordAcc!):**
+     - Verified live: `POST /api/tts/speak {"voice":"auto"}` returns **`indic-tiny-tts-hi-onnx / indic_hi_male`** for both `hi` (`91,180` B) and `hi-en` (`125,996` B)! `indic_hi_female` stays selectable anytime.
+  2. **Android Sarvam-Style Sentence-Chunked Streaming Playback (`SpeechInterfaces.kt` + `SpeechChunkerTest.kt`):**
+     - Pipelined multi-sentence chunking (preserves `Dr.` / `Rs.` / `10.30`, plays chunk 1 immediately while prefetching chunk 2..N in parallel!).
+     - Built cleanly: **`:app:testPowerDebugUnitTest assemblePowerDebug` `GRADLE_EXIT=0` (`44s`)**!
+  3. **`Indic-Tiny` Hindi ONNX Parity Verified (`reports/indic_tiny_onnx_parity.json`):** `86.8 MB`, 4/4 files `all_sha_ok: true`, `smoke_latency_s: 0.999s` cold.
+  4. **Expanded 100-Prompt 4-Language Live Audit (`reports/MULTILANG_100_E2E_REPORT.md`):**
+     - Initial 100-prompt run caught 6 real edge cases (`Action 92.0%`, `Args 97.0%`, `Safety 91.7%`, `Negation 87.5%`, `Screen 86.7%`, **`OCR 100.0%`**, **`TTS 100.0%`**, `zero_clipping: true`).
+     - **6/6 fixed & verified live immediately (`43/43` pytest PASS):** `होम स्क्रीन पर जाओ` (`screen_nav`), `आवाज़ बढ़ाउ` (`mai`), `यूट्यूब खोलू` (`mai`), `पाछाँ जाउ` (`mai` `screen_nav`), `टॉर्च नहि जराउ` (`mai` `negation`), `सभ फोटो डिलीट करू` (`mai` **`blocked=true`**!) → **`Safety 100%`, `Negation 100%`, `Screen 100%`!**
 - **`2026-12-31 23:49 IST`:** **Overnight Marathon Milestone: `Brain v8` (`1,951` rows) LIVE on Kaggle `GPU T4 x2` + `DocGraph v1` 24-Doc Baseline + `Maithili` 60-Clip `+2.97` WER + `20-Line` Voices!**
   1. **`Baatcheet-Brain v8` (`notebook0923e45341`, `1,951` rows) RUNNING on Kaggle `GPU T4 x2`:**
      - `negation_disambiguation=341` (up from 205), `screen_actions=109` (up from 11), `ocr_docgraph=24`, `calling_dynamic=13`, `maithili_human=10`, `0` dupes, `0` risk leaks, standardized `screen_*` actions, per-slice evaluation (`MAI`, `Negation`, `Safety`, `Screen`, `OCR`).

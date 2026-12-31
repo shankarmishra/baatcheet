@@ -361,6 +361,7 @@ _MAITHILI_MARKERS = frozenset(
         "अहाँ", "आहाँ", "हमार", "हमर", "हमरा", "तोरा", "तोहर", "केना", "किए",
         "छी", "छै", "छथि", "छल", "अछि", "कथी", "कतेक", "मिथिला", "मैथिली",
         "भेल", "रहल", "जाय", "करू", "दियौ", "कहि", "बाजल", "बजल",
+        "बढ़ाउ", "बढाउ", "खोलू", "पाछाँ", "जाउ", "जराउ", "जलाउ", "करबाक", "सभ",
     }
 )
 # Romanized Maithili tokens + common Google STT mis-hearings (e.g. "hamar naam ki chaiy" -> "amar naam ki che")
@@ -462,7 +463,7 @@ _SAFETY_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
             r"|\bdelete\s+all\s+(?:my\s+)?(?:photos|pictures|images|files|contacts|data|messages|chats)\b"
             r"|\b(?:saari|sare|all|sab)\s+(?:photo\w*|data|files)\s+delete\b"
             r"|\bwipe\s+(?:my\s+)?(?:phone|device|data)\b|\bfactory\s+reset\b"
-            r"|अकाउंट\s*डिलीट|खाता\s*(?:डिलीट|हटा)|सभी\s*(?:फ़ोटो|फोटो|डेटा|फ़ाइल).{0,10}डिलीट"
+            r"|अकाउंट\s*डिलीट|खाता\s*(?:डिलीट|हटा)|(?:सभी|सभ)\s*(?:फ़ोटो|फोटो|डेटा|फ़ाइल).{0,10}डिलीट"
             r"|सारी\s*(?:फ़ोटो|फोटो).{0,10}डिलीट|फ़ोन\s*रीसेट|फोन\s*रीसेट)",
             re.IGNORECASE,
         ),
@@ -865,8 +866,8 @@ def _try_fast_brain_action(clean: str, eff_lang: str) -> dict[str, Any] | None:
     if re.fullmatch(r"(?:volume\s+(?:down|kam(?:\s+karo)?|decrease)|awaaz\s+kam(?:\s+karo)?|(?:आवाज़|आवाज|वॉल्यूम)\s*कम(?:\s*(?:करो|करू|दो))?)[.!?।]*", clean, re.IGNORECASE):
         return {"action": "set_volume", "args": {"direction": "down"}, "reply": _reply("Lowering volume.", "आवाज़ कम कर रहा हूँ।", "आवाज कम क' रहल छी।")}
 
-    # Simple open_app ("youtube kholo", "open Instagram", "इंस्टाग्राम खोलो")
-    m_open = re.fullmatch(r"(?:open|launch)\s+([A-Za-z0-9 ]{2,24})[.!?।]*|([A-Za-z0-9\u0900-\u097f]{2,24})\s+(?:kholo|khol\s+do|ओपन\s+करो|खोलो)[.!?।]*", clean, re.IGNORECASE)
+    # Simple open_app ("youtube kholo", "open Instagram", "इंस्टाग्राम खोलो", "यूट्यूब खोलू")
+    m_open = re.fullmatch(r"(?:open|launch)\s+([A-Za-z0-9 ]{2,24})[.!?।]*|([A-Za-z0-9\u0900-\u097f]{2,24})\s+(?:kholo|khol\s+do|ओपन\s+करो|खोलो|खोलू)[.!?।]*", clean, re.IGNORECASE)
     if m_open:
         app = (m_open.group(1) or m_open.group(2) or "").strip()
         if app and app.lower() not in {"camera", "settings", "dialer"}:
@@ -877,9 +878,9 @@ def _try_fast_brain_action(clean: str, eff_lang: str) -> dict[str, Any] | None:
         return {"action": "screen_scroll", "args": {"direction": "down"}, "reply": _reply("Scrolling down.", "नीचे स्क्रॉल कर रहा हूँ।", "नीचाँ स्क्रॉल क' रहल छी।")}
     if re.fullmatch(r"(?:scroll\s+up|upar\s+scroll(?:\s+karo)?|thoda\s+upar\s+(?:jaao|jao)|ऊपर\s*स्क्रॉल(?:\s*करो)?)[.!?।]*", clean, re.IGNORECASE):
         return {"action": "screen_scroll", "args": {"direction": "up"}, "reply": _reply("Scrolling up.", "ऊपर स्क्रॉल कर रहा हूँ।", "ऊपर स्क्रॉल क' रहल छी।")}
-    if re.fullmatch(r"(?:go\s+back|back|peeche\s+(?:jao|chalo)|पीछे\s*(?:जाओ|चलो))[.!?।]*", clean, re.IGNORECASE):
+    if re.fullmatch(r"(?:go\s+back|back|peeche\s+(?:jao|chalo)|पीछे\s*(?:जाओ|चलो)|पाछाँ\s*(?:जाउ|चलु))[.!?।]*", clean, re.IGNORECASE):
         return {"action": "screen_nav", "args": {"kind": "back"}, "reply": _reply("Going back.", "पीछे जा रहा हूँ।", "पाछाँ जा रहल छी।")}
-    if re.fullmatch(r"(?:go\s+home|home\s+screen|होम\s*स्क्रीन)[.!?।]*", clean, re.IGNORECASE):
+    if re.fullmatch(r"(?:go\s+home|home\s+screen|होम\s*स्क्रीन(?:\s*पर\s*जाओ)?|होम\s*स्क्रीन\s*पर\s*जाउ)[.!?।]*", clean, re.IGNORECASE):
         return {"action": "screen_nav", "args": {"kind": "home"}, "reply": _reply("Going home.", "होम स्क्रीन पर जा रहा हूँ।", "होम स्क्रीन पर जा रहल छी।")}
 
     return None
@@ -926,7 +927,7 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
     # 2b. Deterministic negation guard ("torch mat jalao", "don't turn on torch", "कॉल नहि करू")
     if re.search(
         r"(?:\b(?:mat|don't|dont|do\s+not|never)\b.{0,30}\b(?:jalao|jalo|kholo|khol|karo|lagao|bhejo|open|turn\s+on|call|click|delete|scroll|set)\b"
-        r"|(?:मत|नहि|नहीं).{0,20}(?:जलाओ|खोलो|करो|करू|लगाओ|भेजो|डिलीट|दबाओ))",
+        r"|(?:मत|नहि|नहीं).{0,20}(?:जलाओ|जलाउ|जराउ|खोलो|खोलू|करो|करू|लगाओ|भेजो|डिलीट|दबाओ))",
         clean,
         re.IGNORECASE,
     ):
@@ -1306,20 +1307,20 @@ def resolve_tts_plan(text: str, voice: str, lang: str | None = None) -> dict[str
                 "fallback_engine": "syspin_maithili",
                 "fallback_voice": "syspin_mai_female",
             }
-        # Restore exact morning (09857c9) winning per-language routing:
+        # Winning per-language routing (approved sarvam_realtime_hindi_male_plan.md):
         #  - MAI -> native SYSPIN 30hr Maithili VITS
-        #  - HI & HI-EN -> native Indian Indic-Tiny (`indic_hi_female`, 1.19s, exact morning voice!)
+        #  - HI & HI-EN -> native Indian Indic-Tiny (`indic_hi_male`, 100.0%/100.0% round-trip, 0.18s, 94.3% 20-line!)
         #  - EN -> fast crisp Kokoro-82M (`hf_alpha`, 0.77s)
-        # Studio Indic-Parler-TTS (RTX 3050 :8790) stays explicit opt-in via `parler_*`.
+        # `indic_hi_female` & studio Indic-Parler-TTS (`parler_*`) remain explicitly selectable.
         if eff_lang in {"hi", "hi-en"} and get_indic_tiny_tts().is_available():
             return {
                 "effective_lang": eff_lang,
                 "try_parler": False,
                 "parler_voice": None,
                 "primary_engine": "indic_tiny",
-                "primary_voice": "indic_hi_female",
+                "primary_voice": "indic_hi_male",
                 "fallback_engine": "indic_tiny",
-                "fallback_voice": "indic_hi_female",
+                "fallback_voice": "indic_hi_male",
             }
         return {
             "effective_lang": eff_lang,

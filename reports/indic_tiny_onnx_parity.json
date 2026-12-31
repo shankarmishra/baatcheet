@@ -1,0 +1,185 @@
+{
+  "schema": "baatcheet.indic_tiny_onnx_parity.v1",
+  "pack_id": "tts_indic_tiny_hi",
+  "total_size_mb": 86.8,
+  "license": "CC-BY-4.0",
+  "files": [
+    {
+      "file": "models/tts/indic_tiny_tts_hindi/onnx/flow_decoder.onnx",
+      "size_mb": 18.28,
+      "sha_ok": true,
+      "inputs": [
+        {
+          "name": "x",
+          "shape": [
+            1,
+            100,
+            "2*half_frames"
+          ],
+          "type": "tensor(float)"
+        },
+        {
+          "name": "mask",
+          "shape": [
+            1,
+            1,
+            "2*half_frames"
+          ],
+          "type": "tensor(float)"
+        },
+        {
+          "name": "mu",
+          "shape": [
+            1,
+            100,
+            "2*half_frames"
+          ],
+          "type": "tensor(float)"
+        },
+        {
+          "name": "t",
+          "shape": [
+            1
+          ],
+          "type": "tensor(float)"
+        },
+        {
+          "name": "cond",
+          "shape": [
+            1,
+            112
+          ],
+          "type": "tensor(float)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "v",
+          "shape": [
+            1,
+            100,
+            "2*half_frames"
+          ],
+          "type": "tensor(float)"
+        }
+      ]
+    },
+    {
+      "file": "models/tts/indic_tiny_tts_hindi/onnx/onnx_manifest.json",
+      "size_mb": 0.0,
+      "sha_ok": true
+    },
+    {
+      "file": "models/tts/indic_tiny_tts_hindi/onnx/text_encoder.onnx",
+      "size_mb": 16.88,
+      "sha_ok": true,
+      "inputs": [
+        {
+          "name": "tokens",
+          "shape": [
+            1,
+            "tokens"
+          ],
+          "type": "tensor(int64)"
+        },
+        {
+          "name": "token_lengths",
+          "shape": [
+            1
+          ],
+          "type": "tensor(int64)"
+        },
+        {
+          "name": "language",
+          "shape": [
+            1
+          ],
+          "type": "tensor(int64)"
+        },
+        {
+          "name": "speaker",
+          "shape": [
+            1
+          ],
+          "type": "tensor(int64)"
+        },
+        {
+          "name": "style",
+          "shape": [
+            1
+          ],
+          "type": "tensor(int64)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mu_x",
+          "shape": [
+            1,
+            100,
+            "tokens"
+          ],
+          "type": "tensor(float)"
+        },
+        {
+          "name": "logw",
+          "shape": [
+            1,
+            1,
+            "tokens"
+          ],
+          "type": "tensor(float)"
+        },
+        {
+          "name": "cond",
+          "shape": [
+            1,
+            112
+          ],
+          "type": "tensor(float)"
+        }
+      ]
+    },
+    {
+      "file": "models/tts/indic_tiny_tts_hindi/onnx/vocoder.onnx",
+      "size_mb": 51.64,
+      "sha_ok": true,
+      "inputs": [
+        {
+          "name": "mel",
+          "shape": [
+            1,
+            100,
+            "frames"
+          ],
+          "type": "tensor(float)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "real",
+          "shape": [
+            1,
+            513,
+            "frames"
+          ],
+          "type": "tensor(float)"
+        },
+        {
+          "name": "imag",
+          "shape": [
+            1,
+            513,
+            "frames"
+          ],
+          "type": "tensor(float)"
+        }
+      ]
+    }
+  ],
+  "smoke_voice": "indic_hi_male",
+  "smoke_latency_s": 0.999,
+  "smoke_duration_s": null,
+  "smoke_sample_rate": 24000,
+  "all_sha_ok": true
+}

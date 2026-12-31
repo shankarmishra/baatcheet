@@ -80,10 +80,49 @@ class AndroidTextToSpeechEngine(
 ) : TtsEngine {
     companion object {
         private val DEVA_RANGE = '\u0900'..'\u097F'
+        private val ABBREV_DOT_RE = Regex("""\b(Dr|Mr|Mrs|Ms|Rs|St|Prof)\.""", RegexOption.IGNORE_CASE)
+        private val DECIMAL_DOT_RE = Regex("""(\d)\.(\d)""")
+        private val SENTENCE_SPLIT_RE = Regex("""(?<=[।.?!\n])\s+""")
+
+        /**
+         * Splits multi-sentence text into natural streaming chunks for low-latency TTFA
+         * while preserving abbreviations (Dr., Rs.) and decimal numbers (10.30).
+         */
+        fun splitSpeechChunks(text: String, maxChunkChars: Int = 180): List<String> {
+            val clean = text.trim()
+            if (clean.isEmpty()) return emptyList()
+            if (clean.length <= 100) return listOf(clean)
+
+            val dotToken = "\uE000"
+            val masked = DECIMAL_DOT_RE.replace(
+                ABBREV_DOT_RE.replace(clean) { it.value.dropLast(1) + dotToken }
+            ) { "${it.groupValues[1]}$dotToken${it.groupValues[2]}" }
+
+            val rawParts = masked.split(SENTENCE_SPLIT_RE)
+                .map { it.replace(dotToken, ".").trim() }
+                .filter { it.isNotEmpty() }
+
+            if (rawParts.size <= 1) return listOf(clean)
+            val merged = mutableListOf<String>()
+            var buf = StringBuilder()
+            for (part in rawParts) {
+                if (buf.isEmpty()) {
+                    buf.append(part)
+                } else if (buf.length < 28 && buf.length + part.length + 1 <= maxChunkChars) {
+                    buf.append(' ').append(part)
+                } else {
+                    merged.add(buf.toString())
+                    buf = StringBuilder(part)
+                }
+            }
+            if (buf.isNotEmpty()) merged.add(buf.toString())
+            return merged
+        }
     }
 
     private val appContext = context.applicationContext
     private val neuralExecutor = Executors.newSingleThreadExecutor()
+    private val prefetchExecutor = Executors.newSingleThreadExecutor()
     private val speakSeq = AtomicInteger(0)
 
     @Volatile
@@ -195,17 +234,50 @@ class AndroidTextToSpeechEngine(
         if (!baseUrl.isNullOrEmpty()) {
             speaking = true
             onSpeakingChanged?.invoke(true)
-            val voice = neuralVoiceProvider?.invoke()?.takeIf { it.isNotBlank() } ?: "indic_hi_female"
+            val voice = neuralVoiceProvider?.invoke()?.takeIf { it.isNotBlank() } ?: "indic_hi_male"
+            val chunks = splitSpeechChunks(text)
             neuralExecutor.execute {
-                val wavBytes = fetchNeuralWav(baseUrl, text, voice)
-                if (mySeq != speakSeq.get()) return@execute
-                if (wavBytes != null && playWavBytes(wavBytes, mySeq)) {
-                    Log.i("BaatcheetTTS", "neural_ok voice=$voice bytes=${wavBytes.size}")
-                    return@execute
+                val tStart = System.currentTimeMillis()
+                // Sarvam-style pipelined sentence-chunked streaming: play chunk 1 immediately
+                // while prefetching chunk i+1 in parallel on prefetchExecutor.
+                var nextFuture = prefetchExecutor.submit<ByteArray?> {
+                    if (mySeq != speakSeq.get()) null else fetchNeuralWav(baseUrl, chunks[0], voice, reportMeta = true)
                 }
-                if (mySeq == speakSeq.get()) {
-                    Log.w("BaatcheetTTS", "neural_fallback_to_system_tts")
-                    speakWithSystemTts(text, mySeq)
+                var playedAny = false
+                for (i in chunks.indices) {
+                    val wavBytes = runCatching { nextFuture.get() }.getOrNull()
+                    if (mySeq != speakSeq.get()) return@execute
+                    if (i + 1 < chunks.size) {
+                        val nextText = chunks[i + 1]
+                        nextFuture = prefetchExecutor.submit<ByteArray?> {
+                            if (mySeq != speakSeq.get()) null else fetchNeuralWav(baseUrl, nextText, voice, reportMeta = false)
+                        }
+                    }
+                    if (wavBytes == null) {
+                        if (!playedAny) {
+                            Log.w("BaatcheetTTS", "neural_fallback_to_system_tts")
+                            speakWithSystemTts(text, mySeq)
+                        }
+                        break
+                    }
+                    val isFirst = !playedAny
+                    val isLast = (i == chunks.lastIndex)
+                    val ok = playWavBytesBlocking(wavBytes, mySeq, chunkIdx = i, releaseSpeakingOnDone = isLast)
+                    if (!ok) {
+                        if (!playedAny && mySeq == speakSeq.get()) {
+                            Log.w("BaatcheetTTS", "neural_play_fallback_to_system_tts")
+                            speakWithSystemTts(text, mySeq)
+                        }
+                        break
+                    }
+                    if (isFirst) {
+                        Log.i("BaatcheetTTS", "stream_ttfa_ms=${System.currentTimeMillis() - tStart} chunks=${chunks.size} voice=$voice first_bytes=${wavBytes.size}")
+                    }
+                    playedAny = true
+                }
+                if (playedAny && mySeq == speakSeq.get()) {
+                    speaking = false
+                    onSpeakingChanged?.invoke(false)
                 }
             }
             return
@@ -213,7 +285,7 @@ class AndroidTextToSpeechEngine(
         speakWithSystemTts(text, mySeq)
     }
 
-    private fun fetchNeuralWav(baseUrl: String, text: String, voice: String): ByteArray? {
+    private fun fetchNeuralWav(baseUrl: String, text: String, voice: String, reportMeta: Boolean = true): ByteArray? {
         val candidates = com.baatcheet.assistant.lab.VoiceLabClient.resolveCandidates(baseUrl)
         for (cand in candidates) {
             try {
@@ -251,7 +323,7 @@ class AndroidTextToSpeechEngine(
                     Log.i("BaatcheetTTS", "neural_hdr url=$cand engine=$eng voice=$vName lang=$lng fallback=$fb bytes=${bytes.size}")
                     if (bytes.size > 44 && bytes[0] == 'R'.code.toByte() && bytes[1] == 'I'.code.toByte()) {
                         com.baatcheet.assistant.lab.VoiceLabClient.activeBaseUrl = cand
-                        onTtsMeta?.invoke(vName, lng, normDecoded)
+                        if (reportMeta) onTtsMeta?.invoke(vName, lng, normDecoded)
                         return bytes
                     }
                 } finally {
@@ -264,11 +336,12 @@ class AndroidTextToSpeechEngine(
         return null
     }
 
-    private fun playWavBytes(bytes: ByteArray, mySeq: Int): Boolean {
+    private fun playWavBytesBlocking(bytes: ByteArray, mySeq: Int, chunkIdx: Int, releaseSpeakingOnDone: Boolean): Boolean {
         return try {
-            val tmp = File(appContext.cacheDir, "baatcheet_tts_latest.wav")
+            val tmp = File(appContext.cacheDir, "baatcheet_tts_chunk_${chunkIdx % 2}.wav")
             tmp.writeBytes(bytes)
             if (mySeq != speakSeq.get()) return false
+            val doneLatch = java.util.concurrent.CountDownLatch(1)
             val mp = MediaPlayer()
             mp.setAudioAttributes(
                 AudioAttributes.Builder()
@@ -278,29 +351,30 @@ class AndroidTextToSpeechEngine(
             )
             mp.setDataSource(tmp.absolutePath)
             mp.setOnCompletionListener {
-                if (mySeq == speakSeq.get()) {
-                    stopMediaPlayerOnly()
-                    speaking = false
-                    onSpeakingChanged?.invoke(false)
-                } else {
-                    runCatching { it.release() }
-                }
+                doneLatch.countDown()
             }
             mp.setOnErrorListener { _, _, _ ->
-                if (mySeq == speakSeq.get()) {
-                    stopMediaPlayerOnly()
-                    speaking = false
-                    onSpeakingChanged?.invoke(false)
-                }
+                doneLatch.countDown()
                 true
             }
             mp.prepare()
             if (mySeq != speakSeq.get()) {
-                mp.release()
+                runCatching { mp.release() }
                 return false
             }
             mediaPlayer = mp
             mp.start()
+            val maxWaitMs = (mp.duration.coerceIn(500, 60_000) + 1500).toLong()
+            doneLatch.await(maxWaitMs, java.util.concurrent.TimeUnit.MILLISECONDS)
+            if (mediaPlayer === mp) {
+                stopMediaPlayerOnly()
+            } else {
+                runCatching { mp.release() }
+            }
+            if (releaseSpeakingOnDone && mySeq == speakSeq.get()) {
+                speaking = false
+                onSpeakingChanged?.invoke(false)
+            }
             true
         } catch (_: Throwable) {
             stopMediaPlayerOnly()
@@ -367,6 +441,7 @@ class AndroidTextToSpeechEngine(
         speakSeq.incrementAndGet()
         stopMediaPlayerOnly()
         neuralExecutor.shutdownNow()
+        prefetchExecutor.shutdownNow()
         try {
             tts?.stop()
             tts?.shutdown()

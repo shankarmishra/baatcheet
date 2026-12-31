@@ -425,7 +425,7 @@ class TestOcrReadDocGraph:
 
 class TestTtsAutoAndParlerRouting:
     def test_resolve_tts_plan_matrix(self) -> None:
-        # auto + hi / hi-en -> morning winning native Indian indic_hi_female (1.19s when available)
+        # auto + hi / hi-en -> approved winning native Indian indic_hi_male (100%/100% round-trip, 0.18s!)
         for text, expected_lang in (
             ("नमस्ते आप कैसे हैं", "hi"),
             ("kal subah 7 baje alarm laga dena", "hi-en"),
@@ -435,7 +435,7 @@ class TestTtsAutoAndParlerRouting:
             assert p["try_parler"] is False
             if vls.get_indic_tiny_tts().is_available():
                 assert p["primary_engine"] == "indic_tiny"
-                assert p["primary_voice"] == "indic_hi_female"
+                assert p["primary_voice"] == "indic_hi_male"
             else:
                 assert p["primary_engine"] == "kokoro_onnx"
 
@@ -579,7 +579,7 @@ class TestTtsAutoAndParlerRouting:
             assert hdrs["x-baatcheet-tts-voice"] == "parler_divya"
             assert hdrs["x-baatcheet-tts-fallback"] == "false"
 
-            # 1b. voice="auto" for Hindi uses morning native indic_hi_female directly (+ cache hit on repeat!)
+            # 1b. voice="auto" for Hindi uses approved native indic_hi_male directly (+ cache hit on repeat!)
             st_auto, hdrs_auto, body_auto = _post_json(
                 port,
                 "/api/tts/synthesize",
@@ -588,7 +588,7 @@ class TestTtsAutoAndParlerRouting:
             assert st_auto == 200
             assert body_auto == b"RIFFindic"
             assert hdrs_auto["x-baatcheet-tts-engine"] == "indic-parler-tiny-onnx"
-            assert hdrs_auto["x-baatcheet-tts-voice"] == "indic_hi_female"
+            assert hdrs_auto["x-baatcheet-tts-voice"] == "indic_hi_male"
             assert hdrs_auto["x-baatcheet-tts-cache"] == "miss"
 
             st_hit, hdrs_hit, body_hit = _post_json(
@@ -635,7 +635,7 @@ class TestTtsAutoAndParlerRouting:
             assert body_male == b"RIFFkokoro"
             assert hdrs_male["x-baatcheet-tts-voice"] == "hm_omega"
             assert hdrs_male["x-baatcheet-tts-fallback"] == "true"
-            assert fake_indic.calls == ["indic_hi_female"]
+            assert fake_indic.calls == ["indic_hi_male"]
             assert fake_kokoro.calls == ["hf_alpha", "hm_omega"]
         finally:
             server.shutdown()

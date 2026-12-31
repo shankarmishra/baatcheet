@@ -1,0 +1,25 @@
+{
+  "schema": "baatcheet.maithili_postproc_eval.v2",
+  "clips": 60,
+  "dataset": "Firoj112/maithili_syspin_female_tts_22050 (60 clips, CC-BY-4.0)",
+  "rules": [
+    "NFC",
+    "bad_i_seq_dedup (\\u093f\\u0940|\\u0940\\u093f -> \\u093f)",
+    "repeated_matra_dedup",
+    "postposition_split"
+  ],
+  "raw_wer": 0.4892,
+  "raw_cer": 0.121,
+  "raw_word_acc_pct": 51.08,
+  "raw_char_acc_pct": 87.9,
+  "postproc_wer": 0.4595,
+  "postproc_cer": 0.1146,
+  "postproc_word_acc_pct": 54.05,
+  "postproc_char_acc_pct": 88.54,
+  "wer_delta": -0.0297,
+  "cer_delta": -0.0063,
+  "improved_clips": 21,
+  "worsened_clips": 9,
+  "unchanged_clips": 30,
+  "generated_at": "2026-12-31T18:17:34.748258+00:00"
+}

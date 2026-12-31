@@ -33,8 +33,8 @@ DEVA_RANGE = ("\u0900", "\u097f")
 MAI_WORDS = ("अहाँ", "हमर", "हमार", "छी", "छै", "अछि", "कहू", "की", "करू", "मिथिला", "मैथिली", "नहि", "पाछाँ", "नीचाँ")
 
 EXPECTED_VOICE = {
-    "hi": "indic_hi_female",
-    "hi-en": "indic_hi_female",
+    "hi": "indic_hi_male",
+    "hi-en": "indic_hi_male",
     "en": "hf_alpha",
     "mai": "syspin_mai_female",
 }

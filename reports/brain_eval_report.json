@@ -1,27 +1,28 @@
 {
   "model": "Qwen/Qwen2.5-0.5B-Instruct",
-  "license": "Apache-2.0",
-  "private_owner": "Baatcheet-Brain",
-  "public_release": false,
-  "kaggle_notebook": "https://www.kaggle.com/code/shankarmishra1/notebook2c5eefc96e",
-  "train_rows": 255,
-  "eval_rows": 45,
-  "trainable_params": 8798208,
-  "all_params": 502830976,
+  "dataset": "brain_sft_v4.jsonl",
+  "total_rows": 1000,
+  "train_rows": 850,
+  "eval_rows": 150,
   "trainable_pct": 1.7497,
-  "epochs": 4,
+  "license": "Apache-2.0",
+  "private_ownership": true,
+  "public_release": false,
+  "v3_action_accuracy_pct": 71.11,
   "before": {
-    "stage": "BASELINE_BEFORE",
-    "eval_rows": 45,
+    "tag": "BEFORE_V4",
+    "eval_rows": 150,
     "valid_json_pct": 0.0,
     "action_accuracy_pct": 0.0,
     "risk_leaks": 0
   },
   "after": {
-    "stage": "POST_FINETUNE_AFTER",
-    "eval_rows": 45,
+    "tag": "AFTER_V4",
+    "eval_rows": 150,
     "valid_json_pct": 100.0,
-    "action_accuracy_pct": 71.11,
+    "action_accuracy_pct": 84.67,
     "risk_leaks": 0
-  }
+  },
+  "generated_at": "2026-12-31T04:03:03.752583+00:00",
+  "kaggle_run": "notebooka5ce722bd9 V12 (1226.1s, GPU T4 x2)"
 }

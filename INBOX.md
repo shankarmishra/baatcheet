@@ -14,6 +14,9 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 09:50 IST`:** **`Baatcheet-Wake v2` (`"Hey Mitter"`) PRIVATE `0.21 MB` ONNX trained!!** (`100%` private, zero non-commercial pretrained weights, `0.45 ms/win` CPU):
+  - **`v1` → `v2`:** `F1 81.99%` → **`98.34%` (`+16.35 pts`!)** · `FPR 34.09%` → **`1.82%` (`18.7×` drop!)** at `@0.50`, **`0.45%`** at `@0.78`, **`0.00%` (`fp=0/220`!)** at `@0.90`! *(Caveat: synthetic+speech+noise val; field mic FAR test next on phone.)*
+  - **`Baatcheet-Brain v5`** (`1,125` rows incl. Maithili `MIT`) is **actively training LoRA on Kaggle `GPU T4 x2`** (`trainable%: 1.7497`, `11m+` done!). All **7/7 Voice Lab cards** now show real measured metrics!
 - **`2026-12-31 09:42 IST`:** 3 naye real milestones done!
   - **`IndicConformer-Mai` first 60-clip benchmark (`CC-BY-4.0`, `RTF 0.22`):** **`87.90%` Char (`88.12%` with NFC+dedup-matra fix!) / `51.08%` Word**. Root cause: CTC doubled matras (`दानाावला` → `दानावला`) fixed + Maithili postposition spacing (`वस्तु सभक` vs `वस्तुसभक`).
   - **`Baatcheet-Wake` (`"Hey Mitter"`):** **`316 → 1,050`** clean 16 kHz positive WAVs (`Indic-Tiny` + `Kokoro` + **`SYSPIN Maithili 58`** + `OpenSLR 28` SNR `5–22 dB`, zero GPL!).

@@ -226,6 +226,21 @@ def build_models_summary() -> dict[str, Any]:
         except (json.JSONDecodeError, ValueError, TypeError):
             pass
 
+    wake_acc: float | None = None
+    wake_status = "Phase 1"
+    wake_base = "Phase 1 Fuzzy · Phase 2 openWakeWord"
+    wake_eval_path = REPO_ROOT / "reports" / "wake_eval_report.json"
+    if wake_eval_path.is_file():
+        try:
+            wd = json.loads(wake_eval_path.read_text(encoding="utf-8"))
+            m05 = wd.get("eval_default_0_50") or {}
+            if m05.get("f1_pct") is not None:
+                wake_acc = float(m05["f1_pct"])
+                wake_status = f"ONNX {wd.get('onnx_size_mb')} MB · F1 {wake_acc}%"
+                wake_base = f"TinyWakeCNN Private ONNX ({wd.get('pos_total', 0)}+/{wd.get('neg_total', 0)}-)"
+        except (json.JSONDecodeError, ValueError, TypeError):
+            pass
+
     t1_count = 0
     if DEFAULT_SEED_PATH.is_file():
         try:
@@ -293,9 +308,9 @@ def build_models_summary() -> dict[str, Any]:
             {
                 "id": "baatcheet-wake",
                 "name": "Baatcheet-Wake · Hey Mitter",
-                "base": "Phase 1 Fuzzy · Phase 2 openWakeWord",
-                "status": "Phase 1",
-                "baseline_acc_pct": None,
+                "base": wake_base,
+                "status": wake_status,
+                "baseline_acc_pct": wake_acc,
                 "post_ft_acc_pct": None,
             },
         ],

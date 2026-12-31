@@ -741,7 +741,12 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
     # 1. Instant live IST clock fast path (incl. Maithili "कतेक बाजल अछि")
     if _is_time_or_date_query(clean) or "कतेक बाजल" in clean or "time katek" in clean.lower():
         _, hi_now, en_now = _now_ist_summary()
-        reply = en_now if eff_lang == "en" else hi_now
+        if eff_lang == "en":
+            reply = en_now
+        elif eff_lang == "mai":
+            reply = hi_now.replace("अभी ", "एखन ").replace("हो रहे हैं", "बाजल अछि").replace("आज ", "आइ ").replace(" है।", " अछि।")
+        else:
+            reply = hi_now
         return {
             "action": "chat",
             "args": {},

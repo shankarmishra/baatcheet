@@ -90,7 +90,7 @@ data class DocGraphReadResult(
 
 data class WakeScoreResult(
     val ok: Boolean,
-    val phrase: String = "Hey Mitter",
+    val phrase: String = "Hey Avi",
     val detected: Boolean = false,
     val probability: Double = 0.0,
     val threshold: Double = VoiceLabClient.WAKE_DEFAULT_THRESHOLD,
@@ -102,13 +102,33 @@ data class WakeScoreResult(
 
 /**
  * Lightweight stdlib client connecting the Android Voice Lab & Chat tabs
- * directly to the user's private local Baatcheet Voice Lab server on LAN.
+ * directly to the user's private local Baatcheet Voice Lab server on LAN or ADB tunnel.
  */
 class VoiceLabClient {
     companion object {
-        const val DEFAULT_BASE_URL = "http://192.168.1.22:8787"
+        // Primary: loopback via `adb reverse tcp:8787 tcp:8787` (immune to Wi-Fi DHCP IP changes!).
+        // Secondary: current LAN fallback. Last working URL is cached automatically in `activeBaseUrl`.
+        const val DEFAULT_BASE_URL = "http://127.0.0.1:8787"
+        val FALLBACK_BASE_URLS: List<String> = listOf(
+            "http://127.0.0.1:8787",
+            "http://192.168.1.2:8787"
+        )
+
+        @Volatile
+        var activeBaseUrl: String? = null
+
+        internal fun resolveCandidates(preferredUrl: String): List<String> {
+            val out = LinkedHashSet<String>()
+            activeBaseUrl?.trim()?.trimEnd('/')?.takeIf { it.isNotEmpty() }?.let { out.add(it) }
+            preferredUrl.trim().trimEnd('/').takeIf { it.isNotEmpty() }?.let { out.add(it) }
+            for (fb in FALLBACK_BASE_URLS) {
+                out.add(fb)
+            }
+            return out.toList()
+        }
+
         const val WAKE_SCORE_PATH = "/api/wake/score"
-        const val WAKE_MODEL_ID = "baatcheet_wake_hey_mitter_v2"
+        const val WAKE_MODEL_ID = "baatcheet_wake_hey_avi_v1"
         const val WAKE_DEFAULT_THRESHOLD = 0.50
         const val WAKE_TTS_SPEAKING_THRESHOLD = 0.78
         private const val LOG_TAG = "BaatcheetWake"
@@ -720,13 +740,13 @@ class VoiceLabClient {
 
     private fun cleanUrl(url: String): String = url.trim().trimEnd('/')
 
-    private fun get(urlStr: String): String {
-        val conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
+    private fun get(urlStr: String): String = withCandidateFallback(urlStr) { target ->
+        val conn = (URL(target).openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
             connectTimeout = TIMEOUT_MS
             readTimeout = TIMEOUT_MS
         }
-        return try {
+        try {
             val code = conn.responseCode
             val stream = if (code in 200..299) conn.inputStream else conn.errorStream
             val body = BufferedReader(InputStreamReader(stream, Charsets.UTF_8)).use { it.readText() }
@@ -737,36 +757,37 @@ class VoiceLabClient {
         }
     }
 
-    private fun post(urlStr: String, jsonBody: String, readTimeoutMs: Int = 25000): String {
-        val conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
-            requestMethod = "POST"
-            doOutput = true
-            connectTimeout = TIMEOUT_MS
-            readTimeout = readTimeoutMs
-            setRequestProperty("Content-Type", "application/json; charset=utf-8")
-        }
-        return try {
-            OutputStreamWriter(conn.outputStream, Charsets.UTF_8).use {
-                it.write(jsonBody)
-                it.flush()
+    private fun post(urlStr: String, jsonBody: String, readTimeoutMs: Int = 25000): String =
+        withCandidateFallback(urlStr) { target ->
+            val conn = (URL(target).openConnection() as HttpURLConnection).apply {
+                requestMethod = "POST"
+                doOutput = true
+                connectTimeout = TIMEOUT_MS
+                readTimeout = readTimeoutMs
+                setRequestProperty("Content-Type", "application/json; charset=utf-8")
             }
-            val code = conn.responseCode
-            val stream = if (code in 200..299) conn.inputStream else conn.errorStream
-            val body = BufferedReader(InputStreamReader(stream, Charsets.UTF_8)).use { it.readText() }
-            if (code !in 200..299) error("HTTP $code")
-            body
-        } finally {
-            conn.disconnect()
+            try {
+                OutputStreamWriter(conn.outputStream, Charsets.UTF_8).use {
+                    it.write(jsonBody)
+                    it.flush()
+                }
+                val code = conn.responseCode
+                val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+                val body = BufferedReader(InputStreamReader(stream, Charsets.UTF_8)).use { it.readText() }
+                if (code !in 200..299) error("HTTP $code")
+                body
+            } finally {
+                conn.disconnect()
+            }
         }
-    }
 
     private fun postBinary(
         urlStr: String,
         payload: ByteArray,
         contentType: String,
         readTimeoutMs: Int
-    ): String {
-        val conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
+    ): String = withCandidateFallback(urlStr) { target ->
+        val conn = (URL(target).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             doOutput = true
             connectTimeout = TIMEOUT_MS
@@ -774,7 +795,7 @@ class VoiceLabClient {
             setFixedLengthStreamingMode(payload.size)
             setRequestProperty("Content-Type", contentType)
         }
-        return try {
+        try {
             conn.outputStream.use { out ->
                 out.write(payload)
                 out.flush()
@@ -790,5 +811,26 @@ class VoiceLabClient {
         } finally {
             conn.disconnect()
         }
+    }
+
+    private fun <T> withCandidateFallback(urlStr: String, block: (String) -> T): T {
+        val parsed = URL(urlStr)
+        val base = "${parsed.protocol}://${parsed.authority}"
+        val pathAndQuery = urlStr.removePrefix(base)
+        val candidates = resolveCandidates(base)
+        var lastErr: Throwable? = null
+        for (candBase in candidates) {
+            try {
+                val res = block("$candBase$pathAndQuery")
+                if (activeBaseUrl != candBase) {
+                    Log.i("BaatcheetLab", "resolved_url=$candBase")
+                    activeBaseUrl = candBase
+                }
+                return res
+            } catch (t: Throwable) {
+                lastErr = t
+            }
+        }
+        throw lastErr ?: IllegalStateException("No Voice Lab URL reachable")
     }
 }

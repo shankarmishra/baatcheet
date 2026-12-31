@@ -74,7 +74,7 @@ class MainActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_FROM_ASSIST_GESTURE = "extra_from_assist_gesture"
         private const val PREFS_NAME = "baatcheet_v3_prefs"
-        private const val PREF_LAB_URL = "pref_lab_url"
+        private const val PREF_LAB_URL = "pref_lab_url_v2"
         private const val PREF_WAKE_MODE = "pref_wake_mode_v3"
         private const val KEY_MIC_REQUESTED = "key_mic_requested"
         private const val KEY_USER_PAUSED = "key_user_paused"
@@ -813,7 +813,8 @@ class MainActivity : AppCompatActivity() {
     private fun applyModelsSnapshot(snap: ModelsSnapshot) {
         if (snap.connected) {
             labConnectionText.text = "Connected · ${snap.benchmarkClips} benchmark clips · ${snap.ttsRatingsCount}/${snap.ttsDpoTarget} DPO ratings"
-            labUrlStatusText.text = "Connected to $labBaseUrl"
+            val liveUrl = VoiceLabClient.activeBaseUrl ?: labBaseUrl
+            labUrlStatusText.text = "Connected to $liveUrl"
             homeModelsSubtitle.text = "${snap.ttsRatingsCount}/${snap.ttsDpoTarget} ratings"
             ttsRateStatus.text = "Saved ratings: ${snap.ttsRatingsCount}/${snap.ttsDpoTarget} (Vol 1 §10 DPO target)."
             renderModelCards(snap.cards)

@@ -213,46 +213,48 @@ class AndroidTextToSpeechEngine(
     }
 
     private fun fetchNeuralWav(baseUrl: String, text: String, voice: String): ByteArray? {
-        return try {
-            val conn = (URL("$baseUrl/api/tts/speak").openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                doOutput = true
-                connectTimeout = 3000
-                readTimeout = 20000
-                setRequestProperty("Content-Type", "application/json; charset=utf-8")
-            }
+        val candidates = com.baatcheet.assistant.lab.VoiceLabClient.resolveCandidates(baseUrl)
+        for (cand in candidates) {
             try {
-                val payload = JSONObject()
-                    .put("text", text)
-                    .put("voice", voice)
-                    .put("speed", 0.96)
-                    .toString()
-                OutputStreamWriter(conn.outputStream, Charsets.UTF_8).use {
-                    it.write(payload)
-                    it.flush()
+                val conn = (URL("$cand/api/tts/speak").openConnection() as HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    doOutput = true
+                    connectTimeout = 2000
+                    readTimeout = 20000
+                    setRequestProperty("Content-Type", "application/json; charset=utf-8")
                 }
-                val code = conn.responseCode
-                if (code !in 200..299) {
-                    Log.w("BaatcheetTTS", "neural_http_err code=$code url=$baseUrl")
-                    return null
+                try {
+                    val payload = JSONObject()
+                        .put("text", text)
+                        .put("voice", voice)
+                        .put("speed", 0.96)
+                        .toString()
+                    OutputStreamWriter(conn.outputStream, Charsets.UTF_8).use {
+                        it.write(payload)
+                        it.flush()
+                    }
+                    val code = conn.responseCode
+                    if (code !in 200..299) {
+                        Log.w("BaatcheetTTS", "neural_http_err code=$code url=$cand")
+                        continue
+                    }
+                    val eng = conn.getHeaderField("X-Baatcheet-TTS-Engine") ?: "unknown"
+                    val lng = conn.getHeaderField("X-Baatcheet-TTS-Lang") ?: "auto"
+                    val fb = conn.getHeaderField("X-Baatcheet-TTS-Fallback") ?: "false"
+                    val bytes = conn.inputStream.use { it.readBytes() }
+                    Log.i("BaatcheetTTS", "neural_hdr url=$cand engine=$eng lang=$lng fallback=$fb bytes=${bytes.size}")
+                    if (bytes.size > 44 && bytes[0] == 'R'.code.toByte() && bytes[1] == 'I'.code.toByte()) {
+                        com.baatcheet.assistant.lab.VoiceLabClient.activeBaseUrl = cand
+                        return bytes
+                    }
+                } finally {
+                    conn.disconnect()
                 }
-                val eng = conn.getHeaderField("X-Baatcheet-TTS-Engine") ?: "unknown"
-                val lng = conn.getHeaderField("X-Baatcheet-TTS-Lang") ?: "auto"
-                val fb = conn.getHeaderField("X-Baatcheet-TTS-Fallback") ?: "false"
-                val bytes = conn.inputStream.use { it.readBytes() }
-                Log.i("BaatcheetTTS", "neural_hdr engine=$eng lang=$lng fallback=$fb bytes=${bytes.size}")
-                if (bytes.size > 44 && bytes[0] == 'R'.code.toByte() && bytes[1] == 'I'.code.toByte()) {
-                    bytes
-                } else {
-                    null
-                }
-            } finally {
-                conn.disconnect()
+            } catch (t: Throwable) {
+                Log.w("BaatcheetTTS", "neural_fetch_err=${t.javaClass.simpleName}:${t.message} url=$cand")
             }
-        } catch (t: Throwable) {
-            Log.w("BaatcheetTTS", "neural_fetch_err=${t.javaClass.simpleName}:${t.message}")
-            null
         }
+        return null
     }
 
     private fun playWavBytes(bytes: ByteArray, mySeq: Int): Boolean {
@@ -517,13 +519,10 @@ class AndroidSpeechRecognizerWrapper(
 
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            // Prefer hi-IN primary so Hindi, Hinglish, and Maithili transcribe accurately
-            // (en-IN caused severe mangling like "hamar naam ki chaiy" -> "amar naam ki che").
+            // Prefer hi-IN primary so Hindi, Hinglish, and Maithili transcribe accurately.
+            // Omit EXTRA_SPEECH_INPUT_* Long extras (Infinix X693 Android 11 logs ClassCastException).
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN")
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "hi-IN")
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1500L)
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1200L)
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 900L)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, preferOffline)

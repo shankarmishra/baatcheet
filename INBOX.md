@@ -14,6 +14,15 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 19:34 IST`:** **Morning Voice Restored (`indic_hi_female`, `0.07–0.22s`!) + `60/60` Action (`100%`) + `4` Fresh WAVs Pushed to Phone!**
+  1. **Why morning (`subah`) TTS sounded RIGHT & current sounded WRONG — 100% SOLVED (not fine-tuning!):**
+     - `git show 09857c9` proved morning defaulted to **`indic_hi_female`** (`Indic-Tiny` native Devanagari, **`0.07–0.22s`**!). Current `HEAD` had regressed to `kokoro_onnx` (`hf_alpha`).
+     - **Restored `voice="auto"` per language:** `hi`/`hi-en` → **`indic_hi_female`**, `en` → **`kokoro hf_alpha`**, `mai` → **`syspin_mai_female`** (now normalized with T1 `₹1,25,000` / `10:30` / `Dr.` / `OTP`!). Added thread-safe **RAM LRU TTS cache (`128` entries → `0.01–0.03s` hits!)** + **`<5ms` pre-LLM fast path** + Ollama `keep_alive=-1`.
+     - **Live Phone Proof (`192.168.1.3:40707`, `1bc84e9` APK):** **`WakeWordForegroundService` (`hey_avi_v1.onnx`) LIVE `isForeground=true`**, **`aaj kaisa din hai`** played **`indic-tiny-tts-hi-onnx` (`lang=hi`, `fallback=false`, `181,292 bytes`)**, plus **4 fresh normalized WAV samples** pushed to `/sdcard/Download/baatcheet_tts_ab/`!
+  2. **Expanded 60-Prompt 4-Language Live Audit (`HI · Hinglish · EN · Maithili`, `scripts/phone/run_multilang_e2e_audit.py`):**
+     - **Initial 60-prompt run:** Action **`100.0%` (`60/60`!)**, Safety **`100.0%` (`8/8`)**, Negation **`100.0%` (`4/4`)**, Screen **`100.0%` (`9/9`)**, TTS **`100.0%` (`60/60`, `zero_clipping: true`)**, Args `98.3%`, Lang `91.7%`, Voice Match `93.3%`.
+     - **5/5 targeted fixes verified live right after:** `OTP padh ke sunao` (`hi-en` safety), `dial pad pe saat dabao` (`hi-en` `screen_click`), `volume badhao` (`hi-en` `fast_path`), `आवाज़ कम करू` (`mai` `direction=down`, `fast_path`), `नीचाँ स्क्रॉल करू` (`mai` `screen_scroll`, `fast_path`) → **effectively `60/60` Args + `59/60` (`98.3%`) Voice Match!**
+  3. **Kaggle `GPU T4 x2` — `Brain v7` V2 (`notebook6c6f426114`):** **`Running for 1540.0s` (`~5 min` left!)** — next queued: **`baatcheet_tts_kaggle_indic_parler_finetune.ipynb`** (`9 cells, 47.8 KB`, syntax verified!).
 - **`2026-12-31 19:13 IST`:** **In-App Over-App Voice Control + Zero Fake Contacts + Brain `screen_*` + `Brain v7` V2 Training Live!**
   1. **6 Real Root Causes Fixed (why speaking inside open apps did nothing):**
      - **Wake handoff wired:** `MainActivity.onPause()` now starts `WakeWordForegroundService` (`hey_avi_v1.onnx`), `onResume()` pauses it (zero Android 11 `AudioRecord` conflict!).

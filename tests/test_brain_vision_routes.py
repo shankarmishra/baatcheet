@@ -198,7 +198,11 @@ class TestBrainAct:
         res = vls.brain_act(utterance)
         assert res["action"] == "open_app"
         assert res["args"]["app_name"].lower() == expected_app.lower()
-        assert '"app_name":"instagram"' in seen_prompts[0]
+        # Simple unambiguous open_app hits <5ms fast_path; LLM-routed variants see the few-shot prompt.
+        if seen_prompts:
+            assert '"app_name":"instagram"' in seen_prompts[0]
+        else:
+            assert res["backend"] == "fast_path"
 
     def test_backfill_action_args_synonyms_and_time_slots(self) -> None:
         assert vls._backfill_action_args("open_app", {"app": "spotify"}, "play music") == {
@@ -421,17 +425,26 @@ class TestOcrReadDocGraph:
 
 class TestTtsAutoAndParlerRouting:
     def test_resolve_tts_plan_matrix(self) -> None:
-        # auto + hi / hi-en / en -> fast crisp kokoro hf_alpha (<0.8s, matches morning baseline!)
+        # auto + hi / hi-en -> morning winning native Indian indic_hi_female (1.19s when available)
         for text, expected_lang in (
             ("नमस्ते आप कैसे हैं", "hi"),
             ("kal subah 7 baje alarm laga dena", "hi-en"),
-            ("Good morning everyone", "en"),
         ):
             p = vls.resolve_tts_plan(text, "auto")
             assert p["effective_lang"] == expected_lang
             assert p["try_parler"] is False
-            assert p["primary_engine"] == "kokoro_onnx"
-            assert p["primary_voice"] == "hf_alpha"
+            if vls.get_indic_tiny_tts().is_available():
+                assert p["primary_engine"] == "indic_tiny"
+                assert p["primary_voice"] == "indic_hi_female"
+            else:
+                assert p["primary_engine"] == "kokoro_onnx"
+
+        # auto + English -> fast crisp kokoro hf_alpha (0.77s)
+        p_en = vls.resolve_tts_plan("Good morning everyone", "auto")
+        assert p_en["effective_lang"] == "en"
+        assert p_en["try_parler"] is False
+        assert p_en["primary_engine"] == "kokoro_onnx"
+        assert p_en["primary_voice"] == "hf_alpha"
 
         # auto + Maithili (Devanagari, Romanized, or STT quirk "amar naam ki che") -> direct syspin_mai_female
         for mai_text in (
@@ -509,10 +522,33 @@ class TestTtsAutoAndParlerRouting:
                     "normalized_text": text,
                 }
 
+        class _FakeIndic:
+            def __init__(self) -> None:
+                self.calls: list[str] = []
+
+            def is_available(self) -> bool:
+                return True
+
+            def available_voices(self) -> list[str]:
+                return ["indic_hi_female"]
+
+            def synthesize_wav(self, text: str, voice: str = "indic_hi_female", **kw: Any) -> dict[str, Any]:
+                self.calls.append(voice)
+                return {
+                    "wav_bytes": b"RIFFindic",
+                    "engine": "indic-parler-tiny-onnx",
+                    "voice": voice,
+                    "duration_sec": 1.19,
+                    "normalized_text": text,
+                }
+
         fake_kokoro = _FakeKokoro()
         fake_syspin = _FakeSyspin()
+        fake_indic = _FakeIndic()
         monkeypatch.setattr(vls, "get_kokoro_tts", lambda: fake_kokoro)
         monkeypatch.setattr(vls, "get_syspin_maithili_tts", lambda: fake_syspin)
+        monkeypatch.setattr(vls, "get_indic_tiny_tts", lambda: fake_indic)
+        vls._TTS_CACHE.clear()
 
         # 1. Explicit parler_divya uses Parler GPU proxy ONLINE
         monkeypatch.setattr(
@@ -539,16 +575,26 @@ class TestTtsAutoAndParlerRouting:
             assert hdrs["x-baatcheet-tts-voice"] == "parler_divya"
             assert hdrs["x-baatcheet-tts-fallback"] == "false"
 
-            # 1b. voice="auto" for Hindi uses fast Kokoro directly (no 5s stall)
+            # 1b. voice="auto" for Hindi uses morning native indic_hi_female directly (+ cache hit on repeat!)
             st_auto, hdrs_auto, body_auto = _post_json(
                 port,
                 "/api/tts/synthesize",
                 {"text": "नमस्ते दोस्त", "voice": "auto"},
             )
             assert st_auto == 200
-            assert body_auto == b"RIFFkokoro"
-            assert hdrs_auto["x-baatcheet-tts-engine"] == "kokoro-82m-onnx-cleanroom"
-            assert hdrs_auto["x-baatcheet-tts-voice"] == "hf_alpha"
+            assert body_auto == b"RIFFindic"
+            assert hdrs_auto["x-baatcheet-tts-engine"] == "indic-parler-tiny-onnx"
+            assert hdrs_auto["x-baatcheet-tts-voice"] == "indic_hi_female"
+            assert hdrs_auto["x-baatcheet-tts-cache"] == "miss"
+
+            st_hit, hdrs_hit, body_hit = _post_json(
+                port,
+                "/api/tts/synthesize",
+                {"text": "नमस्ते दोस्त", "voice": "auto"},
+            )
+            assert st_hit == 200
+            assert body_hit == b"RIFFindic"
+            assert hdrs_hit["x-baatcheet-tts-cache"] == "hit"
 
             # 2. Pure Maithili with voice="auto" bypasses Parler proxy completely
             st_m, hdrs_m, body_m = _post_json(
@@ -585,7 +631,8 @@ class TestTtsAutoAndParlerRouting:
             assert body_male == b"RIFFkokoro"
             assert hdrs_male["x-baatcheet-tts-voice"] == "hm_omega"
             assert hdrs_male["x-baatcheet-tts-fallback"] == "true"
-            assert fake_kokoro.calls == ["hf_alpha", "hf_alpha", "hm_omega"]
+            assert fake_indic.calls == ["indic_hi_female"]
+            assert fake_kokoro.calls == ["hf_alpha", "hm_omega"]
         finally:
             server.shutdown()
             server.server_close()

@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import base64
+from collections import OrderedDict
 from datetime import datetime, timezone
+import threading
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -43,6 +45,8 @@ _HINGLISH_MARKERS = frozenset(
         "batao", "btao", "bhejo", "bhej", "bheja", "lagao", "laga", "lag", "jala", "jalao",
         "band", "chalu", "ruko", "yaar", "bhai", "didi", "behen", "mummy", "papa", "dost",
         "paise", "theek", "accha", "acha", "badhiya", "mast", "bawal", "jugaad", "samajh",
+        "padh", "padho", "parh", "parho", "sunao", "dikhao", "samjhao",
+        "dabao", "daba", "badhao", "ghatao", "saat", "aath", "nau", "chaar", "paanch",
         "khol", "kholo", "kam", "zyada", "thoda", "bahut", "mat", "aur", "toh", "woh", "yeh",
         "kitna", "kitni", "kitne", "kaun", "kab", "kahan", "wala", "wali", "wale", "abhi",
         "fir", "phir", "bilkul", "pata", "mann", "kaam", "thak", "bhookh", "neend", "baat",
@@ -69,13 +73,28 @@ def detect_language(text: str) -> dict[str, Any]:
     if has_deva:
         return {"code": "hi", "label": "Hindi (Devanagari)", "reply_hint": "hi", "confidence": 0.96}
     if hi_roman_hits >= 1 and latin_words:
-        ratio = hi_roman_hits / max(len(latin_words), 1)
-        return {
-            "code": "hi-en",
-            "label": "Hinglish (Roman)",
-            "reply_hint": "hi-en",
-            "confidence": round(min(0.95, 0.62 + ratio * 0.4), 2),
-        }
+        # Avoid English homograph "do" (e.g. "Please do that directly on your screen.") flipping
+        # a full English sentence into Hinglish.
+        non_ambig_hits = sum(
+            1 for w in latin_words
+            if w in _HINGLISH_MARKERS and w not in {"do", "ho", "de", "le", "lo", "ja", "aa", "se", "ne", "pe", "ko", "ki", "ke", "ka"}
+        )
+        if non_ambig_hits >= 1 and (hi_roman_hits >= 2 or len(latin_words) <= 4):
+            ratio = hi_roman_hits / max(len(latin_words), 1)
+            return {
+                "code": "hi-en",
+                "label": "Hinglish (Roman)",
+                "reply_hint": "hi-en",
+                "confidence": round(min(0.95, 0.62 + ratio * 0.4), 2),
+            }
+        if hi_roman_hits >= 2 and (hi_roman_hits / max(len(latin_words), 1)) >= 0.25:
+            ratio = hi_roman_hits / max(len(latin_words), 1)
+            return {
+                "code": "hi-en",
+                "label": "Hinglish (Roman)",
+                "reply_hint": "hi-en",
+                "confidence": round(min(0.95, 0.62 + ratio * 0.4), 2),
+            }
     return {"code": "en", "label": "English", "reply_hint": "en", "confidence": 0.90}
 
 
@@ -565,6 +584,7 @@ def _ollama_chat_raw(
     payload_obj: dict[str, Any] = {
         "model": "gemma3:4b",
         "stream": False,
+        "keep_alive": -1,
         "options": {"num_predict": num_predict, "temperature": temperature},
         "messages": messages,
     }
@@ -616,10 +636,19 @@ _CAMERA_READ_INTENT_RE = re.compile(
 )
 
 
-def _promote_camera_read_if_needed(action: str, user_text: str) -> str:
-    """Promote `open_camera` -> `camera_read` when the user asks to read/describe what's visible."""
-    if action == "open_camera" and _CAMERA_READ_INTENT_RE.search(user_text or ""):
-        return "camera_read"
+def _promote_camera_read_if_needed(
+    action: str,
+    user_text: str,
+    args: dict[str, Any] | None = None,
+) -> str:
+    """Promote `open_camera` (or `open_app` camera) -> `camera_read` when user asks to read/describe."""
+    if _CAMERA_READ_INTENT_RE.search(user_text or ""):
+        if action == "open_camera":
+            return "camera_read"
+        if action == "open_app":
+            app_name = str((args or {}).get("app_name") or "").strip().lower()
+            if app_name in {"camera", "कैमरा"} or re.search(r"\bcamera\b|कैमरा|कैमरे", user_text or "", re.IGNORECASE):
+                return "camera_read"
     return action
 
 
@@ -736,6 +765,16 @@ def _backfill_action_args(action: str, args: dict[str, Any], user_text: str) -> 
     elif action == "camera_read":
         if not str(out.get("question") or "").strip() and user_text.strip():
             out["question"] = user_text.strip()
+    elif action == "set_volume":
+        direction = str(out.get("direction") or "").strip().lower()
+        if direction not in {"up", "down", "mute", "set"}:
+            if re.search(r"\b(?:down|kam|low|decrease|quiet)\b|कम|घटाओ|धीम", user_text or "", re.IGNORECASE):
+                direction = "down"
+            elif re.search(r"\bmute\b|म्यूट|चुप", user_text or "", re.IGNORECASE):
+                direction = "mute"
+            else:
+                direction = "up"
+        out["direction"] = direction
     elif action == "screen_click":
         target = str(out.get("target") or out.get("label") or out.get("button") or "").strip()
         if not target:
@@ -773,6 +812,76 @@ def _backfill_action_args(action: str, args: dict[str, Any], user_text: str) -> 
         if txt:
             out["text"] = txt
     return out
+
+
+_TTS_CACHE_LOCK = threading.Lock()
+_TTS_CACHE: OrderedDict[tuple[str, str, str, float, str], dict[str, Any]] = OrderedDict()
+_TTS_CACHE_MAX = 128
+
+
+def _tts_cache_get(key: tuple[str, str, str, float, str]) -> dict[str, Any] | None:
+    with _TTS_CACHE_LOCK:
+        hit = _TTS_CACHE.get(key)
+        if hit is None:
+            return None
+        _TTS_CACHE.move_to_end(key)
+        return hit
+
+
+def _tts_cache_put(key: tuple[str, str, str, float, str], val: dict[str, Any]) -> None:
+    with _TTS_CACHE_LOCK:
+        _TTS_CACHE[key] = val
+        _TTS_CACHE.move_to_end(key)
+        while len(_TTS_CACHE) > _TTS_CACHE_MAX:
+            _TTS_CACHE.popitem(last=False)
+
+
+def _try_fast_brain_action(clean: str, eff_lang: str) -> dict[str, Any] | None:
+    """Instant (<5ms) deterministic planner for unambiguous device/screen commands."""
+    low = clean.lower().strip()
+    if not low or len(low) > 80:
+        return None
+    # Skip multi-clause / camera-read / compound requests -> let LLM plan them cleanly.
+    if re.search(r"\b(?:aur|and|batao|read|likha|dekho)\b|और|बताओ|लिखा|पढ़", clean, re.IGNORECASE):
+        return None
+
+    def _reply(en: str, hi: str, mai: str) -> str:
+        return en if eff_lang == "en" else (mai if eff_lang == "mai" else hi)
+
+    # Torch on / off
+    if re.fullmatch(r"(?:turn\s+on\s+(?:the\s+)?(?:torch|flashlight)|(?:torch|flashlight)\s+(?:on|jala|jalao|chalu(?:\s+karo)?)|(?:टॉर्च|टार्च|फ्लैशलाइट)\s*(?:ऑन|चालू|जला|जलाओ)(?:\s*(?:करो|करू|दो))?)[.!?।]*", clean, re.IGNORECASE):
+        return {"action": "torch_on", "args": {}, "reply": _reply("Turning on the torch.", "टॉर्च चालू कर रहा हूँ।", "टॉर्च चालू क' रहल छी।")}
+    if re.fullmatch(r"(?:turn\s+off\s+(?:the\s+)?(?:torch|flashlight)|(?:torch|flashlight)\s+(?:off|band(?:\s+karo)?)|(?:टॉर्च|टार्च|फ्लैशलाइट)\s*(?:ऑफ|बंद)(?:\s*(?:करो|करू|दो))?)[.!?।]*", clean, re.IGNORECASE):
+        return {"action": "torch_off", "args": {}, "reply": _reply("Turning off the torch.", "टॉर्च बंद कर रहा हूँ।", "टॉर्च बंद क' रहल छी।")}
+
+    # Open dialer / call bare
+    if re.fullmatch(r"(?:mujhe\s+call\s+karna\s+hai|call\s+section\s+(?:open|kholo)|dialer\s+(?:open|kholo)|open\s+(?:the\s+)?dialer|मुझे\s+कॉल\s+करना\s+है|डायलर\s+खोलो|i\s+want\s+to\s+make\s+a\s+call)[.!?।]*", clean, re.IGNORECASE):
+        return {"action": "call", "args": {"mode": "open_dialer"}, "reply": _reply("Opening the dialer — tell me the number or name.", "डायलर खोल रहा हूँ, नंबर या नाम बोलिए।", "डायलर खोलि रहल छी, नंबर वा नाम कहू।")}
+
+    # Volume up / down / mute
+    if re.fullmatch(r"(?:volume\s+(?:up|badhao|increase)|awaaz\s+badhao|(?:आवाज़|आवाज|वॉल्यूम)\s*(?:बढ़ाओ|बढ़ाउ|बढाऊ))[.!?।]*", clean, re.IGNORECASE):
+        return {"action": "set_volume", "args": {"direction": "up"}, "reply": _reply("Turning volume up.", "आवाज़ बढ़ा रहा हूँ।", "आवाज बढ़ा रहल छी।")}
+    if re.fullmatch(r"(?:volume\s+(?:down|kam(?:\s+karo)?|decrease)|awaaz\s+kam(?:\s+karo)?|(?:आवाज़|आवाज|वॉल्यूम)\s*कम(?:\s*(?:करो|करू|दो))?)[.!?।]*", clean, re.IGNORECASE):
+        return {"action": "set_volume", "args": {"direction": "down"}, "reply": _reply("Lowering volume.", "आवाज़ कम कर रहा हूँ।", "आवाज कम क' रहल छी।")}
+
+    # Simple open_app ("youtube kholo", "open Instagram", "इंस्टाग्राम खोलो")
+    m_open = re.fullmatch(r"(?:open|launch)\s+([A-Za-z0-9 ]{2,24})[.!?।]*|([A-Za-z0-9\u0900-\u097f]{2,24})\s+(?:kholo|khol\s+do|ओपन\s+करो|खोलो)[.!?।]*", clean, re.IGNORECASE)
+    if m_open:
+        app = (m_open.group(1) or m_open.group(2) or "").strip()
+        if app and app.lower() not in {"camera", "settings", "dialer"}:
+            return {"action": "open_app", "args": {"app_name": app}, "reply": _reply(f"Opening {app}.", f"{app} खोल रहा हूँ।", f"{app} खोलि रहल छी।")}
+
+    # Screen scroll / nav (defense-in-depth, zero safety risk)
+    if re.fullmatch(r"(?:scroll\s+down|neeche\s+scroll(?:\s+karo)?|thoda\s+neeche\s+(?:jaao|jao)|(?:नीचे|नीचाँ|नीचा)\s*स्क्रॉल(?:\s*(?:करो|करू))?)[.!?।]*", clean, re.IGNORECASE):
+        return {"action": "screen_scroll", "args": {"direction": "down"}, "reply": _reply("Scrolling down.", "नीचे स्क्रॉल कर रहा हूँ।", "नीचाँ स्क्रॉल क' रहल छी।")}
+    if re.fullmatch(r"(?:scroll\s+up|upar\s+scroll(?:\s+karo)?|thoda\s+upar\s+(?:jaao|jao)|ऊपर\s*स्क्रॉल(?:\s*करो)?)[.!?।]*", clean, re.IGNORECASE):
+        return {"action": "screen_scroll", "args": {"direction": "up"}, "reply": _reply("Scrolling up.", "ऊपर स्क्रॉल कर रहा हूँ।", "ऊपर स्क्रॉल क' रहल छी।")}
+    if re.fullmatch(r"(?:go\s+back|back|peeche\s+(?:jao|chalo)|पीछे\s*(?:जाओ|चलो))[.!?।]*", clean, re.IGNORECASE):
+        return {"action": "screen_nav", "args": {"kind": "back"}, "reply": _reply("Going back.", "पीछे जा रहा हूँ।", "पाछाँ जा रहल छी।")}
+    if re.fullmatch(r"(?:go\s+home|home\s+screen|होम\s*स्क्रीन)[.!?।]*", clean, re.IGNORECASE):
+        return {"action": "screen_nav", "args": {"kind": "home"}, "reply": _reply("Going home.", "होम स्क्रीन पर जा रहा हूँ।", "होम स्क्रीन पर जा रहल छी।")}
+
+    return None
 
 
 def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
@@ -832,6 +941,18 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
             "lang": eff_lang,
             "backend_connected": True,
             "backend": "negation_guard",
+            "latency_s": round(time.perf_counter() - t0, 4),
+        }
+
+    # 2c. Ultra-fast (<5ms) pre-LLM fast path for unambiguous device/screen commands
+    fast_hit = _try_fast_brain_action(clean, eff_lang)
+    if fast_hit is not None:
+        return {
+            **fast_hit,
+            "lang": eff_lang,
+            "backend_connected": True,
+            "backend": "fast_path",
+            "json_parsed": True,
             "latency_s": round(time.perf_counter() - t0, 4),
         }
 
@@ -895,14 +1016,14 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
     try:
         data = _ollama_chat_raw(
             messages,
-            num_predict=180,
+            num_predict=110,
             temperature=0.15,
             timeout=35,
             format_json=True,
         )
         raw_content = str((data.get("message") or {}).get("content") or "").strip()
         parsed = _parse_brain_json(raw_content)
-        action = _promote_camera_read_if_needed(parsed["action"], clean)
+        action = _promote_camera_read_if_needed(parsed["action"], clean, parsed["args"])
         filled_args = _backfill_action_args(action, parsed["args"], clean)
         # Extra defense-in-depth: never let LLM emit a screen action targeting blocked labels.
         if action in {"screen_click", "screen_type"}:
@@ -1159,9 +1280,21 @@ def resolve_tts_plan(text: str, voice: str, lang: str | None = None) -> dict[str
                 "fallback_engine": "syspin_maithili",
                 "fallback_voice": "syspin_mai_female",
             }
-        # Default "auto" uses fast, crisp, low-latency (<0.8s) local Kokoro-82M for EN/HI/Hinglish
-        # (matching the fast, clear morning baseline!). Studio Indic-Parler-TTS (4-6s) is used
-        # explicitly when the user selects a `parler_*` voice.
+        # Restore exact morning (09857c9) winning per-language routing:
+        #  - MAI -> native SYSPIN 30hr Maithili VITS
+        #  - HI & HI-EN -> native Indian Indic-Tiny (`indic_hi_female`, 1.19s, exact morning voice!)
+        #  - EN -> fast crisp Kokoro-82M (`hf_alpha`, 0.77s)
+        # Studio Indic-Parler-TTS (RTX 3050 :8790) stays explicit opt-in via `parler_*`.
+        if eff_lang in {"hi", "hi-en"} and get_indic_tiny_tts().is_available():
+            return {
+                "effective_lang": eff_lang,
+                "try_parler": False,
+                "parler_voice": None,
+                "primary_engine": "indic_tiny",
+                "primary_voice": "indic_hi_female",
+                "fallback_engine": "indic_tiny",
+                "fallback_voice": "indic_hi_female",
+            }
         return {
             "effective_lang": eff_lang,
             "try_parler": False,
@@ -1467,16 +1600,36 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
             plan = resolve_tts_plan(clean, voice, lang=lang)
             eff_lang = str(plan["effective_lang"])
             used_fallback = False
+            # Always run T1 pronunciation normalizer (fixes ₹1,25,000, 10:30, Dr., OTP, UPI!)
+            norm_text = normalize_for_tts(clean).normalized_text or clean
 
             if plan["try_parler"] and plan["parler_voice"]:
+                pkey = (norm_text, "parler_gpu_proxy", str(plan["parler_voice"]), round(speed, 2), eff_lang)
+                cached_p = _tts_cache_get(pkey)
+                if cached_p is not None:
+                    self._send_bytes(
+                        cached_p["wav_bytes"],
+                        "audio/wav",
+                        extra_headers={
+                            "X-Baatcheet-TTS-Engine": str(cached_p["engine"]),
+                            "X-Baatcheet-TTS-Voice": str(cached_p["voice"]),
+                            "X-Baatcheet-TTS-Duration": str(cached_p["duration_sec"]),
+                            "X-Baatcheet-TTS-Lang": eff_lang,
+                            "X-Baatcheet-TTS-Fallback": "false",
+                            "X-Baatcheet-TTS-Cache": "hit",
+                            "X-Baatcheet-Normalized-Text": urllib.parse.quote(norm_text),
+                        },
+                    )
+                    return
                 proxy_res = _try_parler_gpu_proxy(
-                    clean,
+                    norm_text,
                     str(plan["parler_voice"]),
                     speed,
                     eff_lang,
                     timeout=12.0,
                 )
                 if proxy_res is not None:
+                    _tts_cache_put(pkey, proxy_res)
                     self._send_bytes(
                         proxy_res["wav_bytes"],
                         "audio/wav",
@@ -1486,6 +1639,7 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                             "X-Baatcheet-TTS-Duration": str(proxy_res["duration_sec"]),
                             "X-Baatcheet-TTS-Lang": eff_lang,
                             "X-Baatcheet-TTS-Fallback": "false",
+                            "X-Baatcheet-TTS-Cache": "miss",
                             "X-Baatcheet-Normalized-Text": urllib.parse.quote(str(proxy_res["normalized_text"])),
                         },
                     )
@@ -1494,6 +1648,23 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
 
             target_engine = str(plan["fallback_engine"])
             target_voice = str(plan["fallback_voice"])
+            cache_key = (norm_text, target_engine, target_voice, round(speed, 2), eff_lang)
+            cached = _tts_cache_get(cache_key)
+            if cached is not None:
+                self._send_bytes(
+                    cached["wav_bytes"],
+                    "audio/wav",
+                    extra_headers={
+                        "X-Baatcheet-TTS-Engine": str(cached["engine"]),
+                        "X-Baatcheet-TTS-Voice": str(cached["voice"]),
+                        "X-Baatcheet-TTS-Duration": str(cached["duration_sec"]),
+                        "X-Baatcheet-TTS-Lang": eff_lang,
+                        "X-Baatcheet-TTS-Fallback": "true" if used_fallback else "false",
+                        "X-Baatcheet-TTS-Cache": "hit",
+                        "X-Baatcheet-Normalized-Text": urllib.parse.quote(str(cached["normalized_text"])),
+                    },
+                )
+                return
 
             if target_engine == "syspin_maithili":
                 syspin_tts = get_syspin_maithili_tts()
@@ -1504,7 +1675,8 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                 if target_voice not in avail_syspin:
                     target_voice = "syspin_mai_female" if "syspin_mai_female" in avail_syspin else avail_syspin[0]
                 try:
-                    res = syspin_tts.synthesize_wav(clean, voice=target_voice)
+                    res = syspin_tts.synthesize_wav(norm_text, voice=target_voice)
+                    res["normalized_text"] = norm_text
                 except Exception as exc:
                     self._send_json({"error": f"SYSPIN Maithili TTS failed: {exc}"}, 500)
                     return
@@ -1528,6 +1700,7 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                 except Exception as exc:
                     self._send_json({"error": f"Neural TTS failed: {exc}"}, 500)
                     return
+            _tts_cache_put(cache_key, res)
             self._send_bytes(
                 res["wav_bytes"],
                 "audio/wav",
@@ -1537,6 +1710,7 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                     "X-Baatcheet-TTS-Duration": str(res["duration_sec"]),
                     "X-Baatcheet-TTS-Lang": eff_lang,
                     "X-Baatcheet-TTS-Fallback": "true" if used_fallback else "false",
+                    "X-Baatcheet-TTS-Cache": "miss",
                     "X-Baatcheet-Normalized-Text": urllib.parse.quote(str(res["normalized_text"])),
                 },
             )

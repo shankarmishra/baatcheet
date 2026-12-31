@@ -1,5 +1,7 @@
 # Baatcheet (`"Hey Mitter"`) — Private Voice-to-Task AI Ecosystem
 
+> **📬 Two-Way Inbox (Write instructions or ask questions anytime from phone!):** [`INBOX.md`](INBOX.md)  
+> **📊 Live Status:** [`STATUS_LIVE.md`](STATUS_LIVE.md)  
 > **100% Private Ownership (`m9_public_release: false`)**  
 > **Languages:** Hindi · Hinglish (Code-Mixed) · Indian English · **Maithili (`mai`)**  
 > **Budget:** ₹0 (free local CPU + free Kaggle `GPU T4 ×2`)  

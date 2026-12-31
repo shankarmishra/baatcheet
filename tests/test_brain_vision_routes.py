@@ -474,12 +474,16 @@ class TestTtsAutoAndParlerRouting:
             assert pm_mai["fallback_engine"] == "syspin_maithili"
             assert pm_mai["fallback_voice"] == "syspin_mai_male"
 
-        # Female parler voices -> fallback hf_alpha
+        # Female parler voices on Hindi -> fallback indic_hi_female (never Kokoro hf_alpha!)
         for v in ("parler_divya", "parler_ananya"):
             pf = vls.resolve_tts_plan("नमस्ते", v)
             assert pf["try_parler"] is True
             assert pf["parler_voice"] == v
-            assert pf["fallback_voice"] == "hf_alpha"
+            if vls.get_indic_tiny_tts().is_available():
+                assert pf["fallback_engine"] == "indic_tiny"
+                assert pf["fallback_voice"] == "indic_hi_female"
+            else:
+                assert pf["fallback_voice"] == "hf_alpha"
 
     def test_synthesize_endpoint_proxy_and_graceful_fallback(self, monkeypatch: pytest.MonkeyPatch) -> None:
         class _FakeKokoro:

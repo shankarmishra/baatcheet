@@ -1,0 +1,95 @@
+{
+  "schema": "baatcheet.tts_roundtrip_accuracy.v1",
+  "generated_at": "2026-12-31T14:09:12.568645+00:00",
+  "scorer": "IndicConformer-HI/Mai 120M int8 ONNX",
+  "results": [
+    {
+      "voice": "indic_hi_female",
+      "engine": "indic-tiny-tts-hi-onnx",
+      "lang": "hi",
+      "tts_s": 0.626,
+      "duration_s": "5.013",
+      "word_acc_pct": 92.3,
+      "input_text": "आज का दिन बहुत अच्छा है दोस्त, उम्मीद है आपका भी बढ़िया जाएगा।",
+      "normalized_text": "आज का दिन बहुत अच्छा है दोस्त, उम्मीद है आपका भी बढ़िया जाएगा।",
+      "stt_heard": "आज का दिन बहुत अच्छा है दोस्त उम्मीद है आपका भी बढ़िया जायगा"
+    },
+    {
+      "voice": "indic_hi_female",
+      "engine": "indic-tiny-tts-hi-onnx",
+      "lang": "hi",
+      "tts_s": 0.226,
+      "duration_s": "6.389",
+      "word_acc_pct": 93.3,
+      "input_text": "₹1,25,000 का पेमेंट कल 10:30 बजे Dr. Sharma को भेजा।",
+      "normalized_text": "एक लाख पच्चीस हज़ार रुपये का पेमेंट कल साढ़े दस बजे डॉक्टर शर्मा को भेजा।",
+      "stt_heard": "एक लाख पच्चीस हज़ार रूपए का पेमेंट कल साढ़े दस बजे डॉक्टर शर्मा को भेजा"
+    },
+    {
+      "voice": "indic_hi_male",
+      "engine": "indic-tiny-tts-hi-onnx",
+      "lang": "hi",
+      "tts_s": 0.184,
+      "duration_s": "4.789",
+      "word_acc_pct": 100.0,
+      "input_text": "आज का दिन बहुत अच्छा है दोस्त, उम्मीद है आपका भी बढ़िया जाएगा।",
+      "normalized_text": "आज का दिन बहुत अच्छा है दोस्त, उम्मीद है आपका भी बढ़िया जाएगा।",
+      "stt_heard": "आज का दिन बहुत अच्छा है दोस्त उम्मीद है आपका भी बढ़िया जाएगा"
+    },
+    {
+      "voice": "indic_hi_male",
+      "engine": "indic-tiny-tts-hi-onnx",
+      "lang": "hi",
+      "tts_s": 0.213,
+      "duration_s": "5.856",
+      "word_acc_pct": 100.0,
+      "input_text": "₹1,25,000 का पेमेंट कल 10:30 बजे Dr. Sharma को भेजा।",
+      "normalized_text": "एक लाख पच्चीस हज़ार रुपये का पेमेंट कल साढ़े दस बजे डॉक्टर शर्मा को भेजा।",
+      "stt_heard": "एक लाख पच्चीस हज़ार रुपये का पेमेंट कल साढ़े दस बजे डॉक्टर शर्मा को भेजा"
+    },
+    {
+      "voice": "hf_alpha",
+      "engine": "kokoro-82m-onnx-cleanroom",
+      "lang": "hi",
+      "tts_s": 2.483,
+      "duration_s": "5.775",
+      "word_acc_pct": 84.6,
+      "input_text": "आज का दिन बहुत अच्छा है दोस्त, उम्मीद है आपका भी बढ़िया जाएगा।",
+      "normalized_text": "आज का दिन बहुत अच्छा है दोस्त, उम्मीद है आपका भी बढ़िया जाएगा।",
+      "stt_heard": "आज का दिन बहुत अच्छा है दोस्त उम्मीद है आपका भी बहिया जायगा"
+    },
+    {
+      "voice": "hf_alpha",
+      "engine": "kokoro-82m-onnx-cleanroom",
+      "lang": "hi",
+      "tts_s": 1.939,
+      "duration_s": "6.85",
+      "word_acc_pct": 80.0,
+      "input_text": "₹1,25,000 का पेमेंट कल 10:30 बजे Dr. Sharma को भेजा।",
+      "normalized_text": "एक लाख पच्चीस हज़ार रुपये का पेमेंट कल साढ़े दस बजे डॉक्टर शर्मा को भेजा।",
+      "stt_heard": "एक लाख पच्चीस हज़ार रुपये का पेमेंटकल साहे दस बजे डॉक्टर शर्मा को भेजा"
+    },
+    {
+      "voice": "syspin_mai_female",
+      "engine": "syspin-maithili-30hr-vits",
+      "lang": "mai",
+      "tts_s": 3.815,
+      "duration_s": "4.454",
+      "word_acc_pct": 75.0,
+      "input_text": "अहाँ केना छी? हम बहुत नीक छी, मिथिला में सब कुशल अछि।",
+      "normalized_text": "अहाँ केना छी? हम बहुत नीक छी, मिथिला में सब कुशल अछि।",
+      "stt_heard": "अहाँ केना छी हम बहुत नीक छी मिथिलामे सभ कुशल अछि"
+    },
+    {
+      "voice": "syspin_mai_male",
+      "engine": "syspin-maithili-30hr-vits",
+      "lang": "mai",
+      "tts_s": 2.462,
+      "duration_s": "4.768",
+      "word_acc_pct": 75.0,
+      "input_text": "अहाँ केना छी? हम बहुत नीक छी, मिथिला में सब कुशल अछि।",
+      "normalized_text": "अहाँ केना छी? हम बहुत नीक छी, मिथिला में सब कुशल अछि।",
+      "stt_heard": "अहाँ केना छी हम बहुत नीक छी मिथिलामे सभ कुशल अछि"
+    }
+  ]
+}

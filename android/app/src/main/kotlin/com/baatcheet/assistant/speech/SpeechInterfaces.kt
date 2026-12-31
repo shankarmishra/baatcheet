@@ -75,7 +75,8 @@ class AndroidTextToSpeechEngine(
     context: Context,
     private val neuralTtsUrlProvider: (() -> String?)? = null,
     private val neuralVoiceProvider: (() -> String)? = null,
-    private val onSpeakingChanged: ((Boolean) -> Unit)? = null
+    private val onSpeakingChanged: ((Boolean) -> Unit)? = null,
+    private val onTtsMeta: ((voice: String, lang: String, normalizedText: String) -> Unit)? = null
 ) : TtsEngine {
     companion object {
         private val DEVA_RANGE = '\u0900'..'\u097F'
@@ -239,12 +240,18 @@ class AndroidTextToSpeechEngine(
                         continue
                     }
                     val eng = conn.getHeaderField("X-Baatcheet-TTS-Engine") ?: "unknown"
+                    val vName = conn.getHeaderField("X-Baatcheet-TTS-Voice") ?: voice
                     val lng = conn.getHeaderField("X-Baatcheet-TTS-Lang") ?: "auto"
                     val fb = conn.getHeaderField("X-Baatcheet-TTS-Fallback") ?: "false"
+                    val rawNorm = conn.getHeaderField("X-Baatcheet-Normalized-Text").orEmpty()
+                    val normDecoded = if (rawNorm.isNotEmpty()) {
+                        runCatching { java.net.URLDecoder.decode(rawNorm, "UTF-8") }.getOrDefault(text)
+                    } else text
                     val bytes = conn.inputStream.use { it.readBytes() }
-                    Log.i("BaatcheetTTS", "neural_hdr url=$cand engine=$eng lang=$lng fallback=$fb bytes=${bytes.size}")
+                    Log.i("BaatcheetTTS", "neural_hdr url=$cand engine=$eng voice=$vName lang=$lng fallback=$fb bytes=${bytes.size}")
                     if (bytes.size > 44 && bytes[0] == 'R'.code.toByte() && bytes[1] == 'I'.code.toByte()) {
                         com.baatcheet.assistant.lab.VoiceLabClient.activeBaseUrl = cand
+                        onTtsMeta?.invoke(vName, lng, normDecoded)
                         return bytes
                     }
                 } finally {

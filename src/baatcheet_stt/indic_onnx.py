@@ -132,6 +132,10 @@ class IndicConformerOnnxSTT:
             )
         dt = time.perf_counter() - t0
         full_text = " ".join(parts)
+        if self.lang == "mai" and full_text:
+            from .mai_postprocess import normalize_maithili_ctc
+
+            full_text = normalize_maithili_ctc(full_text)
         return {
             "text": full_text,
             "audio_seconds": audio_s,

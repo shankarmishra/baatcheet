@@ -1309,6 +1309,9 @@ def resolve_tts_plan(text: str, voice: str, lang: str | None = None) -> dict[str
         if eff_lang == "mai":
             fb_engine = "syspin_maithili"
             fb_voice = "syspin_mai_male" if is_male else "syspin_mai_female"
+        elif eff_lang in {"hi", "hi-en"} and get_indic_tiny_tts().is_available():
+            fb_engine = "indic_tiny"
+            fb_voice = "indic_hi_male" if is_male else "indic_hi_female"
         else:
             fb_engine = "kokoro_onnx"
             fb_voice = "hm_omega" if is_male else "hf_alpha"
@@ -1626,7 +1629,7 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                     str(plan["parler_voice"]),
                     speed,
                     eff_lang,
-                    timeout=12.0,
+                    timeout=20.0,
                 )
                 if proxy_res is not None:
                     _tts_cache_put(pkey, proxy_res)

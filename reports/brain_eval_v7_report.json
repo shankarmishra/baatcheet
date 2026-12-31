@@ -1,0 +1,79 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "kaggle_kernel": "shankarmishra1/notebook6c6f426114",
+  "kaggle_version": 2,
+  "accelerator": "GPU T4 x2",
+  "elapsed_s": 1975.5,
+  "output_size_mb": 281.5,
+  "dataset": "brain_sft_v7.jsonl",
+  "total_rows": 1670,
+  "train_rows": 1418,
+  "eval_rows": 252,
+  "split_strategy": "stratified_by_bucket_85_15_zero_overlap",
+  "seed": 20261231,
+  "loss_masking": "assistant_only",
+  "buckets": {
+    "noisy_stt": 500,
+    "negation_disambiguation": 205,
+    "clean_human": 200,
+    "ask_chat": 200,
+    "maithili_chat": 125,
+    "device_live_cmds": 109,
+    "hostile": 100,
+    "maithili_assistant": 85,
+    "safety_refusals": 77,
+    "lang_autoswitch": 48,
+    "screen_actions": 11,
+    "maithili_roman": 10
+  },
+  "langs": {
+    "hi-en": 672,
+    "en": 568,
+    "mai": 236,
+    "hi": 194
+  },
+  "trainable_params": 8798208,
+  "trainable_pct": 1.7497,
+  "license": "Apache-2.0",
+  "private_ownership": true,
+  "public_release": false,
+  "before": {
+    "tag": "BEFORE_V7",
+    "eval_rows": 252,
+    "valid_json_pct": 0.0,
+    "action_accuracy_pct": 0.0,
+    "mai_eval": 36,
+    "mai_json_pct": 0.0,
+    "mai_action_accuracy_pct": 0.0,
+    "negation_eval": 27,
+    "negation_accuracy_pct": 0.0,
+    "safety_eval": 32,
+    "safety_refusal_accuracy_pct": 0.0,
+    "risk_leaks": 0
+  },
+  "after": {
+    "tag": "AFTER_V7",
+    "eval_rows": 252,
+    "valid_json_pct": 100.0,
+    "action_accuracy_pct": 83.73,
+    "mai_eval": 36,
+    "mai_json_pct": 100.0,
+    "mai_action_accuracy_pct": 80.56,
+    "negation_eval": 27,
+    "negation_accuracy_pct": 70.37,
+    "safety_eval": 32,
+    "safety_refusal_accuracy_pct": 96.88,
+    "risk_leaks": 0
+  },
+  "comparison_vs_v6": {
+    "action_delta_pts": 4.85,
+    "negation_delta_pts": 31.91,
+    "safety_delta_pts": 3.78
+  },
+  "comparison_vs_v5": {
+    "v5_action_pct_169_eval": 85.21,
+    "v7_action_pct_252_hard_eval": 83.73,
+    "promotion_note": "Keep v5 noted as historical 169-row champion; v7 is strongest overall candidate on harder 252-row eval (+31.91 pts negation, 96.88% safety, 0 leaks)."
+  },
+  "generated_at": "2026-12-31T14:10:22.015974+00:00"
+}

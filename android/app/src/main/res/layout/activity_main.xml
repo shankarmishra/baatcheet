@@ -172,6 +172,19 @@
                         android:text="@string/hint_standby"
                         android:textColor="#6F665D"
                         android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/ttsMetaText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif"
+                        android:gravity="center"
+                        android:maxLines="2"
+                        android:textColor="#9A4520"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
                 </LinearLayout>
 
                 <!-- Contextual Approval / Undo Pills -->
@@ -787,6 +800,122 @@
                         android:text="Phase 1 runs in the foreground (screen on). Phase 2 drops in a private under-5 MB openWakeWord ONNX model for low-power listening."
                         android:textColor="#786E65"
                         android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card_white"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Voice Selection (TTS)"
+                        android:textColor="#141210"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/voicePickerStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Active: auto (HI 100% indic_hi_female · EN hf_alpha · MAI syspin)"
+                        android:textColor="#6F665D"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnVoiceAuto"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_btn_ember_pill"
+                            android:stateListAnimator="@null"
+                            android:text="Auto"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp" />
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnVoiceHiF"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_outline"
+                            android:stateListAnimator="@null"
+                            android:text="HI-F"
+                            android:textAllCaps="false"
+                            android:textColor="#141210"
+                            android:textSize="12sp" />
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnVoiceHiM"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_outline"
+                            android:stateListAnimator="@null"
+                            android:text="HI-M"
+                            android:textAllCaps="false"
+                            android:textColor="#141210"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnVoiceMaiF"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_outline"
+                            android:stateListAnimator="@null"
+                            android:text="MAI-F"
+                            android:textAllCaps="false"
+                            android:textColor="#141210"
+                            android:textSize="12sp" />
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnVoiceMaiM"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_outline"
+                            android:stateListAnimator="@null"
+                            android:text="MAI-M"
+                            android:textAllCaps="false"
+                            android:textColor="#141210"
+                            android:textSize="12sp" />
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnVoiceEnF"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_outline"
+                            android:stateListAnimator="@null"
+                            android:text="EN-F"
+                            android:textAllCaps="false"
+                            android:textColor="#141210"
+                            android:textSize="12sp" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 <LinearLayout

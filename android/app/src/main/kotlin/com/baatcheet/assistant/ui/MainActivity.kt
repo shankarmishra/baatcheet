@@ -81,6 +81,7 @@ class MainActivity : AppCompatActivity() {
         const val EXTRA_FROM_ASSIST_GESTURE = "extra_from_assist_gesture"
         private const val PREFS_NAME = "baatcheet_v3_prefs"
         private const val PREF_LAB_URL = "pref_lab_url_v2"
+        private const val PREF_SELECTED_VOICE = "pref_selected_voice_v1"
         private const val PREF_WAKE_MODE = "pref_wake_mode_v3"
         private const val KEY_MIC_REQUESTED = "key_mic_requested"
         private const val KEY_USER_PAUSED = "key_user_paused"
@@ -220,6 +221,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var messageContainer: LinearLayout
     private lateinit var resultHeadlineText: TextView
     private lateinit var transcriptSubText: TextView
+    private lateinit var ttsMetaText: TextView
     private lateinit var approvalRow: LinearLayout
     private lateinit var approveButton: Button
     private lateinit var cancelButton: Button
@@ -246,6 +248,13 @@ class MainActivity : AppCompatActivity() {
     private lateinit var chatSendButton: ImageButton
 
     private lateinit var wakeModeSwitch: SwitchCompat
+    private lateinit var voicePickerStatus: TextView
+    private lateinit var btnVoiceAuto: Button
+    private lateinit var btnVoiceHiF: Button
+    private lateinit var btnVoiceHiM: Button
+    private lateinit var btnVoiceMaiF: Button
+    private lateinit var btnVoiceMaiM: Button
+    private lateinit var btnVoiceEnF: Button
     private lateinit var setupChecklistStatus: TextView
     private lateinit var btnEnableAccessibility: Button
     private lateinit var btnEnableOverlay: Button
@@ -267,6 +276,7 @@ class MainActivity : AppCompatActivity() {
     private var currentRms = 0f
     private var lastNormalizedText = ""
     private var labBaseUrl = VoiceLabClient.DEFAULT_BASE_URL
+    private var selectedVoice = DEFAULT_NEURAL_VOICE
     private var pendingCameraQuestion = "What is written here? Answer concisely."
 
     private var breathingAnimator: ObjectAnimator? = null
@@ -387,6 +397,8 @@ class MainActivity : AppCompatActivity() {
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         labBaseUrl = prefs.getString(PREF_LAB_URL, VoiceLabClient.DEFAULT_BASE_URL)
             ?: VoiceLabClient.DEFAULT_BASE_URL
+        selectedVoice = prefs.getString(PREF_SELECTED_VOICE, DEFAULT_NEURAL_VOICE)
+            ?: DEFAULT_NEURAL_VOICE
         // Continuous hands-free mode ON by default after first activation (zero repeated button clicks!).
         wakeModeEnabled = prefs.getBoolean(PREF_WAKE_MODE, true)
         micPermissionRequested = savedInstanceState?.getBoolean(KEY_MIC_REQUESTED, false) ?: false
@@ -447,6 +459,7 @@ class MainActivity : AppCompatActivity() {
         messageContainer = findViewById(R.id.messageContainer)
         resultHeadlineText = findViewById(R.id.resultHeadlineText)
         transcriptSubText = findViewById(R.id.transcriptSubText)
+        ttsMetaText = findViewById(R.id.ttsMetaText)
         approvalRow = findViewById(R.id.approvalRow)
         approveButton = findViewById(R.id.approveButton)
         cancelButton = findViewById(R.id.cancelButton)
@@ -473,6 +486,13 @@ class MainActivity : AppCompatActivity() {
         chatSendButton = findViewById(R.id.chatSendButton)
 
         wakeModeSwitch = findViewById(R.id.wakeModeSwitch)
+        voicePickerStatus = findViewById(R.id.voicePickerStatus)
+        btnVoiceAuto = findViewById(R.id.btnVoiceAuto)
+        btnVoiceHiF = findViewById(R.id.btnVoiceHiF)
+        btnVoiceHiM = findViewById(R.id.btnVoiceHiM)
+        btnVoiceMaiF = findViewById(R.id.btnVoiceMaiF)
+        btnVoiceMaiM = findViewById(R.id.btnVoiceMaiM)
+        btnVoiceEnF = findViewById(R.id.btnVoiceEnF)
         setupChecklistStatus = findViewById(R.id.setupChecklistStatus)
         btnEnableAccessibility = findViewById(R.id.btnEnableAccessibility)
         btnEnableOverlay = findViewById(R.id.btnEnableOverlay)
@@ -486,11 +506,20 @@ class MainActivity : AppCompatActivity() {
         ttsEngine = AndroidTextToSpeechEngine(
             context = this,
             neuralTtsUrlProvider = { labBaseUrl },
-            neuralVoiceProvider = { DEFAULT_NEURAL_VOICE },
+            neuralVoiceProvider = { selectedVoice },
             onSpeakingChanged = { speaking ->
                 runOnUiThread {
                     if (!isFinishing && !isDestroyed) {
                         handleTtsSpeakingChanged(speaking)
+                    }
+                }
+            },
+            onTtsMeta = { vName, lng, normText ->
+                runOnUiThread {
+                    if (!isFinishing && !isDestroyed && ::ttsMetaText.isInitialized) {
+                        val preview = normText.take(64)
+                        ttsMetaText.text = "Voice: $vName ($lng) · $preview"
+                        ttsMetaText.visibility = View.VISIBLE
                     }
                 }
             }
@@ -687,6 +716,33 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        val voiceButtons = listOf(
+            btnVoiceAuto to "auto",
+            btnVoiceHiF to "indic_hi_female",
+            btnVoiceHiM to "indic_hi_male",
+            btnVoiceMaiF to "syspin_mai_female",
+            btnVoiceMaiM to "syspin_mai_male",
+            btnVoiceEnF to "hf_alpha"
+        )
+        for ((btn, vCode) in voiceButtons) {
+            btn.setOnClickListener {
+                selectedVoice = vCode
+                getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString(PREF_SELECTED_VOICE, vCode)
+                    .apply()
+                updateVoicePickerUi()
+                controller.speakSafely(
+                    when (vCode) {
+                        "syspin_mai_female", "syspin_mai_male" -> "अहाँ केना छी? ई मैथिली आवाज अछि।"
+                        "hf_alpha" -> "This is your English voice."
+                        else -> "नमस्ते दोस्त, यह आपकी चुनी हुई हिंदी आवाज़ है।"
+                    }
+                )
+            }
+        }
+        updateVoicePickerUi()
+
         saveLabUrlButton.setOnClickListener {
             val url = labUrlInput.text?.toString()?.trim().orEmpty().trimEnd('/')
             if (url.isNotEmpty()) {
@@ -707,7 +763,10 @@ class MainActivity : AppCompatActivity() {
         labView.visibility = if (tab == Tab.LAB) View.VISIBLE else View.GONE
         chatView.visibility = if (tab == Tab.CHAT) View.VISIBLE else View.GONE
         settingsView.visibility = if (tab == Tab.SETTINGS) View.VISIBLE else View.GONE
-        if (tab == Tab.SETTINGS) updateSetupChecklist()
+        if (tab == Tab.SETTINGS) {
+            updateSetupChecklist()
+            updateVoicePickerUi()
+        }
 
         val activeColor = Color.parseColor("#FF8A5B")
         val inactiveColor = Color.parseColor("#9B928A")
@@ -1135,6 +1194,31 @@ class MainActivity : AppCompatActivity() {
     private fun stopWakeForegroundService() {
         runCatching {
             startService(WakeWordForegroundService.createStopIntent(this))
+        }
+    }
+
+    private fun updateVoicePickerUi() {
+        if (!::voicePickerStatus.isInitialized) return
+        voicePickerStatus.text = when (selectedVoice) {
+            "indic_hi_female" -> "Active: indic_hi_female (92–93% WordAcc · 0.23s)"
+            "indic_hi_male" -> "Active: indic_hi_male (100% WordAcc · 0.18s!)"
+            "syspin_mai_female" -> "Active: syspin_mai_female (SYSPIN 30hr MAI)"
+            "syspin_mai_male" -> "Active: syspin_mai_male (SYSPIN 30hr MAI)"
+            "hf_alpha" -> "Active: hf_alpha (Kokoro EN)"
+            else -> "Active: auto (HI indic_hi_female · EN hf_alpha · MAI syspin)"
+        }
+        val mapping = listOf(
+            btnVoiceAuto to "auto",
+            btnVoiceHiF to "indic_hi_female",
+            btnVoiceHiM to "indic_hi_male",
+            btnVoiceMaiF to "syspin_mai_female",
+            btnVoiceMaiM to "syspin_mai_male",
+            btnVoiceEnF to "hf_alpha"
+        )
+        for ((btn, vCode) in mapping) {
+            val active = selectedVoice == vCode
+            btn.setBackgroundResource(if (active) R.drawable.bg_btn_ember_pill else R.drawable.bg_pill_outline)
+            btn.setTextColor(if (active) Color.WHITE else Color.parseColor("#141210"))
         }
     }
 

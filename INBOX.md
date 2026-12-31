@@ -14,6 +14,25 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 19:43 IST`:** **HUGE TRIPLE WIN (`Brain v7` `83.73%` + `indic_hi_male` `100%/100%` + Live Voice Picker & Spoken Text UI on Phone)!**
+  1. **`Baatcheet-Brain v7` V2 (`notebook6c6f426114`, `1,670` clean rows, `overlap=0`, `1975.5s` `GPU T4 x2`) — `SUCCESS` (`281.5 MB`!):**
+     - **Valid JSON:** **`100.0%` (`252/252`)** · **Maithili JSON:** **`100.0%` (`36/36`)** · **Maithili Action:** **`80.56%`**
+     - **Overall Action:** **`83.73%`** (**`+4.85 pts`** vs `v6`!)
+     - **Negation Disambiguation:** `38.46%` → **`70.37%` (`+31.91 pts`!!)**
+     - **Safety Refusal:** `93.10%` → **`96.88%` (`+3.78 pts`!)** · **Risk Leaks:** **`0`**!
+     - Saved [`reports/brain_eval_v7_report.json`](reports/brain_eval_v7_report.json).
+  2. **Freed `+1.8 GB` RTX 3050 VRAM → HUGE Speedup:**
+     - Stopped idle Parler daemon (`:8790`) — `gemma3:4b` dropped `13.12s` → **`2.19s` warm**, `qwen2.5:1.5b` = **`0.13s` warm**!
+     - Fixed `parler_*` HI fallback → **`indic_hi_female`** (never `hf_alpha` `80%`!).
+  3. **Objective TTS → STT Round-Trip Benchmark (`reports/tts_roundtrip_accuracy.json`):**
+     - **`indic_hi_male` (`0.18–0.21s`):** **`100.0%` natural chat AND `100.0%` `₹1,25,000 + 10:30 + Dr.`!!**
+     - **`indic_hi_female` (`0.23–0.63s`):** `92.3%` chat / `93.3%` currency+time
+     - **`hf_alpha` (`1.94–2.48s`):** `84.6%` / `80.0%` (mangles Hindi `ढ़`!)
+     - **`syspin_mai_male/female`:** **`75.0%` raw Word** (`मिथिलामे सभ कुशल अछि`!)
+  4. **In-App Voice Picker + Live `Voice + Spoken Text` UI Installed on `192.168.1.3:40707` (`GRADLE_EXIT=0`):**
+     - Verified LIVE on phone screen: **`Voice: indic_hi_female (hi) · आज का दिन बहुत अच्छा है, उम्मीद है आपका भी!`** (`fallback=false`).
+     - Added 1-tap **Auto / HI-F / HI-M / MAI-F / MAI-M / EN-F** voice picker inside Settings!
+  5. **Maithili CTC Post-Processor (`src/baatcheet_stt/mai_postprocess.py`):** Verified **`WER 0.6098 → 0.5703 (+3.95 pts!)`** on real pairs + wired into `indic_onnx.py`!
 - **`2026-12-31 19:34 IST`:** **Morning Voice Restored (`indic_hi_female`, `0.07–0.22s`!) + `60/60` Action (`100%`) + `4` Fresh WAVs Pushed to Phone!**
   1. **Why morning (`subah`) TTS sounded RIGHT & current sounded WRONG — 100% SOLVED (not fine-tuning!):**
      - `git show 09857c9` proved morning defaulted to **`indic_hi_female`** (`Indic-Tiny` native Devanagari, **`0.07–0.22s`**!). Current `HEAD` had regressed to `kokoro_onnx` (`hf_alpha`).

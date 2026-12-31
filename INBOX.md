@@ -14,6 +14,10 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 10:41 IST`:** **`Qwen3-ASR 1.7B` LoRA V4 root cause 100% nailed + V5 LAUNCHED!**
+  - V4 confirmed **`PROBE SUCCESS MODE=A_path_user_prefix`** AND baseline **`88.13%` Word / `95.12%` Char** (identical to V3!).
+  - Exact bug caught: `base_m` (`Qwen3ASRForConditionalGeneration`) delegates `.forward()` to **`base_m.thinker`** (`_forward_unimplemented`).
+  - **V5** wraps **`base_m.thinker`** directly with PEFT LoRA, runs a **1-step forward+backward probe first (<60s!)**, trains **`600` shuffled HI/Hinglish/EN examples** (masked `-100` labels!), and evaluates all **`206` disjoint clips** vs `88.13%`! **Running NOW on Kaggle `T4 x2`!**
 - **`2026-12-31 10:10 IST`:** **`Baatcheet-Brain v5` (`1,125` rows incl. Maithili `MIT`!) — `SUCCESSFUL` on Kaggle `GPU T4 x2` (`1790.8s`)!!**
   - **Valid JSON:** `0.0%` → **`100.0%`** (`169/169`) · **Maithili JSON:** `0.0%` → **`100.0%` (`22/22`!)**
   - **Action Accuracy:** `0.0%` → `71.11%` (v3) → `84.67%` (v4) → **`85.21%` (v5, `+85.21 pts` over base!)** · **Risk leaks: `0`!**

@@ -14,6 +14,9 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 10:49 IST`:** **HUGE WIN — `Qwen3-ASR 1.7B` LoRA V5 ACTUALLY TRAINING (`skipped=0`!!):**
+  - Live Kaggle `GPU T4 x2` console: **`step ok=200/600 opt=25 avg_loss=0.2328 skipped=0`** (`8m` in!).
+  - Full `206`-clip `AFTER_V5_LORA` eval vs **`88.13%`** baseline lands in **~20–24 min**!
 - **`2026-12-31 10:41 IST`:** **`Qwen3-ASR 1.7B` LoRA V4 root cause 100% nailed + V5 LAUNCHED!**
   - V4 confirmed **`PROBE SUCCESS MODE=A_path_user_prefix`** AND baseline **`88.13%` Word / `95.12%` Char** (identical to V3!).
   - Exact bug caught: `base_m` (`Qwen3ASRForConditionalGeneration`) delegates `.forward()` to **`base_m.thinker`** (`_forward_unimplemented`).

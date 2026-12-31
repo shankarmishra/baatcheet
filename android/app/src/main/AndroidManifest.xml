@@ -14,6 +14,8 @@
     <!-- Optional runtime permissions for dynamic contact lookup & confirmed direct calls (always falls back to ACTION_DIAL) -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
+    <!-- Optional user-granted permission for floating "Avi" mic pill over other apps -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.camera.flash" android:required="false" />

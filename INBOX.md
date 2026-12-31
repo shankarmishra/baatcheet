@@ -14,6 +14,15 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 19:13 IST`:** **In-App Over-App Voice Control + Zero Fake Contacts + Brain `screen_*` + `Brain v7` V2 Training Live!**
+  1. **6 Real Root Causes Fixed (why speaking inside open apps did nothing):**
+     - **Wake handoff wired:** `MainActivity.onPause()` now starts `WakeWordForegroundService` (`hey_avi_v1.onnx`), `onResume()` pauses it (zero Android 11 `AudioRecord` conflict!).
+     - **Floating Over-App `"Avi"` Pill (`OverAppVoiceOverlay.kt`):** Uses `TYPE_ACCESSIBILITY_OVERLAY` (or `TYPE_APPLICATION_OVERLAY` fallback) with `FLAG_NOT_FOCUSABLE`, so **Dialer/WhatsApp/YouTube stays active** while you say `"7 dabao"`, `"scroll down"`, `"go back"`, `"type hello"`. Upgraded `BaatcheetSessionService` too.
+     - **Zero fake contacts in production:** Added `W01CommandRouter.emptyProduction()` (never injects fake `Sunita Devi +919876543210` / `Connaught Place`); passes spoken names straight to live `ContactsContract`.
+     - **AI Brain `screen_*` actions + Hindi call fix:** Added `screen_click`, `screen_scroll`, `screen_nav`, `screen_type` (`31` total actions, defense-in-depth safety block on `pay`/`OTP`/`PIN`/`delete`) + fixed **`मुझे कॉल करना है` → `call` (`open_dialer`)** + Maithili **`टॉर्च चालू करू` → `torch_on` (`mai`)**. Live smoke check: **`7/7` (`100%`)**!
+     - **Settings Setup Checklist:** Live badges for `Mic`, `Background Hey Avi`, `Accessibility`, `Overlay`, `Contacts`, `Camera`, `Call` + one-tap buttons (zero silent grants).
+  2. **Tests & Build:** **`GRADLE_EXIT=0`** (`:core:test :app:testPowerDebugUnitTest assemblePowerDebug`)!
+  3. **Kaggle `GPU T4 x2` — `Brain v7` V2 (`notebook6c6f426114`):** **`Running for 295.7s`**, **`CUDA devices: 2 | active: Tesla T4`**, **`Loaded 1670 rows | train=1418 | eval=252 | overlap=0`**!
 - **`2026-12-31 19:05 IST`:** **Phone Live Verified (`hamar naam ki chaiy` + Dialer) + Kaggle `Brain v7` V2 (`GPU T4 x2`, `1,670` clean rows) Running!**
   1. **Live Phone Proof on `Infinix X693` (`com.baatcheet.assistant.power`):**
      - **`"hamar naam ki chaiy"`** → **`"अहाँ अपन नाम पूछि रहल छी वा हमर? हमर नाम एवी अछि।"`** — pure Maithili Devanagari (`एवी`, zero mixed Latin!), **`syspin-maithili-30hr-vits`** (`lang=mai`, `fallback=false`, `213,892 bytes`), zero `"समझ नहीं आया"` spoken before reply!

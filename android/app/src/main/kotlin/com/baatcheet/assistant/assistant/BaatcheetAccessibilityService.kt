@@ -42,6 +42,8 @@ class BaatcheetAccessibilityService : AccessibilityService() {
 
         fun isConnected(): Boolean = instance != null
 
+        fun serviceContext(): BaatcheetAccessibilityService? = instance
+
         fun isBlockedPackage(pkgName: String?): Boolean {
             val pkg = pkgName?.trim()?.lowercase().orEmpty()
             if (pkg.isEmpty()) return false
@@ -60,6 +62,9 @@ class BaatcheetAccessibilityService : AccessibilityService() {
         super.onServiceConnected()
         instance = this
         Log.i(TAG, "connected")
+        // Attach compact floating Avi mic pill using TYPE_ACCESSIBILITY_OVERLAY
+        // so target apps (Dialer, WhatsApp, YouTube) stay in focus during voice commands!
+        OverAppVoiceOverlay(this, useAccessibilityWindow = true).show(startListeningNow = false)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -71,6 +76,7 @@ class BaatcheetAccessibilityService : AccessibilityService() {
     }
 
     override fun onDestroy() {
+        OverAppVoiceOverlay.activeInstance?.dismiss()
         if (instance === this) instance = null
         Log.i(TAG, "destroyed")
         super.onDestroy()

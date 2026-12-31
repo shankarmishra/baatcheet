@@ -44,6 +44,12 @@ import com.baatcheet.assistant.R
 import com.baatcheet.assistant.actions.AndroidActionExecutor
 import com.baatcheet.assistant.assistant.AssistantController
 import com.baatcheet.assistant.assistant.BaatcheetAccessibilityService
+import com.baatcheet.assistant.assistant.BrainScreenActionMapper
+import com.baatcheet.assistant.assistant.OverAppVoiceOverlay
+import com.baatcheet.assistant.assistant.WakeServiceState
+import com.baatcheet.assistant.assistant.WakeWordForegroundService
+import android.net.Uri
+import android.provider.Settings
 import com.baatcheet.assistant.core.router.ScreenAction
 import com.baatcheet.assistant.core.router.ScreenActionParser
 import com.baatcheet.assistant.assistant.AssistantUiState
@@ -240,6 +246,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var chatSendButton: ImageButton
 
     private lateinit var wakeModeSwitch: SwitchCompat
+    private lateinit var setupChecklistStatus: TextView
+    private lateinit var btnEnableAccessibility: Button
+    private lateinit var btnEnableOverlay: Button
+    private lateinit var btnGrantOptionalPerms: Button
     private lateinit var labUrlInput: EditText
     private lateinit var saveLabUrlButton: Button
     private lateinit var labUrlStatusText: TextView
@@ -286,6 +296,12 @@ class MainActivity : AppCompatActivity() {
                 animateText = false
             )
         }
+    }
+
+    private val requestOptionalPermissions = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) {
+        updateSetupChecklist()
     }
 
     private val requestMicPermission = registerForActivityResult(
@@ -457,6 +473,10 @@ class MainActivity : AppCompatActivity() {
         chatSendButton = findViewById(R.id.chatSendButton)
 
         wakeModeSwitch = findViewById(R.id.wakeModeSwitch)
+        setupChecklistStatus = findViewById(R.id.setupChecklistStatus)
+        btnEnableAccessibility = findViewById(R.id.btnEnableAccessibility)
+        btnEnableOverlay = findViewById(R.id.btnEnableOverlay)
+        btnGrantOptionalPerms = findViewById(R.id.btnGrantOptionalPerms)
         labUrlInput = findViewById(R.id.labUrlInput)
         saveLabUrlButton = findViewById(R.id.saveLabUrlButton)
         labUrlStatusText = findViewById(R.id.labUrlStatusText)
@@ -477,7 +497,7 @@ class MainActivity : AppCompatActivity() {
         )
 
         controller = AssistantController(
-            router = W01CommandRouter(),
+            router = W01CommandRouter.emptyProduction(),
             executor = AndroidActionExecutor(this),
             ttsEngine = ttsEngine
         )
@@ -620,7 +640,11 @@ class MainActivity : AppCompatActivity() {
             if (!checked) {
                 cancelPendingTimers()
                 speechWrapper?.cancel()
+                stopWakeForegroundService()
+            } else {
+                ensureWakeForegroundServiceRunning()
             }
+            updateSetupChecklist()
             if (!userPaused) {
                 syncIdleOrbMode()
                 if (!checked) {
@@ -630,6 +654,37 @@ class MainActivity : AppCompatActivity() {
                     if (canAutoListen()) startVoiceCapture(updateHeadlineIfIdle = false)
                 }
             }
+        }
+
+        btnEnableAccessibility.setOnClickListener {
+            runCatching {
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+        }
+
+        btnEnableOverlay.setOnClickListener {
+            if (OverAppVoiceOverlay.canShowSystemOverlay(this)) {
+                OverAppVoiceOverlay.triggerFromWake(this)
+                updateSetupChecklist()
+            } else {
+                runCatching {
+                    val intent = Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:$packageName")
+                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                }
+            }
+        }
+
+        btnGrantOptionalPerms.setOnClickListener {
+            requestOptionalPermissions.launch(
+                arrayOf(
+                    Manifest.permission.READ_CONTACTS,
+                    Manifest.permission.CAMERA,
+                    Manifest.permission.CALL_PHONE
+                )
+            )
         }
 
         saveLabUrlButton.setOnClickListener {
@@ -652,6 +707,7 @@ class MainActivity : AppCompatActivity() {
         labView.visibility = if (tab == Tab.LAB) View.VISIBLE else View.GONE
         chatView.visibility = if (tab == Tab.CHAT) View.VISIBLE else View.GONE
         settingsView.visibility = if (tab == Tab.SETTINGS) View.VISIBLE else View.GONE
+        if (tab == Tab.SETTINGS) updateSetupChecklist()
 
         val activeColor = Color.parseColor("#FF8A5B")
         val inactiveColor = Color.parseColor("#9B928A")
@@ -1043,6 +1099,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (canAutoListen()) {
+            // Hand mic cleanly to foreground Activity SpeechRecognizer (avoids Android 11 AudioRecord conflict).
+            pauseWakeForegroundService()
             syncIdleOrbMode()
             startVoiceCapture(updateHeadlineIfIdle = !hasExecutedCommand)
         } else if (userPaused) {
@@ -1054,6 +1112,49 @@ class MainActivity : AppCompatActivity() {
                 showHeadline(getString(R.string.headline_standby), getString(R.string.hint_standby), false, false)
             }
         }
+        updateSetupChecklist()
+    }
+
+    private fun pauseWakeForegroundService() {
+        if (WakeWordForegroundService.currentState == WakeServiceState.LISTENING) {
+            runCatching { startService(WakeWordForegroundService.createPauseIntent(this)) }
+        }
+    }
+
+    private fun ensureWakeForegroundServiceRunning() {
+        if (!wakeModeEnabled || !hasMicPermission() || userPaused) return
+        if (WakeWordForegroundService.currentState == WakeServiceState.LISTENING) return
+        runCatching {
+            ContextCompat.startForegroundService(this, WakeWordForegroundService.createStartIntent(this))
+            Log.i("BaatcheetAct", "Started WakeWordForegroundService (Hey Avi ONNX)")
+        }.onFailure { t ->
+            Log.w("BaatcheetAct", "Failed to start WakeWordForegroundService", t)
+        }
+    }
+
+    private fun stopWakeForegroundService() {
+        runCatching {
+            startService(WakeWordForegroundService.createStopIntent(this))
+        }
+    }
+
+    private fun updateSetupChecklist() {
+        if (!::setupChecklistStatus.isInitialized) return
+        val mic = hasMicPermission()
+        val wake = WakeWordForegroundService.currentState == WakeServiceState.LISTENING
+        val a11y = BaatcheetAccessibilityService.isConnected()
+        val overlay = OverAppVoiceOverlay.canShowSystemOverlay(this)
+        val contacts = ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
+        val cam = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+        val call = ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
+        fun badge(ok: Boolean) = if (ok) "ON" else "OFF"
+        setupChecklistStatus.text = buildString {
+            append("• Mic: ${badge(mic)}\n")
+            append("• Background “Hey Avi”: ${badge(wake)}\n")
+            append("• Screen Control (Accessibility): ${badge(a11y)}\n")
+            append("• Floating Pill Over Apps: ${badge(overlay)}\n")
+            append("• Contacts: ${badge(contacts)}  ·  Camera: ${badge(cam)}  ·  Call: ${badge(call)}")
+        }
     }
 
     override fun onPause() {
@@ -1064,6 +1165,9 @@ class MainActivity : AppCompatActivity() {
         speechWrapper?.cancel()
         ttsEngine?.stop()
         stopAmbientAnimations()
+        // Hand mic to background WakeWordForegroundService ("Hey Avi" ONNX) so
+        // Baatcheet stays alive over Dialer / WhatsApp / YouTube / Home screen!
+        ensureWakeForegroundServiceRunning()
         super.onPause()
     }
 
@@ -1177,6 +1281,21 @@ class MainActivity : AppCompatActivity() {
         }
         if (res.action == "camera_read") {
             launchCameraReadFlow(rawText)
+            return
+        }
+        val brainScreen = BrainScreenActionMapper.toScreenAction(res.action, res.args)
+        if (brainScreen != null) {
+            val (ok, replyMsg) = BaatcheetAccessibilityService.execute(brainScreen)
+            val isBlocked = brainScreen is ScreenAction.Blocked
+            val shown = if (ok) (res.reply.ifBlank { replyMsg }) else replyMsg
+            showHeadline(shown, getString(R.string.you_said_prefix, rawText), isBlocked = isBlocked, animateText = true)
+            if (!ok && !BaatcheetAccessibilityService.isConnected() && !isBlocked) {
+                runCatching {
+                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+            }
+            val spoke = controller.speakSafely(shown)
+            resumeAfterFeedback(spoke)
             return
         }
         val mappedAction = mapBrainActionToActionId(res.action)

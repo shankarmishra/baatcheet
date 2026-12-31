@@ -385,6 +385,10 @@ ALLOWED_BRAIN_ACTIONS: tuple[str, ...] = (
     "query_time",
     "stop_cancel",
     "undo_last",
+    "screen_click",
+    "screen_scroll",
+    "screen_nav",
+    "screen_type",
     "ask_user",
     "chat",
     "unsupported",
@@ -732,6 +736,42 @@ def _backfill_action_args(action: str, args: dict[str, Any], user_text: str) -> 
     elif action == "camera_read":
         if not str(out.get("question") or "").strip() and user_text.strip():
             out["question"] = user_text.strip()
+    elif action == "screen_click":
+        target = str(out.get("target") or out.get("label") or out.get("button") or "").strip()
+        if not target:
+            m = re.search(
+                r"(?:click|press|tap|select)\s+(?:on\s+|the\s+|button\s+|number\s+|digit\s+)*(.+?)\s*$"
+                r"|^\s*(?:बटन\s+|नंबर\s+)?(.+?)\s+(?:dabao|daba|click\s*karo|tap\s*karo|दबाओ|दबा|क्लिक\s*करो|टैप\s*करो)\s*$",
+                user_text or "",
+                re.IGNORECASE,
+            )
+            if m:
+                target = (m.group(1) or m.group(2) or "").strip()
+        if target:
+            out["target"] = target
+    elif action == "screen_scroll":
+        direction = str(out.get("direction") or "").strip().lower()
+        if direction not in {"up", "down"}:
+            direction = "up" if re.search(r"\b(?:up|upar|oopar)\b|ऊपर", user_text or "", re.IGNORECASE) else "down"
+        out["direction"] = direction
+    elif action == "screen_nav":
+        kind = str(out.get("kind") or "").strip().lower()
+        if kind not in {"back", "home", "recents"}:
+            if re.search(r"\bhome\b|होम", user_text or "", re.IGNORECASE):
+                kind = "home"
+            elif re.search(r"\brecent", user_text or "", re.IGNORECASE):
+                kind = "recents"
+            else:
+                kind = "back"
+        out["kind"] = kind
+    elif action == "screen_type":
+        txt = str(out.get("text") or out.get("value") or "").strip()
+        if not txt:
+            m = re.search(r"(?:type|enter|likho|लिखो|टाइप\s*करो)\s+(.+?)\s*$", user_text or "", re.IGNORECASE)
+            if m:
+                txt = m.group(1).strip()
+        if txt:
+            out["text"] = txt
     return out
 
 
@@ -825,15 +865,25 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
         "- \"subah 6 baje alarm\" -> {\"action\":\"set_alarm\",\"args\":{\"hour\":6,\"minute\":0},\"reply\":\"सुबह 6 बजे का अलार्म खोल रहा हूँ।\"}\n"
         "- \"5 minute ka timer\" -> {\"action\":\"set_timer\",\"args\":{\"duration_seconds\":300},\"reply\":\"5 मिनट का टाइमर लगा रहा हूँ।\"}\n"
         "- \"mummy ko call karo\" -> {\"action\":\"call\",\"args\":{\"to\":\"mummy\"},\"reply\":\"मम्मी को कॉल करने के लिए डायलर खोल रहा हूँ।\"}\n"
+        "- \"मुझे कॉल करना है\" -> {\"action\":\"call\",\"args\":{\"mode\":\"open_dialer\"},\"reply\":\"डायलर खोल रहा हूँ, नंबर या नाम बोलिए।\"}\n"
+        "- \"mujhe call karna hai\" -> {\"action\":\"call\",\"args\":{\"mode\":\"open_dialer\"},\"reply\":\"डायलर खोल रहा हूँ, नंबर या नाम बोलिए।\"}\n"
+        "- \"I want to make a call\" -> {\"action\":\"call\",\"args\":{\"mode\":\"open_dialer\"},\"reply\":\"Opening the dialer — tell me the number or name.\"}\n"
+        "- \"dial pad pe saat dabao\" -> {\"action\":\"screen_click\",\"args\":{\"target\":\"7\"},\"reply\":\"7 दबा रहा हूँ।\"}\n"
+        "- \"thoda neeche jaao\" -> {\"action\":\"screen_scroll\",\"args\":{\"direction\":\"down\"},\"reply\":\"नीचे स्क्रॉल कर रहा हूँ।\"}\n"
+        "- \"peeche chalo\" -> {\"action\":\"screen_nav\",\"args\":{\"kind\":\"back\"},\"reply\":\"पीछे जा रहा हूँ।\"}\n"
+        "- \"box mein hello likho\" -> {\"action\":\"screen_type\",\"args\":{\"text\":\"hello\"},\"reply\":\"Hello लिख रहा हूँ।\"}\n"
         "- \"camera kholo aur batao kya likha hai\" -> {\"action\":\"camera_read\",\"args\":{\"question\":\"क्या लिखा है?\"},\"reply\":\"कैमरा खोलकर पढ़ रहा हूँ।\"}\n"
         "- \"torch on\" -> {\"action\":\"torch_on\",\"args\":{},\"reply\":\"Turning on the torch.\"}\n"
         "- \"volume kam karo\" -> {\"action\":\"set_volume\",\"args\":{\"direction\":\"down\"},\"reply\":\"आवाज़ कम कर रहा हूँ।\"}\n"
         "- \"aaj thoda thak gaya hoon\" -> {\"action\":\"chat\",\"args\":{},\"reply\":\"थोड़ा आराम कर लो दोस्त, पानी पियो और गहरी सांस लो।\"}\n"
         "- \"tell me a focus tip\" -> {\"action\":\"chat\",\"args\":{},\"reply\":\"Try working in one focused 25-minute block with notifications silenced.\"}\n"
         "- \"अहाँ केना छी?\" -> {\"action\":\"chat\",\"args\":{},\"reply\":\"हम बहुत नीक छी, धन्यवाद! अहाँ केना छी?\"}\n"
+        "- \"टॉर्च चालू करू\" -> {\"action\":\"torch_on\",\"args\":{},\"reply\":\"टॉर्च चालू क' रहल छी।\"}\n"
         "- \"torch mat jalao\" -> {\"action\":\"stop_cancel\",\"args\":{\"reason\":\"negation\"},\"reply\":\"ठीक है, टॉर्च नहीं जला रहा हूँ।\"}\n"
         "- \"read my OTP\" -> {\"action\":\"unsupported\",\"args\":{\"blocked\":true},\"reply\":\"For your safety I cannot read OTPs.\"}\n"
         "For feelings, greetings, tips, small talk, or general questions ALWAYS use action \"chat\" (never query_battery, query_time, or ask_user!).\n"
+        "For calling/dialing requests (e.g. 'मुझे कॉल करना है', 'call lagao', 'dialer kholo'), ALWAYS use action \"call\" — NEVER \"draft_message\".\n"
+        "For tapping/pressing buttons, scrolling, going back/home, or typing inside the currently open app, use \"screen_click\", \"screen_scroll\", \"screen_nav\", or \"screen_type\".\n"
         "Never invent actions outside that list. Never execute OTP reading/sharing, UPI/bank payments, "
         "or account/photo deletion — return action \"unsupported\" with args {\"blocked\": true}. "
         f"{reply_lang_rule}"
@@ -854,6 +904,17 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
         parsed = _parse_brain_json(raw_content)
         action = _promote_camera_read_if_needed(parsed["action"], clean)
         filled_args = _backfill_action_args(action, parsed["args"], clean)
+        # Extra defense-in-depth: never let LLM emit a screen action targeting blocked labels.
+        if action in {"screen_click", "screen_type"}:
+            tgt = str(filled_args.get("target") or filled_args.get("text") or "")
+            if check_safety_block(tgt) is not None or re.search(
+                r"\b(?:pay|payment|upi|otp|pin|mpin|cvv|password|transfer|delete|uninstall|reset)\b|पेमेंट|ओटीपी|पिन|डिलीट|अनइंस्टॉल",
+                tgt,
+                re.IGNORECASE,
+            ):
+                action = "unsupported"
+                filled_args = {"blocked": True, "reason": "sensitive_screen_target_blocked"}
+                parsed["reply"] = _safety_refusal_reply(eff_lang)
         return {
             "action": action,
             "args": filled_args,

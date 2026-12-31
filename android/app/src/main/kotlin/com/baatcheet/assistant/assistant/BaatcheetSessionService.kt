@@ -91,7 +91,12 @@ class BaatcheetSession(context: Context) : VoiceInteractionSession(context) {
             // Consume taps inside the floating sheet so they don't dismiss via scrim.
         }
         root.findViewById<View?>(R.id.overlayOrbButton)?.setOnClickListener {
-            openFullAssistant()
+            // Prefer floating over-app pill so the underlying app stays active for screen actions!
+            if (OverAppVoiceOverlay.triggerFromWake(context)) {
+                hide()
+            } else {
+                openFullAssistant()
+            }
         }
         root.findViewById<View?>(R.id.overlayOpenAppButton)?.setOnClickListener {
             openFullAssistant()

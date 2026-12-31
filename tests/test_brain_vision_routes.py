@@ -111,7 +111,7 @@ class TestBrainAct:
             server.server_close()
 
     def test_parse_brain_json_schema_and_fallbacks(self) -> None:
-        assert len(vls.ALLOWED_BRAIN_ACTIONS) == 27
+        assert len(vls.ALLOWED_BRAIN_ACTIONS) == 31
 
         # Clean valid JSON
         ok = vls._parse_brain_json('{"action":"torch_on","args":{},"reply":"टॉर्च चालू कर रहा हूँ।"}')

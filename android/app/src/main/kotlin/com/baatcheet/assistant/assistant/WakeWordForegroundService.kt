@@ -61,7 +61,7 @@ data class WakeEngineResult(
 )
 
 /**
- * Pure-Kotlin hook for an on-device wake-word model (e.g. `hey_mitter_v2.onnx` via ORT Mobile).
+ * Pure-Kotlin hook for an on-device wake-word model (`hey_avi_v1.onnx` via ORT Mobile).
  * Implementations MUST never fake wake detections when unavailable.
  */
 interface WakeEngine {
@@ -72,7 +72,7 @@ interface WakeEngine {
 }
 
 /**
- * Default honest standby engine returned when ORT Mobile / `hey_mitter_v2.onnx`
+ * Default honest standby engine returned when ORT Mobile / `hey_avi_v1.onnx`
  * is not bundled inside the APK.
  */
 class UnbundledWakeEngine(
@@ -268,10 +268,10 @@ class WakeServiceStateMachine(initialState: WakeServiceState = WakeServiceState.
 
 /**
  * Honest Android 11+ microphone foreground service (`foregroundServiceType="microphone"`).
- * - Displays a persistent low-importance notification ("Hey Mitter ready") with Pause/Resume & Stop.
+ * - Displays a persistent low-importance notification ("Hey Avi ready") with Pause/Resume & Stop.
  * - Captures 16 kHz mono PCM16 into a RAM-only 2.0s circular ring buffer (no disk writes, no uploads).
  * - Enforces TTS-speaking barge-in guard threshold (`0.78` vs `0.50`).
- * - Uses [WakeEngine] hook for `hey_mitter_v2.onnx`; reports explicit `ENGINE_NOT_BUNDLED` when
+ * - Uses [WakeEngine] hook for `hey_avi_v1.onnx`; reports explicit `ENGINE_NOT_BUNDLED` when
  *   ONNX Runtime Mobile is not packaged — never fakes wake detections.
  */
 class WakeWordForegroundService : Service() {
@@ -306,6 +306,13 @@ class WakeWordForegroundService : Service() {
 
         @Volatile
         var ttsSpeakingGuard: Boolean = false
+
+        /**
+         * Optional hook registered by the floating over-app overlay controller.
+         * Returns true if the wake trigger was handled without pulling focus away from the active app.
+         */
+        @Volatile
+        var onWakeOverAppHandler: (() -> Boolean)? = null
 
         fun effectiveThreshold(ttsSpeaking: Boolean): Double =
             VoiceLabClient.effectiveWakeThreshold(ttsSpeaking)
@@ -634,6 +641,16 @@ class WakeWordForegroundService : Service() {
     }
 
     private fun launchAssistActivity() {
+        val handledOverApp = try {
+            onWakeOverAppHandler?.invoke() == true || OverAppVoiceOverlay.triggerFromWake(this)
+        } catch (t: Throwable) {
+            Log.w(LOG_TAG, "Over-app wake handler error", t)
+            false
+        }
+        if (handledOverApp) {
+            Log.i(LOG_TAG, "Wake handled via floating over-app overlay (target app stays active)")
+            return
+        }
         val intent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             putExtra(MainActivity.EXTRA_FROM_ASSIST_GESTURE, true)

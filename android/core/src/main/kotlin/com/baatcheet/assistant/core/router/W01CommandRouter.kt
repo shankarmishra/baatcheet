@@ -53,6 +53,10 @@ class W01CommandRouter(
     companion object {
         private const val MAX_INPUT_CHARS = 600
 
+        /**
+         * Test-only fixture contacts for pure JVM unit tests.
+         * Production Android code MUST use [emptyProduction] and resolve real device contacts via ContactsContract.
+         */
         fun defaultContacts(): List<ContactEntry> = listOf(
             ContactEntry("c1", "Sunita Devi", "+919876543210", aliases = listOf("mummy", "maa"), isFavorite = true, recentScore = 10),
             ContactEntry("c2", "Rajesh Sharma", "+919876543211", aliases = listOf("papa"), isFavorite = true, recentScore = 8),
@@ -60,6 +64,14 @@ class W01CommandRouter(
             ContactEntry("c4", "Rahul Verma", "+919876543213", recentScore = 4),
             ContactEntry("c5", "Amit Sharma", "+919876543214", recentScore = 3),
             ContactEntry("c6", "Amit Verma", "+919876543215", recentScore = 3)
+        )
+
+        /**
+         * Zero-hardcode production router: contains NO fake contacts or hardcoded home/office addresses.
+         */
+        fun emptyProduction(): W01CommandRouter = W01CommandRouter(
+            contacts = emptyList(),
+            memory = PersonalMemoryStore(aliases = emptyMap())
         )
 
         private val DEVANAGARI_WORD_MAP: Map<String, String> = mapOf(
@@ -822,6 +834,16 @@ class W01CommandRouter(
                 )
             }
             is ContactMatchResult.NotFound -> {
+                // Zero-hardcode production path: when no fixture contacts are loaded,
+                // pass the spoken hint straight to AndroidActionExecutor for live ContactsContract lookup.
+                if (contacts.isEmpty() && action == ActionId.CALL_CONTACT && recipientHint.isNotBlank()) {
+                    val args = extraArgs.toMutableMap()
+                    args["to"] = recipientHint
+                    return RouteResult(
+                        card = ActionCard(idGenerator(), action, args, source, 0.90f),
+                        normalizedText = norm
+                    )
+                }
                 RouteResult(
                     card = ActionCard(
                         id = idGenerator(),

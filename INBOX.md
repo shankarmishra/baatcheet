@@ -14,6 +14,10 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 17:16 IST`:** **Kaggle `Qwen3-ASR 1.7B` LoRA V5 Result + Unified 10-PDF Master Plan v2.0!**
+  - **`Qwen3-ASR 1.7B` LoRA V5 (`2233.1s`, `ok_steps=588`, `loss 0.4365→0.1675`, `1.3 GB` output):** First REAL working LoRA run! **`en` rose `98.33%→100.0%`**, `en-in=100.0%`, **`hi` dipped `-0.37 pts` (`87.80%→87.43%`)** → **`88.13%` → `87.80%` (`-0.33 pts`)**. Per **v2 Guide §20**, **kept `88.13%` baseline as champion** and logged negative result honestly!
+  - **Unified Master Plan v2.0** (`docs/BAATCHEET_V2_MASTER_EXECUTION_PLAN.md`) written covering **all 10 PDFs** (12 concrete phases: Governance/Rights → `Brain v6` → Offline OCR → Android Capability Engine & Verifier → `Indic-Parler` `CC-BY-4.0` FT → Maithili → Qwen3 V6 Hinglish → 4-tier Memory → On-Device Airplane-Mode → Field Wake → Vision/Gallery → Release Gate).
+  - **Launching `Baatcheet-Brain v6` (`1,541` rows, `-100` masked loss!) on Kaggle `GPU T4 x2` right now!**
 - **`2026-12-31 17:08 IST`:** **3 parallel agents + 5 new v2 Blueprint PDFs (`78` pages) DONE & pushed!**
   - **5 New PDFs Copied & Audited** (`docs/v2_blueprints/` + `docs/V2_BLUEPRINTS_MASTER_GAP_ANALYSIS.md`): new pillars identified = **Offline OCR (`PaddleOCR PP-OCRv5` vs `Tesseract Apache-2.0`)**, **General-Purpose `CapabilityDescriptor` Agent Engine & Verifier**, **4-tier Memory**, **Strict Data Rights Gate (`ALLOW/HOLD/REJECT`, zero YT ripping)**.
   - **Agent #1 (`TTS Fine-Tune & Maithili`):** Built syntax-verified `baatcheet_tts_kaggle_indic_parler_finetune.ipynb` (`CC-BY-4.0` `hi_F/hi_M/en_lim_F/en_lim_M`, `<35m` T4!) + real Maithili STT error analysis: **`62` dropped spaces** before postpositions + **`ं→्` (`25×`) panchama-varna conjuncts** → normalized **`WER 0.4892 → 0.4007` (`-8.85 pts`!)**, nospace **CER `0.1005` (`89.95%` char acc!)**.

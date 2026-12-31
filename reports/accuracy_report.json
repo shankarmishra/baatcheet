@@ -140,13 +140,34 @@
         }
       },
       "post_finetune": {
-        "status": "pending_v3_peft_lora_fix",
-        "word_accuracy_pct": null,
-        "oi_word_accuracy_pct": null,
-        "char_accuracy_pct": null,
-        "wer": null,
-        "oi_wer": null,
-        "note": "Kaggle V2 failed in In[9]: qwen_asr PyPI wheel lacks qwen_asr.finetuning.sft. Ready for pure PEFT/Transformers LoRA loop in V3."
+        "status": "measured_cloud_gpu_v5_reverted_keep_baseline",
+        "clips": 206,
+        "ok_steps": 588,
+        "opt_steps": 74,
+        "word_accuracy_pct": 87.8,
+        "oi_word_accuracy_pct": 87.8,
+        "char_accuracy_pct": 94.36,
+        "wer": 0.122,
+        "oi_wer": 0.122,
+        "cer": 0.0564,
+        "delta_word_pts": -0.33,
+        "delta_char_pts": -0.76,
+        "slices": {
+          "en": {
+            "clips": 4,
+            "word_accuracy_pct": 100.0
+          },
+          "en-in": {
+            "clips": 2,
+            "word_accuracy_pct": 100.0
+          },
+          "hi": {
+            "clips": 200,
+            "word_accuracy_pct": 87.43
+          }
+        },
+        "decision": "revert_keep_baseline_88_13_per_v2_guide_s20",
+        "note": "First REAL Qwen3-ASR 1.7B PEFT LoRA run via base_m.thinker fix (Kaggle V5, 2233.1s, 1.3 GB output, ok_steps=588). EN rose 98.33% -> 100.0%, EN-IN held 100.0%, HI dipped -0.37 pts (87.80% -> 87.43%). Reverted per v2 guide; V6 should target real Hinglish/noisy data with lr=5e-6..1e-5."
       }
     }
   }

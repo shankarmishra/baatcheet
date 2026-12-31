@@ -1,0 +1,43 @@
+{
+  "schema": "baatcheet.indic_parler_ft_v2_snapshot.v1",
+  "kaggle_kernel": "shankarmishra1/notebook9458ff5c58",
+  "version": "2 of 2",
+  "runtime_s": 774.0,
+  "accelerator": "GPU T4 x2",
+  "generated_at": "2026-12-31T14:37:48.251365+00:00",
+  "private_ownership": true,
+  "m9_public_release": false,
+  "base_model": "RXD03/indic-parler-tts",
+  "base_license": "Apache-2.0",
+  "dataset": "sulabhkatiyar/indic-tts-mini-24k",
+  "voices_used": ["hi_F", "hi_M", "en_lim_F", "en_lim_M"],
+  "excluded_voices": ["en_F", "en_M", "ladki_5", "qwen3_rasa_hi_f"],
+  "training": {
+    "method": "focused_decoder_top_4_layers_plus_LN_lm_heads",
+    "dtype": "torch.float32",
+    "trainable_params_m": 77.16,
+    "total_params_m": 937.8,
+    "lr": 1e-5,
+    "grad_accum": 8,
+    "opt_steps": 112,
+    "wall_s": 186.64,
+    "peak_vram_gb": 5.02
+  },
+  "before_vs_after": {
+    "heldout_loss_before": 4.847,
+    "heldout_loss_after": 4.7957,
+    "heldout_loss_delta": -0.0513,
+    "heldout_loss_improved": true,
+    "perplexity_before": 127.36,
+    "perplexity_after": 120.99,
+    "heldout_n": 64,
+    "whisper_small_hi_en_wer_before": 1.4417,
+    "whisper_small_hi_en_wer_after": 1.1131,
+    "whisper_small_hi_en_cer_before": 0.7696,
+    "whisper_small_hi_en_cer_after": 1.0575,
+    "avg_duration_s_before": 5.971,
+    "avg_duration_s_after": 5.773
+  },
+  "indic_conformer_rescore": "pending_audit_zip_download (5.94 MB baatcheet_indic_parler_ft_audit.zip on Kaggle)",
+  "promotion_status": "HOLD_PENDING_INDIC_CONFORMER_RESCORE"
+}

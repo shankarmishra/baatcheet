@@ -9,4 +9,5 @@ def test_normalize_maithili_ctc_dedups_matras_and_splits_postpositions() -> None
     assert "देश मे" in out
     assert "दानावला" in out
     assert "प्रधानमन्त्रीक" in out
+    assert normalize_maithili_ctc("नहिी बान्हिीकय") == "नहि बान्हि" + "कय"
     assert normalize_maithili_ctc(out) == out  # idempotent

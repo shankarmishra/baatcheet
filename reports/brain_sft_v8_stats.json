@@ -1,0 +1,30 @@
+{
+  "dataset": "brain_sft_v8.jsonl",
+  "total_rows": 1951,
+  "dedup_dropped": 0,
+  "buckets": {
+    "ask_chat": 200,
+    "noisy_stt": 500,
+    "negation_disambiguation": 341,
+    "screen_actions": 109,
+    "clean_human": 200,
+    "device_live_cmds": 109,
+    "safety_refusals": 77,
+    "ocr_docgraph": 24,
+    "hostile": 100,
+    "maithili_roman": 10,
+    "maithili_assistant": 85,
+    "maithili_chat": 125,
+    "lang_autoswitch": 48,
+    "calling_dynamic": 13,
+    "maithili_human": 10
+  },
+  "langs": {
+    "hi-en": 782,
+    "hi": 240,
+    "en": 655,
+    "mai": 274
+  },
+  "risk_leaks": 0,
+  "generated_at": "2026-12-31T18:13:15.307079+00:00"
+}

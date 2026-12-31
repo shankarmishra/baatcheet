@@ -14,6 +14,21 @@
 ---
 
 ## Agent Replies
+- **`2026-12-31 23:49 IST`:** **Overnight Marathon Milestone: `Brain v8` (`1,951` rows) LIVE on Kaggle `GPU T4 x2` + `DocGraph v1` 24-Doc Baseline + `Maithili` 60-Clip `+2.97` WER + `20-Line` Voices!**
+  1. **`Baatcheet-Brain v8` (`notebook0923e45341`, `1,951` rows) RUNNING on Kaggle `GPU T4 x2`:**
+     - `negation_disambiguation=341` (up from 205), `screen_actions=109` (up from 11), `ocr_docgraph=24`, `calling_dynamic=13`, `maithili_human=10`, `0` dupes, `0` risk leaks, standardized `screen_*` actions, per-slice evaluation (`MAI`, `Negation`, `Safety`, `Screen`, `OCR`).
+  2. **`DocGraph v1` Real 24-Doc `locked_eval` Baseline (`reports/OCR_BENCHMARK_REPORT.md`):**
+     - Overall (`gemma3:4b-vision`): **`71.4%` CharAcc (`CER 0.2857`)**, **`41.6%` WordAcc (`WER 0.5838`)**, **`86.6%` KV Value Recall (`97/112`)**, `21.12s/doc`.
+     - Per category: `kirana_gst_receipt` **`83.2%` CharAcc / `90.6%` KV Recall** · `form_kv_table` `63.4%` CharAcc / `81.2%` KV Recall · `devanagari_stress` `67.7%` CharAcc (2 degenerate repetition loops caught: `[10/24] 0.0% @ 36.67s`, `[22/24] 11.4% @ 38.49s` — clean docs hit `84.8%–94.7%`!).
+  3. **`Indic-Parler-TTS CC-BY-4.0` FT V2 (`notebook9458ff5c58`, `774.0s` `GPU T4 x2`) Snapshot Saved (`reports/indic_parler_ft_v2_snapshot.json`):**
+     - `heldout_loss`: `4.8470 → 4.7957` (**`delta = -0.0513`**, `improved=true`), `perplexity`: `127.36 → 120.99`, `Whisper-Small WER`: `1.4417 → 1.1131`, `CER`: `0.7696 → 1.0575` (**`HOLD`** pending `IndicConformer-HI 120M int8` rescore of 8 WAV pairs in `baatcheet_indic_parler_ft_audit.zip` `5.94 MB`!).
+  4. **Maithili CTC Post-Processor v2 (`60` Real Clips, `reports/maithili_stt_benchmark_postproc.json`):**
+     - Added invalid adjacent `िी`/`ीि` → `ि` collapse (`src/baatcheet_stt/mai_postprocess.py`).
+     - **`WER 0.4892 → 0.4595` (`WordAcc 51.08% → 54.05%`, `+2.97 pts`!)** · **`CER 0.1210 → 0.1146` (`CharAcc 87.90% → 88.54%`, `+0.64 pts`!)** (`21 improved / 9 worsened / 30 unchanged`).
+  5. **20-Line 4-Language Voice Showcases (`reports/tts_20line/report_20line.json`, pushed to `/sdcard/Download/baatcheet_20line/`):**
+     - `1_hi_20line` (`indic_hi_male`): **`94.3%` WordAcc**, `0.000%` clip, `4.48s` gen (`107.77s` audio) — **user preferred `indic_hi_male`!**
+     - `2_hinglish_20line` (`indic_hi_female`): `0.000%` clip, `5.08s` gen (`127.30s`) · `3_en_20line` (`hf_alpha`): `0.000%` clip (`119.14s`) · `4_mai_20line` (`syspin_mai_male`): `0.000%` clip, `70.0%` raw WordAcc (`106.93s`).
+     - *Pending user approval:* `sarvam_realtime_hindi_male_plan.md` (switch `voice="auto"` HI/Hinglish default → `indic_hi_male` + sentence-chunked streaming playback).
 - **`2026-12-31 19:57 IST`:** **60-Prompt 4-Language Audit: `HI 15/15 (100%)` · `EN 15/15 (100%)` · `MAI 15/15 (100%)` · `100%` Args/TTS/Safety/Screen/Negation!!**
   1. **Hybrid Planner LIVE (`qwen2.5:1.5b` `0.27s` fast first → `gemma3:4b` quality fallback):**
      - `A/B bench`: `qwen2.5:1.5b` **`9/10 (90%) @ 0.27s`** vs `gemma3:4b` `6/10 (60%) @ 3.21s`!

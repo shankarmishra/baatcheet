@@ -1,0 +1,480 @@
+{
+  "schema": "baatcheet.ocr_baseline_benchmark.v1",
+  "generated_at": "2026-12-31T18:16:48.846745+00:00",
+  "overall": {
+    "engine": "gemma3:4b-vision (local Ollama baseline)",
+    "docs_evaluated": 24,
+    "docs_total_locked_eval": 120,
+    "avg_cer": 0.2857,
+    "avg_wer": 0.5838,
+    "avg_char_acc_pct": 71.4,
+    "avg_word_acc_pct": 41.6,
+    "kv_value_recall_pct": 86.6,
+    "kv_hits": 97,
+    "kv_total": 112,
+    "avg_latency_s": 21.12,
+    "trust_boundary": "UNTRUSTED_DATA"
+  },
+  "per_category": {
+    "devanagari_stress": {
+      "docs": 8,
+      "char_acc_pct": 67.7,
+      "word_acc_pct": 7.9,
+      "kv_recall_pct": null,
+      "avg_latency_s": 21.83
+    },
+    "form_kv_table": {
+      "docs": 8,
+      "char_acc_pct": 63.4,
+      "word_acc_pct": 54.3,
+      "kv_recall_pct": 81.2,
+      "avg_latency_s": 18.22
+    },
+    "kirana_gst_receipt": {
+      "docs": 8,
+      "char_acc_pct": 83.2,
+      "word_acc_pct": 62.7,
+      "kv_recall_pct": 90.6,
+      "avg_latency_s": 23.3
+    }
+  },
+  "results": [
+    {
+      "doc_id": "bc_lo_dev_0000",
+      "category": "devanagari_stress",
+      "degradations": [
+        "shadow_gradient",
+        "perspective_skew",
+        "gaussian_blur",
+        "jpeg_q72"
+      ],
+      "cer": 0.1523,
+      "wer": 0.2549,
+      "char_acc_pct": 84.8,
+      "word_acc_pct": 74.5,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "latency_s": 32.61,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0000",
+      "category": "form_kv_table",
+      "degradations": [
+        "shadow_gradient",
+        "perspective_skew",
+        "jpeg_q67"
+      ],
+      "cer": 0.3333,
+      "wer": 0.403,
+      "char_acc_pct": 66.7,
+      "word_acc_pct": 59.7,
+      "kv_hits": 5,
+      "kv_total": 6,
+      "kv_recall_pct": 83.3,
+      "latency_s": 18.29,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0000",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "thermal_fade",
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "gaussian_blur",
+        "jpeg_q76"
+      ],
+      "cer": 0.1577,
+      "wer": 0.2679,
+      "char_acc_pct": 84.2,
+      "word_acc_pct": 73.2,
+      "kv_hits": 7,
+      "kv_total": 8,
+      "kv_recall_pct": 87.5,
+      "latency_s": 20.52,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0001",
+      "category": "devanagari_stress",
+      "degradations": [
+        "jpeg_q70"
+      ],
+      "cer": 0.0724,
+      "wer": 0.2308,
+      "char_acc_pct": 92.8,
+      "word_acc_pct": 76.9,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "latency_s": 12.1,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0001",
+      "category": "form_kv_table",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "jpeg_q48"
+      ],
+      "cer": 0.4714,
+      "wer": 0.5522,
+      "char_acc_pct": 52.9,
+      "word_acc_pct": 44.8,
+      "kv_hits": 5,
+      "kv_total": 6,
+      "kv_recall_pct": 83.3,
+      "latency_s": 16.46,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0001",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "thermal_fade",
+        "paper_noise",
+        "jpeg_q79"
+      ],
+      "cer": 0.1538,
+      "wer": 0.2909,
+      "char_acc_pct": 84.6,
+      "word_acc_pct": 70.9,
+      "kv_hits": 7,
+      "kv_total": 8,
+      "kv_recall_pct": 87.5,
+      "latency_s": 23.19,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0002",
+      "category": "devanagari_stress",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "gaussian_blur",
+        "jpeg_q61"
+      ],
+      "cer": 0.0997,
+      "wer": 0.3226,
+      "char_acc_pct": 90.0,
+      "word_acc_pct": 67.7,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "latency_s": 12.67,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0002",
+      "category": "form_kv_table",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "jpeg_q45"
+      ],
+      "cer": 0.3857,
+      "wer": 0.5522,
+      "char_acc_pct": 61.4,
+      "word_acc_pct": 44.8,
+      "kv_hits": 5,
+      "kv_total": 6,
+      "kv_recall_pct": 83.3,
+      "latency_s": 16.9,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0002",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "thermal_fade",
+        "shadow_gradient",
+        "jpeg_q82"
+      ],
+      "cer": 0.2301,
+      "wer": 0.3793,
+      "char_acc_pct": 77.0,
+      "word_acc_pct": 62.1,
+      "kv_hits": 8,
+      "kv_total": 8,
+      "kv_recall_pct": 100.0,
+      "latency_s": 23.99,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0003",
+      "category": "devanagari_stress",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "jpeg_q49"
+      ],
+      "cer": 1.1667,
+      "wer": 2.7162,
+      "char_acc_pct": 0.0,
+      "word_acc_pct": 0.0,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "latency_s": 36.67,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0003",
+      "category": "form_kv_table",
+      "degradations": [
+        "shadow_gradient",
+        "gaussian_blur",
+        "jpeg_q49"
+      ],
+      "cer": 0.3476,
+      "wer": 0.403,
+      "char_acc_pct": 65.2,
+      "word_acc_pct": 59.7,
+      "kv_hits": 5,
+      "kv_total": 6,
+      "kv_recall_pct": 83.3,
+      "latency_s": 16.33,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0003",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "jpeg_q69"
+      ],
+      "cer": 0.1622,
+      "wer": 0.3333,
+      "char_acc_pct": 83.8,
+      "word_acc_pct": 66.7,
+      "kv_hits": 7,
+      "kv_total": 8,
+      "kv_recall_pct": 87.5,
+      "latency_s": 24.97,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0004",
+      "category": "devanagari_stress",
+      "degradations": [
+        "clean_baseline"
+      ],
+      "cer": 0.0549,
+      "wer": 0.1781,
+      "char_acc_pct": 94.5,
+      "word_acc_pct": 82.2,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "latency_s": 15.09,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0004",
+      "category": "form_kv_table",
+      "degradations": [
+        "paper_noise",
+        "jpeg_q56"
+      ],
+      "cer": 0.3786,
+      "wer": 0.4776,
+      "char_acc_pct": 62.1,
+      "word_acc_pct": 52.2,
+      "kv_hits": 5,
+      "kv_total": 6,
+      "kv_recall_pct": 83.3,
+      "latency_s": 16.34,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0004",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "thermal_fade",
+        "shadow_gradient",
+        "paper_noise",
+        "jpeg_q72"
+      ],
+      "cer": 0.1736,
+      "wer": 0.5385,
+      "char_acc_pct": 82.6,
+      "word_acc_pct": 46.2,
+      "kv_hits": 7,
+      "kv_total": 8,
+      "kv_recall_pct": 87.5,
+      "latency_s": 21.33,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0005",
+      "category": "devanagari_stress",
+      "degradations": [
+        "jpeg_q44"
+      ],
+      "cer": 0.0528,
+      "wer": 0.1579,
+      "char_acc_pct": 94.7,
+      "word_acc_pct": 84.2,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "latency_s": 14.26,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0005",
+      "category": "form_kv_table",
+      "degradations": [
+        "paper_noise",
+        "gaussian_blur",
+        "jpeg_q57"
+      ],
+      "cer": 0.4214,
+      "wer": 0.5224,
+      "char_acc_pct": 57.9,
+      "word_acc_pct": 47.8,
+      "kv_hits": 5,
+      "kv_total": 6,
+      "kv_recall_pct": 83.3,
+      "latency_s": 18.6,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0005",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "gaussian_blur",
+        "jpeg_q44"
+      ],
+      "cer": 0.1631,
+      "wer": 0.2963,
+      "char_acc_pct": 83.7,
+      "word_acc_pct": 70.4,
+      "kv_hits": 8,
+      "kv_total": 8,
+      "kv_recall_pct": 100.0,
+      "latency_s": 23.05,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0006",
+      "category": "devanagari_stress",
+      "degradations": [
+        "shadow_gradient",
+        "jpeg_q70"
+      ],
+      "cer": 0.1008,
+      "wer": 0.3182,
+      "char_acc_pct": 89.9,
+      "word_acc_pct": 68.2,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "latency_s": 12.77,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0006",
+      "category": "form_kv_table",
+      "degradations": [
+        "paper_noise",
+        "jpeg_q53"
+      ],
+      "cer": 0.1429,
+      "wer": 0.2388,
+      "char_acc_pct": 85.7,
+      "word_acc_pct": 76.1,
+      "kv_hits": 5,
+      "kv_total": 6,
+      "kv_recall_pct": 83.3,
+      "latency_s": 17.44,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0006",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "thermal_fade",
+        "paper_noise",
+        "jpeg_q79"
+      ],
+      "cer": 0.1452,
+      "wer": 0.5686,
+      "char_acc_pct": 85.5,
+      "word_acc_pct": 43.1,
+      "kv_hits": 7,
+      "kv_total": 8,
+      "kv_recall_pct": 87.5,
+      "latency_s": 24.56,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0007",
+      "category": "devanagari_stress",
+      "degradations": [
+        "paper_noise",
+        "jpeg_q43"
+      ],
+      "cer": 0.8861,
+      "wer": 3.1875,
+      "char_acc_pct": 11.4,
+      "word_acc_pct": 0.0,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "latency_s": 38.49,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0007",
+      "category": "form_kv_table",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "jpeg_q59"
+      ],
+      "cer": 0.4444,
+      "wer": 0.5075,
+      "char_acc_pct": 55.6,
+      "word_acc_pct": 49.3,
+      "kv_hits": 4,
+      "kv_total": 6,
+      "kv_recall_pct": 66.7,
+      "latency_s": 25.39,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0007",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "thermal_fade",
+        "shadow_gradient",
+        "perspective_skew",
+        "gaussian_blur",
+        "jpeg_q70"
+      ],
+      "cer": 0.1596,
+      "wer": 0.3125,
+      "char_acc_pct": 84.0,
+      "word_acc_pct": 68.8,
+      "kv_hits": 7,
+      "kv_total": 8,
+      "kv_recall_pct": 87.5,
+      "latency_s": 24.76,
+      "error": null
+    }
+  ]
+}

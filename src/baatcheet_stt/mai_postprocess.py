@@ -13,6 +13,8 @@ import unicodedata
 
 # Deduplicate repeated vowel signs / nukta / halant / candrabindu artifacts from CTC greedy decoding
 _DEDUP_MARKS_RE = re.compile(r"([\u093e-\u094c\u094d\u093c\u0901\u0902\u0903])\1+")
+# Invalid adjacent short-i + long-ii CTC artifact (e.g. "नहिी" -> "नहि", "बान्हिीकय" -> "बान्हि...")
+_BAD_I_SEQ_RE = re.compile(r"\u093f\u0940|\u0940\u093f")
 
 # Common Maithili postpositions/particles fused to the preceding noun by CTC decoding
 _FUSED_POSTPOSITIONS = (
@@ -33,6 +35,7 @@ def normalize_maithili_ctc(text: str) -> str:
     if not text:
         return ""
     s = unicodedata.normalize("NFC", text)
+    s = _BAD_I_SEQ_RE.sub("\u093f", s)
     s = _DEDUP_MARKS_RE.sub(r"\1", s)
     s = _POSTPOS_RE.sub(r"\1 \2", s)
     s = re.sub(r"\s+", " ", s).strip()

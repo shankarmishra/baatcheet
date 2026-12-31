@@ -1,0 +1,66 @@
+{
+  "schema": "baatcheet.tts_20line_showcase.v1",
+  "generated_at": "2026-12-31T18:08:09.765640+00:00",
+  "items": [
+    {
+      "id": "1_hi_20line",
+      "lang": "hi",
+      "voice": "indic_hi_male",
+      "lines": 20,
+      "dropped_lines": 0,
+      "duration_s": 107.77,
+      "sample_rate": 24000,
+      "size_kb": 5051.9,
+      "peak": 0.9,
+      "clip_pct": 0.0,
+      "gen_s": 4.48,
+      "first5_stt_word_acc_pct": 94.3,
+      "wav_path": "C:\\Users\\xshan\\Desktop\\Baatcheet\\reports\\tts_20line\\1_hi_20line.wav"
+    },
+    {
+      "id": "2_hinglish_20line",
+      "lang": "hi-en",
+      "voice": "indic_hi_female",
+      "lines": 20,
+      "dropped_lines": 0,
+      "duration_s": 127.3,
+      "sample_rate": 24000,
+      "size_kb": 5967.4,
+      "peak": 0.9,
+      "clip_pct": 0.0,
+      "gen_s": 5.08,
+      "first5_stt_word_acc_pct": 69.7,
+      "wav_path": "C:\\Users\\xshan\\Desktop\\Baatcheet\\reports\\tts_20line\\2_hinglish_20line.wav"
+    },
+    {
+      "id": "3_en_20line",
+      "lang": "en",
+      "voice": "hf_alpha",
+      "lines": 20,
+      "dropped_lines": 0,
+      "duration_s": 119.14,
+      "sample_rate": 24000,
+      "size_kb": 5585.0,
+      "peak": 0.9,
+      "clip_pct": 0.0,
+      "gen_s": 33.6,
+      "first5_stt_word_acc_pct": null,
+      "wav_path": "C:\\Users\\xshan\\Desktop\\Baatcheet\\reports\\tts_20line\\3_en_20line.wav"
+    },
+    {
+      "id": "4_mai_20line",
+      "lang": "mai",
+      "voice": "syspin_mai_male",
+      "lines": 20,
+      "dropped_lines": 0,
+      "duration_s": 106.93,
+      "sample_rate": 22050,
+      "size_kb": 4605.0,
+      "peak": 0.9,
+      "clip_pct": 0.0,
+      "gen_s": 29.77,
+      "first5_stt_word_acc_pct": 70.0,
+      "wav_path": "C:\\Users\\xshan\\Desktop\\Baatcheet\\reports\\tts_20line\\4_mai_20line.wav"
+    }
+  ]
+}

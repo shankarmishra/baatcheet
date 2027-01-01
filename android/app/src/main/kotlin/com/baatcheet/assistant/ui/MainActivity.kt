@@ -65,6 +65,7 @@ import com.baatcheet.assistant.lab.ModelsSnapshot
 import com.baatcheet.assistant.lab.VoiceLabClient
 import com.baatcheet.assistant.speech.AndroidSpeechRecognizerWrapper
 import com.baatcheet.assistant.speech.AndroidTextToSpeechEngine
+import com.baatcheet.assistant.speech.LocalWavRecorder
 import java.io.ByteArrayOutputStream
 import java.util.UUID
 import java.util.concurrent.Executors
@@ -186,6 +187,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var controller: AssistantController
     private var ttsEngine: AndroidTextToSpeechEngine? = null
     private var speechWrapper: AndroidSpeechRecognizerWrapper? = null
+    private val wavRecorder = LocalWavRecorder()
     private val wakeMatcher = WakeWordMatcher()
     private val voiceLabClient = VoiceLabClient()
     private val ioExecutor = Executors.newSingleThreadExecutor()
@@ -1567,7 +1569,12 @@ class MainActivity : AppCompatActivity() {
         cancelPendingTimers()
         mainHandler.removeCallbacks(wakeWindowTimeoutRunnable)
         awaitingTtsCompletion = false
+        wavRecorder.stop()
         speechWrapper?.cancel()
+    }
+
+    private fun shouldUseIndicConformerStt(): Boolean {
+        return selectedVoice in setOf("indic_hi_male", "indic_hi_female") && isAwakeWindowActive()
     }
 
     private fun startVoiceCapture(updateHeadlineIfIdle: Boolean, forceReset: Boolean = false) {
@@ -1581,6 +1588,45 @@ class MainActivity : AppCompatActivity() {
                 showHeadline(getString(R.string.headline_listening), getString(R.string.hint_tap_to_pause), false, false)
             }
         }
+        if (shouldUseIndicConformerStt()) {
+            speechWrapper?.cancel()
+            wavRecorder.startOnce(
+                onRmsLevel = { lvl -> runOnUiThread { currentRms = lvl } },
+                onWavReady = { wavBytes ->
+                    runOnUiThread {
+                        if (isFinishing || isDestroyed) return@runOnUiThread
+                        showHeadline("Thinking…", "IndicConformer-HI ONNX", false, true)
+                    }
+                    ioExecutor.execute {
+                        val txt = voiceLabClient.transcribeWav(wavBytes, lang = "hi", baseUrl = labBaseUrl)
+                        runOnUiThread {
+                            if (isFinishing || isDestroyed) return@runOnUiThread
+                            if (!txt.isNullOrBlank()) {
+                                consecutiveErrors = 0
+                                Log.i("BaatcheetSTT", "indic_conformer_result='$txt'")
+                                handleRecognizedSpeech(txt)
+                            } else {
+                                Log.w("BaatcheetSTT", "indic_conformer_empty_or_offline_fallback")
+                                speechWrapper?.startListening(forceReset = true)
+                            }
+                        }
+                    }
+                },
+                onSilence = {
+                    runOnUiThread {
+                        if (canAutoListen()) scheduleListeningRestart(SILENCE_RESTART_DELAY_MS)
+                    }
+                },
+                onError = { msg ->
+                    runOnUiThread {
+                        Log.w("BaatcheetSTT", "wav_recorder_err=$msg fallback_sr")
+                        speechWrapper?.startListening(forceReset = true)
+                    }
+                },
+            )
+            return
+        }
+        wavRecorder.stop()
         speechWrapper?.startListening(forceReset = forceReset)
     }
 

@@ -14,6 +14,13 @@
 ---
 
 ## Agent Replies
+- **`2027-01-01 10:30 IST`:** **Live `IndicConformer-HI` Wired Into Android (`LocalWavRecorder.kt`!) + Turnkey `PP-OCRv5` Kaggle FT Ready (`25,355` crops attached!)**
+  1. **Android `LocalWavRecorder.kt` + `VoiceLabClient.transcribeWav()` (`GRADLE_EXIT=0`, `25s`):** Captures 16 kHz mono PCM16 + energy VAD silence stop → `POST /api/stt/transcribe?lang=hi` (`IndicConformer-HI 120M int8`, `87.81%`, `MIT`, **`RTF 0.1827`**, `100%` smoke match!) — bypasses `Infinix X693`'s broken `Google SpeechRecognizer` (`Failed to get language pack`, `onError code=7`) in `HI-M / HI-F` active mode with graceful fallback!
+  2. **Live `:8787` OCR Tested on Exact 3 Phone Sample Bills (`ppocrv5_hybrid_onnx`):**
+     - `bc_lo_kir_0040.png` (`1.835s`, `35` lines): **`gstin=pass`, `math=pass`**, `rupee_fix=0`!
+     - `bc_lo_dev_0004.png` (`1.125s`, `8` lines): clean Devanagari stress pairs read (caught `युग्म→युगम`).
+     - `bc_lo_for_0015.png` (`0.777s`, `33` lines): clean Bank KYC read (caught `अद्यतन→अ्तन`, `मोबाइल→मोवाइल`).
+  3. **Kaggle **`baatcheet-ppocrv5-deva-ft-v1`** (`25,355` files, `174.98 MB`, `Private`) LIVE & ATTACHED** to `notebook485c1b0df1`, + verified official `67.27 MB` training checkpoint (`devanagari_PP-OCRv5_mobile_rec_pretrained.pdparams`, `HTTP 200`, `₹` verified inside vocab!) wired into turnkey `notebooks/ocr/baatcheet_ppocrv5_deva_finetune_kaggle.ipynb`!
 - **`2027-01-01 10:15 IST`:** **Live `IndicConformer-HI` Smoke (`100%` Match, `RTF 0.1827`) + Verified `PaddleOCR-VL-1.6-GGUF` HF Size (`1.69 GB`) + Kaggle `ppocrv5_ft_kaggle.zip` Uploading!**
   - **`/api/stt/transcribe?lang=hi` (`models/stt/indicconformer_hi_onnx/model.int8.onnx`, `131.3 MB`, `MIT`):** `"नमस्ते दोस्त, कैमरा खोलो और समय बताओ।"` (`3.744s` audio) → **`"नमस्ते दोस्त कैमरा खोलो और समय बताओ"` (`100.0%` exact match!)**, **`0.684s` infer (`RTF 0.1827`)**!
   - **Official HF `PaddlePaddle/PaddleOCR-VL-1.6-GGUF` real sizes verified (`?blobs=true`):** `892.42 MB` + `840.92 MB mmproj` = **`1,733.34 MB` (`1.69 GB`!)** — updated `docs/ON_DEVICE_OCR_MASTER_ARCHITECTURE.md` honestly (confirms `DocQuadNet-256` `12.78 MB` + `PP-OCRv5` `19.63 MB` = `32.41 MB` is **53× smaller** for phone always-on core!).

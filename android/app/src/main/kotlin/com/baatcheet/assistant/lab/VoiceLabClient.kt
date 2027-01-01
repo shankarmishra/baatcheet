@@ -7,6 +7,7 @@ import java.io.InputStreamReader
 import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
 import java.util.Base64
 
 data class ModelCardSnapshot(
@@ -799,6 +800,32 @@ class VoiceLabClient {
             body
         } finally {
             conn.disconnect()
+        }
+    }
+
+    /**
+     * Transcribes a 16 kHz mono WAV clip via `POST /api/stt/transcribe?lang=hi`
+     * (local private IndicConformer-HI 120M int8 ONNX, MIT, RTF ~0.18).
+     * Returns recognized text or null when offline / failed.
+     */
+    fun transcribeWav(
+        wavBytes: ByteArray,
+        lang: String = "hi",
+        baseUrl: String = DEFAULT_BASE_URL,
+    ): String? {
+        if (wavBytes.size <= 44) return null
+        return try {
+            val url = "${cleanUrl(baseUrl)}/api/stt/transcribe?lang=${URLEncoder.encode(lang, "UTF-8")}"
+            val raw = postBinary(
+                urlStr = url,
+                payload = wavBytes,
+                contentType = "audio/wav",
+                readTimeoutMs = 15_000,
+            )
+            JSONObject(raw).optString("text", "").trim().takeIf { it.isNotEmpty() }
+        } catch (t: Throwable) {
+            Log.w(LOG_TAG, "stt_transcribe_err=${t.javaClass.simpleName}: ${t.message}")
+            null
         }
     }
 

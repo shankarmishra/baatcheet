@@ -433,8 +433,9 @@ class PpOcrV5HybridOnnxEngine(OcrEngine):
     _DEVA_RE_STR = r"[\u0900-\u097f]"
     _EN_ALNUM_RE_STR = r"[A-Za-z0-9]"
 
-    def __init__(self, model_dir: str | Path | None = None) -> None:
+    def __init__(self, model_dir: str | Path | None = None, *, auto_docquad: bool = True) -> None:
         self._model_dir = Path(model_dir) if model_dir is not None else self.DEFAULT_MODEL_DIR
+        self._auto_docquad = auto_docquad
         self._deva_engine = None
         self._en_engine = None
 
@@ -452,7 +453,7 @@ class PpOcrV5HybridOnnxEngine(OcrEngine):
 
     @property
     def supported_languages(self) -> tuple[str, ...]:
-        return ("hi", "mr", "mai", "en", "hinglish")
+        return ("hi", "en", "hinglish")
 
     def _required_files(self) -> tuple[Path, Path, Path]:
         return (
@@ -555,6 +556,12 @@ class PpOcrV5HybridOnnxEngine(OcrEngine):
         img = prepared.image_array
         if img.ndim == 2:
             img = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
+        if self._auto_docquad:
+            from .docquad_scanner import warp_document_do_no_harm
+
+            scan_res = warp_document_do_no_harm(img)
+            if scan_res.applied:
+                img = scan_res.image
         out = self._deva_engine(img)
         txts = list(out.txts) if out is not None and out.txts is not None else []
         scores = list(out.scores) if out is not None and out.scores is not None else []

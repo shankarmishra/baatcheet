@@ -4,11 +4,11 @@
 > **Ownership:** 100% private (`baatcheet_stt_private: true`, `baatcheet_tts_private: true`, `baatcheet_brain_private: true`, `m9_public_release: false`).  
 > **Commercial Goal:** Offline-first, zero-cloud, paid-product-grade voice-to-task AI ecosystem (**`Hindi + Hinglish + Indian English`** + `DocQuadNet-256` + `PP-OCRv5` ONNX + `PaddleOCR-VL-1.6` lazy OCR). *(Maithili removed from active scope on `2027-01-01` per user instruction.)*
 
-- **Last updated:** `2027-01-01 09:49 IST`
-- **Repository commit:** `52c6b6a` + Maithili removal & STT/TTS PDF batch (branch: `main`, private GitHub `shankarmishra/baatcheet`)
+- **Last updated:** `2027-01-01 10:02 IST`
+- **Repository commit:** `f73ab6b` + `DocQuadNet-256` live guard, `ReceiptVerifier.kt`, `Brain v8` harvest (branch: `main`, private GitHub `shankarmishra/baatcheet`)
 - **Current active marathon:** 4-Hour Autonomous Sprint Loop (`HI + Hinglish + EN` + finalized on-device OCR)
-- **Build status:** Fresh Maithili-free Android `power` debug APK built (**`GRADLE_EXIT=0`, `32s`**) with **OCR Photo Inspector** + `indic_hi_male` streaming (`adb devices` currently empty — waiting for wireless ADB reconnect for clean uninstall + reinstall + bill sample push!).
-- **Test status:** `tests/test_brain_vision_routes.py` + `tests/test_ocr_verifiers.py` **`42/42` PASS (`4.46s`)** after `MAITHILI_ENABLED = False` gate.
+- **Build status:** Fresh Maithili-free Android `power` debug APK **cleanly reinstalled & verified LIVE on `Infinix X693`** (`adb-067953119F124857-rl4fxt._adb-tls-connect._tcp`) with **OCR Photo Inspector**, **`indic_hi_male`** live readout, **zero Maithili cards/folders**, both PDFs + 3 sample bills pushed, `adb reverse tcp:8787 tcp:8787`. Android `ReceiptVerifierTest` (`4/4`): **`GRADLE_EXIT=0`**.
+- **Test status:** `tests/test_docquad_scanner.py` + `tests/test_ocr_verifiers.py` + `tests/test_brain_vision_routes.py` → **`45/45` PASS (`4.93s`)**.
 
 ## Verified working (Real Measured Metrics)
 - **Wake Word (`hey_avi_v1.onnx`, 100% Private, bundled on phone!):**

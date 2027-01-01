@@ -14,6 +14,16 @@
 ---
 
 ## Agent Replies
+- **`2027-01-01 10:02 IST`:** **Phone Clean Reset LIVE + `Brain v8` Harvested + `DocQuadNet-256` Verified (`0/24` Flat False Warps, `+9.65/+11.33 pts` Tilted!) + Android `ReceiptVerifier.kt`!**
+  1. **Clean Phone Reset on `Infinix X693` (`adb-067953119F124857`):** Uninstalled old APK, wiped old Maithili/Baatcheet Download folders (personal files safe!), installed fresh **Maithili-free APK** (`app-power-debug.apk`, `86.85 MB`), pushed BOTH latest PDFs + 3 sample Indian bills (`/sdcard/Download/baatcheet_ocr_samples/`), and verified live on screen: **zero Maithili cards**, **`OCR Photo Inspector (PP-OCRv5 ONNX)`** LIVE, and **`indic_hi_male`** live!
+  2. **`DocQuadNet-256 + PP-OCRv5` Hybrid ONNX (`24` unseen `locked_eval` docs — `reports/docquad_ppocrv5_ab.json`):**
+     - Added physics do-no-harm guard (`in_luma - out_luma >= 18`, `max_skew <= 25°`).
+     - **`flat_clean`:** **`0 / 24` false warps** (`87.31%` Char / `67.29%` Word — **ZERO regression!**)
+     - **`tilted_desk_phone_photo`:** **`24 / 24` warped** → **`78.06% → 87.71%` Char (`+9.65 pts`!)**, **`55.43% → 66.76%` Word (`+11.33 pts`!)**, latency **`0.69s → 0.61s` (`11.6%` faster!)**.
+     - Wired live (`auto_docquad=True`) inside `PpOcrV5HybridOnnxEngine.recognize()` (`45/45` pytest PASS!).
+  3. **Android Offline `ReceiptVerifier.kt` (`4/4` unit tests `GRADLE_EXIT=0`):** Catches Indian GSTIN, Bill No, Date, arithmetic, AND **canceling `₹→7` GST-slab mismatch** (even when `7863 + 21.58 + 21.58 = 7906.16`!).
+  4. **Kaggle `Baatcheet-Brain v8` Harvested (`notebook0923e45341`, `1866.7s`, `294` eval rows → `reports/brain_eval_v8_report.json`):** `Valid JSON 100.0%`, `Overall Action 83.67%`, **`Negation 70.37% → 80.0% (+9.63 pts!)`**, `Screen 87.5%`, `Safety 96.77%` (`0` leaks), `ocr_docgraph 25.0%` (weak slice caught — Brain v9 target!).
+  5. **Next:** Upload `ppocrv5_ft_kaggle.zip` (`164.4 MB`, `25,355` files) cleanly to Kaggle (wait for upload confirmation!) & launch real `PP-OCRv5` Devanagari GPU FT.
 - **`2027-01-01 09:49 IST`:** **Maithili Removed Everywhere Active + Crisp 3-Page STT/TTS PDF + Maithili-Free APK Built (`GRADLE_EXIT=0`)!**
   1. **Active Scope Locked → Strictly `Hindi + Hinglish + Indian English`:**
      - `MAITHILI_ENABLED = False` gated in `src/baatcheet_lab/voice_lab_server.py` (no `syspin_mai_*` voices, no `baatcheet-stt-indic-mai` card, `/api/tts/synthesize` stays inside `HI + Hinglish + EN`, `42/42` pytest PASS!).

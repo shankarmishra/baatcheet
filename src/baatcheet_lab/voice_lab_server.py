@@ -582,12 +582,18 @@ def _ollama_chat_raw(
     temperature: float = 0.2,
     timeout: int = 35,
     format_json: bool = False,
+    repeat_penalty: float | None = None,
+    repeat_last_n: int = 64,
 ) -> dict[str, Any]:
+    opts: dict[str, Any] = {"num_predict": num_predict, "temperature": temperature}
+    if repeat_penalty is not None:
+        opts["repeat_penalty"] = repeat_penalty
+        opts["repeat_last_n"] = repeat_last_n
     payload_obj: dict[str, Any] = {
         "model": model,
         "stream": False,
         "keep_alive": -1,
-        "options": {"num_predict": num_predict, "temperature": temperature},
+        "options": opts,
         "messages": messages,
     }
     if format_json:
@@ -1144,15 +1150,20 @@ def vision_read_image(
             messages,
             model="gemma3:4b",
             num_predict=260,
-            temperature=0.1,
+            temperature=0.0,
             timeout=45,
             format_json=False,
+            repeat_penalty=1.15,
+            repeat_last_n=64,
         )
         reply = str((data.get("message") or {}).get("content") or "").strip()
+        from baatcheet_ocr.repetition_guard import detect_repetition_loop
+        rep_check = detect_repetition_loop(reply)
         return 200, {
             "ok": True,
             "reply": reply,
             "lang": eff_lang,
+            "repetition_loop_detected": rep_check.is_looping,
             "trust_boundary": "UNTRUSTED_DATA",
             "model": "gemma3:4b-vision",
             "latency_s": round(time.perf_counter() - t0, 4),
@@ -1241,7 +1252,7 @@ def ocr_read_docgraph(
             "docgraph_available": True,
             "raw_text": ocr_res.raw_text,
             "docgraph": dg_dict,
-            "repetition_loop_detected": rep_report.loop_detected,
+            "repetition_loop_detected": rep_report.is_looping,
             "quality_report": quality_summary,
             "warnings": list(ocr_res.warnings),
             "accuracy_status": ocr_res.accuracy_status,

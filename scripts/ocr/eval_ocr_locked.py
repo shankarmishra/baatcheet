@@ -18,11 +18,15 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
+import sys
 import time
 import unicodedata
 import urllib.request
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+from baatcheet_ocr.repetition_guard import detect_repetition_loop
+
 MANIFEST = REPO_ROOT / "data" / "ocr_private_v1" / "manifests" / "locked_eval.jsonl"
 JSON_OUT = REPO_ROOT / "reports" / "ocr_baseline_benchmark.json"
 MD_OUT = REPO_ROOT / "reports" / "OCR_BENCHMARK_REPORT.md"
@@ -62,13 +66,40 @@ def _wer(ref: str, hyp: str) -> float:
     return _levenshtein(rw, hw) / float(len(rw))
 
 
-def _call_gemma_vision(img_path: Path, timeout: int = 60) -> str:
-    b64 = base64.b64encode(img_path.read_bytes()).decode("ascii")
+def _preprocess_illum_clahe(img_path: Path) -> bytes:
+    import cv2
+
+    img = cv2.imread(str(img_path))
+    if img is None:
+        return img_path.read_bytes()
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    bg = cv2.GaussianBlur(gray, (0, 0), sigmaX=25)
+    norm = cv2.divide(gray, bg, scale=255)
+    den = cv2.bilateralFilter(norm, 5, 35, 35)
+    clahe = cv2.createCLAHE(clipLimit=1.8, tileGridSize=(8, 8)).apply(den)
+    ok, buf = cv2.imencode(".png", clahe)
+    return buf.tobytes() if ok else img_path.read_bytes()
+
+
+def _call_gemma_vision(
+    img_bytes: bytes,
+    *,
+    repeat_penalty: float = 1.15,
+    repeat_last_n: int = 64,
+    num_predict: int = 420,
+    timeout: int = 60,
+) -> str:
+    b64 = base64.b64encode(img_bytes).decode("ascii")
     payload = {
         "model": "gemma3:4b",
         "stream": False,
         "keep_alive": -1,
-        "options": {"num_predict": 420, "temperature": 0.0},
+        "options": {
+            "num_predict": num_predict,
+            "temperature": 0.0,
+            "repeat_penalty": repeat_penalty,
+            "repeat_last_n": repeat_last_n,
+        },
         "messages": [
             {
                 "role": "user",
@@ -114,14 +145,25 @@ def _stratified_sample(rows: list[dict], max_docs: int) -> list[dict]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-docs", type=int, default=24)
+    ap.add_argument("--repeat-penalty", type=float, default=1.15)
+    ap.add_argument("--no-retry-on-loop", action="store_true")
+    ap.add_argument("--json-out", type=str, default=str(JSON_OUT))
+    ap.add_argument("--md-out", type=str, default=str(MD_OUT))
     args = ap.parse_args()
+
+    json_out_path = Path(args.json_out)
+    md_out_path = Path(args.md_out)
 
     all_rows = [json.loads(line) for line in MANIFEST.read_text(encoding="utf-8").splitlines() if line.strip()]
     sample = _stratified_sample(all_rows, args.max_docs)
     results = []
     by_cat: dict[str, list[dict]] = defaultdict(list)
 
-    print(f"Benchmarking gemma3:4b-vision on {len(sample)} stratified locked_eval docs (of {len(all_rows)})...", flush=True)
+    print(
+        f"Benchmarking gemma3:4b-vision (rp={args.repeat_penalty}, retry_on_loop={not args.no_retry_on_loop}) "
+        f"on {len(sample)} stratified locked_eval docs (of {len(all_rows)})...",
+        flush=True,
+    )
     for i, rec in enumerate(sample, 1):
         img_p = REPO_ROOT / rec["image_path"]
         ref = str(rec.get("raw_text") or "")
@@ -129,14 +171,25 @@ def main() -> int:
         t0 = time.perf_counter()
         err = None
         hyp = ""
+        retried = False
+        loop_after = False
         try:
-            hyp = _call_gemma_vision(img_p)
+            hyp = _call_gemma_vision(img_p.read_bytes(), repeat_penalty=args.repeat_penalty)
+            lg = detect_repetition_loop(hyp)
+            if lg.is_looping and not args.no_retry_on_loop:
+                retried = True
+                clean_bytes = _preprocess_illum_clahe(img_p)
+                hyp2 = _call_gemma_vision(clean_bytes, repeat_penalty=max(1.22, args.repeat_penalty + 0.07))
+                lg2 = detect_repetition_loop(hyp2)
+                if not lg2.is_looping or len(hyp2) < len(hyp):
+                    hyp = hyp2
+                    lg = lg2
+            loop_after = bool(lg.is_looping)
         except Exception as exc:
             err = str(exc)
         dt = round(time.perf_counter() - t0, 2)
         c = round(_cer(ref, hyp), 4)
         w = round(_wer(ref, hyp), 4)
-        # Field value recall: check whether each expected value appears cleanly in OCR output
         hyp_compact = re.sub(r"\s+", "", _norm_text(hyp)).lower()
         kv_hits = 0
         for _, v in exp_kv.items():
@@ -155,6 +208,8 @@ def main() -> int:
             "kv_hits": kv_hits,
             "kv_total": len(exp_kv),
             "kv_recall_pct": round(kv_recall * 100.0, 1) if kv_recall is not None else None,
+            "retried_on_loop": retried,
+            "loop_detected_after": loop_after,
             "latency_s": dt,
             "error": err,
         }
@@ -162,7 +217,7 @@ def main() -> int:
         by_cat[rec["category"]].append(row)
         print(
             f"[{i:02d}/{len(sample)}] {rec['category']:20s} | CharAcc={row['char_acc_pct']:5.1f}% "
-            f"| WordAcc={row['word_acc_pct']:5.1f}% | KV={kv_hits}/{len(exp_kv)} | {dt:5.2f}s",
+            f"| WordAcc={row['word_acc_pct']:5.1f}% | KV={kv_hits}/{len(exp_kv)} | loop={loop_after} retry={retried} | {dt:5.2f}s",
             flush=True,
         )
 
@@ -172,7 +227,7 @@ def main() -> int:
     avg_cer = sum(r["cer"] for r in ok_rows) / max(len(ok_rows), 1)
     avg_wer = sum(r["wer"] for r in ok_rows) / max(len(ok_rows), 1)
     overall = {
-        "engine": "gemma3:4b-vision (local Ollama baseline)",
+        "engine": f"gemma3:4b-vision (rp={args.repeat_penalty}, retry_on_loop={not args.no_retry_on_loop})",
         "docs_evaluated": len(ok_rows),
         "docs_total_locked_eval": len(all_rows),
         "avg_cer": round(avg_cer, 4),
@@ -182,6 +237,8 @@ def main() -> int:
         "kv_value_recall_pct": round(100.0 * kv_hit / max(kv_tot, 1), 1),
         "kv_hits": kv_hit,
         "kv_total": kv_tot,
+        "loop_count_after": sum(1 for r in ok_rows if r["loop_detected_after"]),
+        "retry_count": sum(1 for r in ok_rows if r["retried_on_loop"]),
         "avg_latency_s": round(sum(r["latency_s"] for r in ok_rows) / max(len(ok_rows), 1), 2),
         "trust_boundary": "UNTRUSTED_DATA",
     }
@@ -206,10 +263,10 @@ def main() -> int:
         "per_category": cat_summary,
         "results": results,
     }
-    JSON_OUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    json_out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     lines = [
-        "# Baatcheet-DocGraph v1 — Real Locked-Eval OCR Baseline Report",
+        "# Baatcheet-DocGraph v1 — Real Locked-Eval OCR Benchmark Report",
         "",
         f"**Generated:** `{report['generated_at']}` · **Engine:** `{overall['engine']}`",
         f"**Docs Evaluated:** `{overall['docs_evaluated']}` stratified (from `{overall['docs_total_locked_eval']}` `locked_eval` Indian synthetic docs with thermal fade, shadow, skew, blur, JPEG)",
@@ -218,6 +275,7 @@ def main() -> int:
         f"- **Avg CER:** `{overall['avg_cer']}` (**`{overall['avg_char_acc_pct']}%`** Char Acc)",
         f"- **Avg WER:** `{overall['avg_wer']}` (**`{overall['avg_word_acc_pct']}%`** Word Acc)",
         f"- **KV Value Recall:** **`{overall['kv_value_recall_pct']}%`** (`{overall['kv_hits']}/{overall['kv_total']}`)",
+        f"- **Remaining Loops:** `{overall['loop_count_after']}` (retries triggered: `{overall['retry_count']}`)",
         f"- **Avg Latency:** **`{overall['avg_latency_s']}s / doc`** · **Trust Boundary:** `{overall['trust_boundary']}`",
         "",
         "## Per-Category Breakdown",
@@ -226,7 +284,7 @@ def main() -> int:
     ]
     for cat, cs in cat_summary.items():
         lines.append(f"| `{cat}` | {cs['docs']} | {cs['char_acc_pct']}% | {cs['word_acc_pct']}% | {cs['kv_recall_pct']}% | {cs['avg_latency_s']}s |")
-    MD_OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    md_out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("OVERALL:", json.dumps(overall), flush=True)
     return 0
 

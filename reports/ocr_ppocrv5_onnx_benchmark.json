@@ -1,0 +1,518 @@
+{
+  "schema": "baatcheet.ocr_ppocrv5_onnx_benchmark.v1",
+  "generated_at": "2027-01-01T03:16:58.136938+00:00",
+  "models": {
+    "det_file": "models\\ocr\\pp_ocrv5_deva\\ppocrv5_mobile_det.onnx",
+    "det_size_mb": 4.6,
+    "det_sha256": "a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d",
+    "rec_file": "models\\ocr\\pp_ocrv5_deva\\devanagari_ppocrv5_mobile_rec.onnx",
+    "rec_size_mb": 7.55,
+    "rec_sha256": "cb789212ce96c69d3e74728ae4309d179281d68cb3945d0616b67cafab41c986",
+    "dict_entries": 568,
+    "total_size_mb": 12.15,
+    "license": "Apache-2.0"
+  },
+  "overall": {
+    "engine": "PP-OCRv5 Devanagari ONNX (RapidOCR CPU, Apache-2.0)",
+    "docs_evaluated": 24,
+    "docs_total_locked_eval": 120,
+    "avg_cer": 0.1274,
+    "avg_wer": 0.3304,
+    "avg_char_acc_pct": 87.3,
+    "avg_word_acc_pct": 67.0,
+    "kv_value_recall_pct": 79.5,
+    "kv_hits": 89,
+    "kv_total": 112,
+    "loop_count_after": 0,
+    "avg_latency_s": 0.684,
+    "total_model_size_mb": 12.15,
+    "trust_boundary": "UNTRUSTED_DATA",
+    "offline": true
+  },
+  "per_category": {
+    "devanagari_stress": {
+      "docs": 8,
+      "char_acc_pct": 94.2,
+      "word_acc_pct": 72.1,
+      "kv_recall_pct": null,
+      "avg_latency_s": 0.885
+    },
+    "form_kv_table": {
+      "docs": 8,
+      "char_acc_pct": 77.0,
+      "word_acc_pct": 62.3,
+      "kv_recall_pct": 89.6,
+      "avg_latency_s": 0.567
+    },
+    "kirana_gst_receipt": {
+      "docs": 8,
+      "char_acc_pct": 90.6,
+      "word_acc_pct": 66.4,
+      "kv_recall_pct": 71.9,
+      "avg_latency_s": 0.6
+    }
+  },
+  "results": [
+    {
+      "doc_id": "bc_lo_dev_0000",
+      "category": "devanagari_stress",
+      "degradations": [
+        "shadow_gradient",
+        "perspective_skew",
+        "gaussian_blur",
+        "jpeg_q72"
+      ],
+      "cer": 0.0632,
+      "wer": 0.3333,
+      "char_acc_pct": 93.7,
+      "word_acc_pct": 66.7,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "lines_detected": 6,
+      "latency_s": 1.234,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0000",
+      "category": "form_kv_table",
+      "degradations": [
+        "shadow_gradient",
+        "perspective_skew",
+        "jpeg_q67"
+      ],
+      "cer": 0.231,
+      "wer": 0.4179,
+      "char_acc_pct": 76.9,
+      "word_acc_pct": 58.2,
+      "kv_hits": 6,
+      "kv_total": 6,
+      "kv_recall_pct": 100.0,
+      "lines_detected": 33,
+      "latency_s": 0.861,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0000",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "thermal_fade",
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "gaussian_blur",
+        "jpeg_q76"
+      ],
+      "cer": 0.1101,
+      "wer": 0.4643,
+      "char_acc_pct": 89.0,
+      "word_acc_pct": 53.6,
+      "kv_hits": 4,
+      "kv_total": 8,
+      "kv_recall_pct": 50.0,
+      "lines_detected": 28,
+      "latency_s": 0.538,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0001",
+      "category": "devanagari_stress",
+      "degradations": [
+        "jpeg_q70"
+      ],
+      "cer": 0.0517,
+      "wer": 0.2154,
+      "char_acc_pct": 94.8,
+      "word_acc_pct": 78.5,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "lines_detected": 7,
+      "latency_s": 0.911,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0001",
+      "category": "form_kv_table",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "jpeg_q48"
+      ],
+      "cer": 0.2405,
+      "wer": 0.3881,
+      "char_acc_pct": 76.0,
+      "word_acc_pct": 61.2,
+      "kv_hits": 5,
+      "kv_total": 6,
+      "kv_recall_pct": 83.3,
+      "lines_detected": 33,
+      "latency_s": 0.565,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0001",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "thermal_fade",
+        "paper_noise",
+        "jpeg_q79"
+      ],
+      "cer": 0.0621,
+      "wer": 0.2182,
+      "char_acc_pct": 93.8,
+      "word_acc_pct": 78.2,
+      "kv_hits": 7,
+      "kv_total": 8,
+      "kv_recall_pct": 87.5,
+      "lines_detected": 32,
+      "latency_s": 0.754,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0002",
+      "category": "devanagari_stress",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "gaussian_blur",
+        "jpeg_q61"
+      ],
+      "cer": 0.0818,
+      "wer": 0.4032,
+      "char_acc_pct": 91.8,
+      "word_acc_pct": 59.7,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "lines_detected": 7,
+      "latency_s": 0.783,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0002",
+      "category": "form_kv_table",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "jpeg_q45"
+      ],
+      "cer": 0.2357,
+      "wer": 0.4179,
+      "char_acc_pct": 76.4,
+      "word_acc_pct": 58.2,
+      "kv_hits": 5,
+      "kv_total": 6,
+      "kv_recall_pct": 83.3,
+      "lines_detected": 33,
+      "latency_s": 0.587,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0002",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "thermal_fade",
+        "shadow_gradient",
+        "jpeg_q82"
+      ],
+      "cer": 0.1023,
+      "wer": 0.3793,
+      "char_acc_pct": 89.8,
+      "word_acc_pct": 62.1,
+      "kv_hits": 7,
+      "kv_total": 8,
+      "kv_recall_pct": 87.5,
+      "lines_detected": 29,
+      "latency_s": 0.635,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0003",
+      "category": "devanagari_stress",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "jpeg_q49"
+      ],
+      "cer": 0.0548,
+      "wer": 0.2568,
+      "char_acc_pct": 94.5,
+      "word_acc_pct": 74.3,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "lines_detected": 8,
+      "latency_s": 0.868,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0003",
+      "category": "form_kv_table",
+      "degradations": [
+        "shadow_gradient",
+        "gaussian_blur",
+        "jpeg_q49"
+      ],
+      "cer": 0.2333,
+      "wer": 0.3731,
+      "char_acc_pct": 76.7,
+      "word_acc_pct": 62.7,
+      "kv_hits": 5,
+      "kv_total": 6,
+      "kv_recall_pct": 83.3,
+      "lines_detected": 33,
+      "latency_s": 0.443,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0003",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "jpeg_q69"
+      ],
+      "cer": 0.0638,
+      "wer": 0.2381,
+      "char_acc_pct": 93.6,
+      "word_acc_pct": 76.2,
+      "kv_hits": 8,
+      "kv_total": 8,
+      "kv_recall_pct": 100.0,
+      "lines_detected": 38,
+      "latency_s": 0.488,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0004",
+      "category": "devanagari_stress",
+      "degradations": [
+        "clean_baseline"
+      ],
+      "cer": 0.0595,
+      "wer": 0.3288,
+      "char_acc_pct": 94.0,
+      "word_acc_pct": 67.1,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "lines_detected": 8,
+      "latency_s": 0.791,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0004",
+      "category": "form_kv_table",
+      "degradations": [
+        "paper_noise",
+        "jpeg_q56"
+      ],
+      "cer": 0.2167,
+      "wer": 0.2985,
+      "char_acc_pct": 78.3,
+      "word_acc_pct": 70.2,
+      "kv_hits": 6,
+      "kv_total": 6,
+      "kv_recall_pct": 100.0,
+      "lines_detected": 33,
+      "latency_s": 0.608,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0004",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "thermal_fade",
+        "shadow_gradient",
+        "paper_noise",
+        "jpeg_q72"
+      ],
+      "cer": 0.09,
+      "wer": 0.3269,
+      "char_acc_pct": 91.0,
+      "word_acc_pct": 67.3,
+      "kv_hits": 5,
+      "kv_total": 8,
+      "kv_recall_pct": 62.5,
+      "lines_detected": 28,
+      "latency_s": 0.597,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0005",
+      "category": "devanagari_stress",
+      "degradations": [
+        "jpeg_q44"
+      ],
+      "cer": 0.0573,
+      "wer": 0.2763,
+      "char_acc_pct": 94.3,
+      "word_acc_pct": 72.4,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "lines_detected": 8,
+      "latency_s": 0.77,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0005",
+      "category": "form_kv_table",
+      "degradations": [
+        "paper_noise",
+        "gaussian_blur",
+        "jpeg_q57"
+      ],
+      "cer": 0.2333,
+      "wer": 0.403,
+      "char_acc_pct": 76.7,
+      "word_acc_pct": 59.7,
+      "kv_hits": 6,
+      "kv_total": 6,
+      "kv_recall_pct": 100.0,
+      "lines_detected": 33,
+      "latency_s": 0.483,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0005",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "gaussian_blur",
+        "jpeg_q44"
+      ],
+      "cer": 0.0876,
+      "wer": 0.3519,
+      "char_acc_pct": 91.2,
+      "word_acc_pct": 64.8,
+      "kv_hits": 5,
+      "kv_total": 8,
+      "kv_recall_pct": 62.5,
+      "lines_detected": 31,
+      "latency_s": 0.529,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0006",
+      "category": "devanagari_stress",
+      "degradations": [
+        "shadow_gradient",
+        "jpeg_q70"
+      ],
+      "cer": 0.0531,
+      "wer": 0.2121,
+      "char_acc_pct": 94.7,
+      "word_acc_pct": 78.8,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "lines_detected": 7,
+      "latency_s": 0.835,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0006",
+      "category": "form_kv_table",
+      "degradations": [
+        "paper_noise",
+        "jpeg_q53"
+      ],
+      "cer": 0.2262,
+      "wer": 0.3731,
+      "char_acc_pct": 77.4,
+      "word_acc_pct": 62.7,
+      "kv_hits": 5,
+      "kv_total": 6,
+      "kv_recall_pct": 83.3,
+      "lines_detected": 33,
+      "latency_s": 0.543,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0006",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "thermal_fade",
+        "paper_noise",
+        "jpeg_q79"
+      ],
+      "cer": 0.0594,
+      "wer": 0.1765,
+      "char_acc_pct": 94.1,
+      "word_acc_pct": 82.3,
+      "kv_hits": 8,
+      "kv_total": 8,
+      "kv_recall_pct": 100.0,
+      "lines_detected": 29,
+      "latency_s": 0.58,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_dev_0007",
+      "category": "devanagari_stress",
+      "degradations": [
+        "paper_noise",
+        "jpeg_q43"
+      ],
+      "cer": 0.0421,
+      "wer": 0.2031,
+      "char_acc_pct": 95.8,
+      "word_acc_pct": 79.7,
+      "kv_hits": 0,
+      "kv_total": 0,
+      "kv_recall_pct": null,
+      "lines_detected": 7,
+      "latency_s": 0.885,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_for_0007",
+      "category": "form_kv_table",
+      "degradations": [
+        "shadow_gradient",
+        "paper_noise",
+        "perspective_skew",
+        "jpeg_q59"
+      ],
+      "cer": 0.227,
+      "wer": 0.3433,
+      "char_acc_pct": 77.3,
+      "word_acc_pct": 65.7,
+      "kv_hits": 5,
+      "kv_total": 6,
+      "kv_recall_pct": 83.3,
+      "lines_detected": 33,
+      "latency_s": 0.449,
+      "error": null
+    },
+    {
+      "doc_id": "bc_lo_kir_0007",
+      "category": "kirana_gst_receipt",
+      "degradations": [
+        "thermal_fade",
+        "shadow_gradient",
+        "perspective_skew",
+        "gaussian_blur",
+        "jpeg_q70"
+      ],
+      "cer": 0.1755,
+      "wer": 0.5312,
+      "char_acc_pct": 82.5,
+      "word_acc_pct": 46.9,
+      "kv_hits": 2,
+      "kv_total": 8,
+      "kv_recall_pct": 25.0,
+      "lines_detected": 36,
+      "latency_s": 0.678,
+      "error": null
+    }
+  ]
+}

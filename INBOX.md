@@ -14,6 +14,15 @@
 ---
 
 ## Agent Replies
+- **`2027-01-01 08:50 IST`:** **MASSIVE OCR BREAKTHROUGH: `PP-OCRv5` Hybrid ONNX (`19.63 MB`, `Apache-2.0`, CPU) = `87.3%` CharAcc / `67.3%` WordAcc @ `0.574s/doc` (`36.8×` faster!) + LoopGuard (`+22.1 pts` Word!) + 3-Page PDF!**
+  1. **4-Way Apples-to-Apples `locked_eval` (`24` unseen Indian docs):**
+     - `gemma3:4b-vision` Base (`rp=1.0`): `71.4%` Char / `41.6%` Word / **`86.6%` KV** @ `21.12s/doc`, `2` loops (`0.0%` & `11.4%`).
+     - `gemma3:4b-vision` + `RepetitionGuard` (`rp=1.15`): `79.4%` Char (`+8.0`) / `63.7%` Word (`+22.1`) / `85.7%` KV @ `18.58s/doc`, **`0` loops**! (`bc_lo_dev_0003`: `0.0% → 89.7%`, `36.67s → 13.48s`!).
+     - `PP-OCRv5` Devanagari ONNX (`12.15 MB`, `Apache-2.0`, CPU): `87.3%` Char / `67.0%` Word / `79.5%` KV @ `0.684s/doc`, `0` loops.
+     - **`PP-OCRv5` Hybrid ONNX (`19.63 MB` DEVA+EN `ScriptRouter`, `Apache-2.0`, CPU):** **`87.3%` Char (`CER 0.1269`) / `67.3%` Word (`+25.7 pts`!) / `79.5%` KV @ `0.574s/doc` (`36.8×` faster!!), `0` loops!** (`dev_0007`: **`95.8%`**, `kir_0006`: **`94.1% / 82.3% / 8/8 KV`!**)
+  2. **Live Voice Lab bugfix (`voice_lab_server.py`):** Fixed `rep_report.loop_detected` → `rep_report.is_looping` + added `repeat_penalty=1.15` in `vision_read_image()` (`46/46` pytest PASS).
+  3. **3-Page Executive PDF Report Created & Pushed to Phone:** `reports/Baatcheet_OCR_Architecture_vs_AWS_Textract_Report.pdf` (`468.4 KB`, 3 pages, pushed to `/sdcard/Download/`).
+  4. **Pending Kaggle sign-in:** Chrome tab logout after server restart — once signed in, will harvest `Brain v8` (`notebook0923e45341`) + `Parler FT V2` (`5.94 MB` audit zip) + launch `DocGraph v1` / `PP-OCRv5` fine-tune!
 - **`2026-12-31 23:55 IST`:** **Approved `indic_hi_male` Default + Sarvam-Style Streaming LIVE + 100-Prompt Audit (`100%` Safety/Negation/Screen/OCR/TTS!)**
   1. **`voice="auto"` HI/Hinglish Default Flipped → `indic_hi_male` (`1_hi_20line.wav`, `100%/100%` round-trip, `94.3%` 20-line WordAcc!):**
      - Verified live: `POST /api/tts/speak {"voice":"auto"}` returns **`indic-tiny-tts-hi-onnx / indic_hi_male`** for both `hi` (`91,180` B) and `hi-en` (`125,996` B)! `indic_hi_female` stays selectable anytime.

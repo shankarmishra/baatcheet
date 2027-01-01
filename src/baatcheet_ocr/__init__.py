@@ -37,6 +37,7 @@ from .docgraph import (
 from .engines import (
     NullFallbackEngine,
     PaddleOcrEngine,
+    PpOcrV5HybridOnnxEngine,
     TesseractOcrEngine,
     select_default_engine,
 )
@@ -74,6 +75,11 @@ from .script_router import (
     ScriptRouter,
     ScriptRoutingResult,
 )
+from .verifiers import (
+    FieldCheck,
+    VerificationReport,
+    verify_receipt_and_fields,
+)
 
 __all__ = [
     "BaatcheetOcrPipeline",
@@ -104,6 +110,10 @@ __all__ = [
     "OcrStatus",
     "OcrSuggestion",
     "PaddleOcrEngine",
+    "PpOcrV5HybridOnnxEngine",
+    "FieldCheck",
+    "VerificationReport",
+    "verify_receipt_and_fields",
     "PreparedOcrInput",
     "PreprocessingVariant",
     "QualityThresholds",

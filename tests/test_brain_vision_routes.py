@@ -351,7 +351,14 @@ class TestOcrReadDocGraph:
         st_mode, obj_mode = vls.ocr_read_docgraph(self._tiny_png_b64(), mode="cloud_magic")
         assert st_mode == 400 and obj_mode["ok"] is False
 
-    def test_docgraph_mode_reports_honest_not_installed_with_quality(self) -> None:
+    def test_docgraph_mode_reports_honest_not_installed_with_quality(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        import baatcheet_ocr
+        from baatcheet_ocr.engines import NullFallbackEngine
+
+        # Force NullFallbackEngine to verify honest NOT_INSTALLED/UNSUPPORTED contract
+        monkeypatch.setattr(baatcheet_ocr.pipeline, "select_default_engine", lambda: NullFallbackEngine())
         img_b64 = self._tiny_png_b64()
         server, port = _start_server()
         try:
@@ -380,6 +387,10 @@ class TestOcrReadDocGraph:
     def test_auto_mode_falls_back_to_local_vision_honestly(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
+        import baatcheet_ocr
+        from baatcheet_ocr.engines import NullFallbackEngine
+
+        monkeypatch.setattr(baatcheet_ocr.pipeline, "select_default_engine", lambda: NullFallbackEngine())
         monkeypatch.setattr(
             vls,
             "_ollama_chat_raw",

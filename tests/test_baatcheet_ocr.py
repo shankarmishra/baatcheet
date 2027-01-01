@@ -368,10 +368,18 @@ def test_engines_honest_unsupported_and_not_installed(tmp_path: Path) -> None:
     assert paddle_res.raw_text == ""
     assert paddle_res.offline is True
 
-    # On this machine (tesseract and paddleocr missing), default engine must be honest.
+    # On this machine, default engine must match the best genuinely installed offline engine.
+    from baatcheet_ocr import PpOcrV5HybridOnnxEngine
+
     default_engine = select_default_engine()
-    if not TesseractOcrEngine().is_available() and not PaddleOcrEngine().is_available():
+    if (
+        not PpOcrV5HybridOnnxEngine().is_available()
+        and not TesseractOcrEngine().is_available()
+        and not PaddleOcrEngine().is_available()
+    ):
         assert isinstance(default_engine, NullFallbackEngine)
+    else:
+        assert default_engine.is_available() is True
 
 
 def test_full_pipeline_synthetic_hindi_english_end_to_end(tmp_path: Path) -> None:

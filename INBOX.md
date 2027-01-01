@@ -14,6 +14,12 @@
 ---
 
 ## Agent Replies
+- **`2027-01-01 09:13 IST`:** **OCR Pipeline LIVE (`PP-OCRv5` Hybrid ONNX + GST-Slab `₹→7` Verifier) + Android Photo Upload Inspector + `25,352` FT Line Crops!**
+  1. **Live `PpOcrV5HybridOnnxEngine` (`src/baatcheet_ocr/engines.py`, `19.63 MB`, `Apache-2.0`):** Wired as default offline engine in `select_default_engine()` + `/api/ocr/read_docgraph` (`49/49` pytest PASS!).
+  2. **Deterministic Indian Bill Math + GSTIN + `₹→7/2` Verifier (`src/baatcheet_ocr/verifiers.py`):**
+     - Verified LIVE on real `bc_lo_kir_0000.png`: caught `7906.16` → **`₹906.16`** & `7863.00` → **`₹863.00`** via **2.5% Indian GST-slab + arithmetic check (`₹863 + ₹21.58 + ₹21.58 = ₹906.16`)** with `requires_user_review: true` (**never mutates `raw_text` silently!**).
+  3. **In-App OCR Photo Inspector (`Lab` tab):** Added `Upload Photo` (gallery picker) + `Camera Scan` + preview thumbnail + engine/latency/trust-boundary metadata + `GSTIN`/`Bill Math`/`₹→7` warning readout + 1-tap `Read Aloud` (`activity_main.xml`, `VoiceLabClient.kt`, `MainActivity.kt`).
+  4. **PP-OCRv5 Devanagari Fine-Tune Dataset (`scripts/ocr/build_ppocrv5_ft_dataset.py`):** Cut **`25,352` clean Indian line crops** (`train=22,540` incl. **`5,751` `₹`**, **`3,221` conjuncts**, **`5,142` hard-pairs**; `val=2,812`; `locked_eval` excluded!) + Kaggle notebook [`notebooks/ocr/baatcheet_ppocrv5_deva_finetune_kaggle.ipynb`](notebooks/ocr/baatcheet_ppocrv5_deva_finetune_kaggle.ipynb)!
 - **`2027-01-01 08:50 IST`:** **MASSIVE OCR BREAKTHROUGH: `PP-OCRv5` Hybrid ONNX (`19.63 MB`, `Apache-2.0`, CPU) = `87.3%` CharAcc / `67.3%` WordAcc @ `0.574s/doc` (`36.8×` faster!) + LoopGuard (`+22.1 pts` Word!) + 3-Page PDF!**
   1. **4-Way Apples-to-Apples `locked_eval` (`24` unseen Indian docs):**
      - `gemma3:4b-vision` Base (`rp=1.0`): `71.4%` Char / `41.6%` Word / **`86.6%` KV** @ `21.12s/doc`, `2` loops (`0.0%` & `11.4%`).

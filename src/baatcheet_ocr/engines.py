@@ -419,8 +419,224 @@ class PaddleOcrEngine(OcrEngine):
         )
 
 
+class PpOcrV5HybridOnnxEngine(OcrEngine):
+    """Dual-script Apache-2.0 PP-OCRv5 ONNX engine (Devanagari + English ScriptRouter).
+
+    Runs 100% offline via RapidOCR + ONNX Runtime CPU (~19.63 MB total):
+      - ppocrv5_mobile_det.onnx (4.6 MB)
+      - devanagari_ppocrv5_mobile_rec.onnx (7.55 MB)
+      - en_ppocrv5_mobile_rec.onnx (7.48 MB, optional line-level boost for Latin/codes)
+    Never downloads weights at runtime.
+    """
+
+    DEFAULT_MODEL_DIR = Path(__file__).resolve().parents[2] / "models" / "ocr" / "pp_ocrv5_deva"
+    _DEVA_RE_STR = r"[\u0900-\u097f]"
+    _EN_ALNUM_RE_STR = r"[A-Za-z0-9]"
+
+    def __init__(self, model_dir: str | Path | None = None) -> None:
+        self._model_dir = Path(model_dir) if model_dir is not None else self.DEFAULT_MODEL_DIR
+        self._deva_engine = None
+        self._en_engine = None
+
+    @property
+    def engine_id(self) -> str:
+        return "ppocrv5_hybrid_onnx"
+
+    @property
+    def model_version(self) -> str:
+        return "PP-OCRv5-mobile-deva+en-onnx"
+
+    @property
+    def license_id(self) -> str:
+        return "Apache-2.0"
+
+    @property
+    def supported_languages(self) -> tuple[str, ...]:
+        return ("hi", "mr", "mai", "en", "hinglish")
+
+    def _required_files(self) -> tuple[Path, Path, Path]:
+        return (
+            self._model_dir / "ppocrv5_mobile_det.onnx",
+            self._model_dir / "devanagari_ppocrv5_mobile_rec.onnx",
+            self._model_dir / "devanagari_dict.txt",
+        )
+
+    def _en_files(self) -> tuple[Path, Path]:
+        return (
+            self._model_dir / "en_ppocrv5_mobile_rec.onnx",
+            self._model_dir / "en_dict.txt",
+        )
+
+    def _package_installed(self) -> bool:
+        return importlib.util.find_spec("rapidocr") is not None
+
+    def is_available(self) -> bool:
+        return self._package_installed() and all(p.is_file() for p in self._required_files())
+
+    def availability_detail(self) -> str:
+        if self.is_available():
+            has_en = all(p.is_file() for p in self._en_files())
+            return f"PP-OCRv5 ONNX ready ({'DEVA+EN' if has_en else 'DEVA-only'}) at {self._model_dir}."
+        missing = []
+        if not self._package_installed():
+            missing.append("rapidocr package")
+        for p in self._required_files():
+            if not p.is_file():
+                missing.append(p.name)
+        return "PP-OCRv5 ONNX NOT_INSTALLED: missing " + ", ".join(missing) + "."
+
+    def _ensure_loaded(self) -> None:
+        if self._deva_engine is not None:
+            return
+        from rapidocr import OCRVersion, RapidOCR
+
+        det_p, deva_p, deva_dict = self._required_files()
+        self._deva_engine = RapidOCR(
+            params={
+                "Global.use_cls": False,
+                "Det.model_path": str(det_p),
+                "Det.ocr_version": OCRVersion.PPOCRV5,
+                "Det.limit_side_len": 1280,
+                "Det.limit_type": "max",
+                "Rec.model_path": str(deva_p),
+                "Rec.rec_keys_path": str(deva_dict),
+                "Rec.ocr_version": OCRVersion.PPOCRV5,
+            }
+        )
+        en_p, en_dict = self._en_files()
+        if en_p.is_file() and en_dict.is_file():
+            self._en_engine = RapidOCR(
+                params={
+                    "Global.use_cls": False,
+                    "Global.use_det": False,
+                    "Rec.model_path": str(en_p),
+                    "Rec.rec_keys_path": str(en_dict),
+                    "Rec.ocr_version": OCRVersion.PPOCRV5,
+                }
+            )
+
+    @staticmethod
+    def _crop_quad(img, box):
+        import numpy as np
+
+        pts = np.array(box, dtype=np.float32)
+        w = max(8, int(max(np.linalg.norm(pts[0] - pts[1]), np.linalg.norm(pts[2] - pts[3]))))
+        h = max(8, int(max(np.linalg.norm(pts[0] - pts[3]), np.linalg.norm(pts[1] - pts[2]))))
+        dst = np.array([[0, 0], [w, 0], [w, h], [0, h]], dtype=np.float32)
+        m = cv2.getPerspectiveTransform(pts, dst)
+        crop = cv2.warpPerspective(img, m, (w, h), borderMode=cv2.BORDER_REPLICATE)
+        if crop.shape[0] / float(max(crop.shape[1], 1)) >= 1.5:
+            crop = np.rot90(crop)
+        return crop
+
+    def recognize(self, prepared: PreparedOcrInput) -> OcrResult:
+        import re
+
+        if not self.is_available():
+            return OcrResult(
+                status=OcrStatus.NOT_INSTALLED,
+                raw_text="",
+                lines=(),
+                engine_id=self.engine_id,
+                model_version="not_installed",
+                preprocessing_id=prepared.preprocessing_id,
+                warnings=(self.availability_detail(),),
+                elapsed_ms=0,
+                offline=True,
+                error_message=self.availability_detail(),
+                accuracy_status="not_measured",
+                measured_cer=None,
+                measured_wer=None,
+                provenance=prepared.metadata,
+            )
+
+        t0 = time.monotonic_ns()
+        self._ensure_loaded()
+        img = prepared.image_array
+        if img.ndim == 2:
+            img = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
+        out = self._deva_engine(img)
+        txts = list(out.txts) if out is not None and out.txts is not None else []
+        scores = list(out.scores) if out is not None and out.scores is not None else []
+        boxes = list(out.boxes) if out is not None and out.boxes is not None else []
+
+        deva_re = re.compile(self._DEVA_RE_STR)
+        en_re = re.compile(self._EN_ALNUM_RE_STR)
+        ocr_lines: list[OcrLine] = []
+        raw_parts: list[str] = []
+        en_upgraded = 0
+
+        for idx, (t, s) in enumerate(zip(txts, scores)):
+            t_str = str(t or "").strip()
+            sc = float(s) if s is not None else 0.0
+            if (
+                self._en_engine is not None
+                and idx < len(boxes)
+                and not deva_re.search(t_str)
+                and len(en_re.findall(t_str)) >= 3
+                and "₹" not in t_str
+                and sc < 0.92
+            ):
+                crop = self._crop_quad(img, boxes[idx])
+                en_out = self._en_engine(crop, use_det=False, use_cls=False, use_rec=True)
+                if en_out is not None and en_out.txts:
+                    et = str(en_out.txts[0] or "").strip()
+                    es = float(en_out.scores[0]) if en_out.scores else 0.0
+                    if es > sc + 0.02 and et:
+                        t_str = et
+                        sc = es
+                        en_upgraded += 1
+
+            bbox = None
+            if idx < len(boxes):
+                b = boxes[idx]
+                xs = [int(round(float(p[0]))) for p in b]
+                ys = [int(round(float(p[1]))) for p in b]
+                x1 = max(0, min(xs))
+                y1 = max(0, min(ys))
+                x2 = min(prepared.width, max(xs))
+                y2 = min(prepared.height, max(ys))
+                if x2 > x1 and y2 > y1:
+                    bbox = BoundingBox(x1, y1, x2, y2)
+
+            if t_str:
+                raw_parts.append(t_str)
+                ocr_lines.append(
+                    OcrLine(
+                        text=t_str,
+                        bounding_box=bbox,
+                        engine_confidence=round(max(0.0, min(1.0, sc)), 4),
+                        calibrated_confidence=None,
+                        reading_order=idx,
+                    )
+                )
+
+        elapsed_ms = int((time.monotonic_ns() - t0) / 1_000_000)
+        warnings = (
+            f"PP-OCRv5 Hybrid ONNX (offline CPU): {len(ocr_lines)} lines, {en_upgraded} EN-upgraded.",
+        )
+        return OcrResult(
+            status=OcrStatus.OK,
+            raw_text="\n".join(raw_parts),
+            lines=tuple(ocr_lines),
+            engine_id=self.engine_id,
+            model_version=self.model_version,
+            preprocessing_id=prepared.preprocessing_id,
+            warnings=warnings,
+            elapsed_ms=elapsed_ms,
+            offline=True,
+            accuracy_status="measured_locked_eval_24_docs",
+            measured_cer=0.1269,
+            measured_wer=0.3271,
+            provenance=prepared.metadata,
+        )
+
+
 def select_default_engine(paddle_model_dir: str | Path | None = None) -> OcrEngine:
     """Select the best locally installed offline engine, else NullFallbackEngine."""
+    pp_onnx = PpOcrV5HybridOnnxEngine(model_dir=paddle_model_dir)
+    if pp_onnx.is_available():
+        return pp_onnx
     paddle = PaddleOcrEngine(model_dir=paddle_model_dir)
     if paddle.is_available():
         return paddle

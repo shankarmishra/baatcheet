@@ -240,6 +240,14 @@ class MainActivity : AppCompatActivity() {
     private lateinit var ttsTestButton: Button
     private lateinit var ttsNormalizedOutput: TextView
     private lateinit var ttsRateStatus: TextView
+    private lateinit var ocrUploadPhotoBtn: Button
+    private lateinit var ocrCameraScanBtn: Button
+    private lateinit var ocrPreviewImage: ImageView
+    private lateinit var ocrMetaText: TextView
+    private lateinit var ocrVerifyText: TextView
+    private lateinit var ocrResultText: TextView
+    private lateinit var ocrReadAloudBtn: Button
+    private var lastOcrSpokenSummary = ""
 
     private lateinit var chatLangBadge: TextView
     private lateinit var chatScroll: ScrollView
@@ -347,6 +355,21 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private val ocrGalleryLauncher = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        if (uri == null) return@registerForActivityResult
+        processSelectedOcrUri(uri)
+    }
+
+    private val ocrCameraLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode != Activity.RESULT_OK) return@registerForActivityResult
+        val bmp = extractThumbnailBitmap(result.data) ?: return@registerForActivityResult
+        runOcrInspectorOnBitmap(bmp)
+    }
+
     private val cameraCaptureLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -386,6 +409,82 @@ class MainActivity : AppCompatActivity() {
                 showHeadline(display, getString(R.string.you_said_prefix, question), isBlocked = false, animateText = true)
                 val spoke = controller.speakSafely(spokenText)
                 resumeAfterFeedback(spoke)
+            }
+        }
+    }
+
+    private fun processSelectedOcrUri(uri: Uri) {
+        ocrMetaText.text = "Loading photo locally…"
+        ioExecutor.execute {
+            val bmp = runCatching {
+                contentResolver.openInputStream(uri)?.use { stream ->
+                    android.graphics.BitmapFactory.decodeStream(stream)
+                }
+            }.getOrNull()
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (bmp == null) {
+                    ocrMetaText.text = "Couldn't decode selected image."
+                    return@runOnUiThread
+                }
+                val scaled = scaleBitmapDown(bmp, maxDim = 1600)
+                runOcrInspectorOnBitmap(scaled)
+            }
+        }
+    }
+
+    private fun scaleBitmapDown(src: Bitmap, maxDim: Int): Bitmap {
+        val w = src.width
+        val h = src.height
+        val longest = maxOf(w, h)
+        if (longest <= maxDim) return src
+        val ratio = maxDim.toFloat() / longest.toFloat()
+        val nw = maxOf(1, (w * ratio).toInt())
+        val nh = maxOf(1, (h * ratio).toInt())
+        return Bitmap.createScaledBitmap(src, nw, nh, true)
+    }
+
+    private fun runOcrInspectorOnBitmap(bitmap: Bitmap) {
+        ocrPreviewImage.setImageBitmap(bitmap)
+        ocrPreviewImage.visibility = View.VISIBLE
+        ocrMetaText.text = "Scanning offline with PP-OCRv5 Hybrid ONNX…"
+        ocrVerifyText.visibility = View.GONE
+        ocrResultText.visibility = View.GONE
+        ocrReadAloudBtn.visibility = View.GONE
+
+        val url = labBaseUrl
+        ioExecutor.execute {
+            val jpegBytes = ByteArrayOutputStream().use { baos ->
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 90, baos)
+                baos.toByteArray()
+            }
+            val res = voiceLabClient.readDocGraph(url, jpegBytes, question = "Scan receipt or text", mode = "auto")
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (!res.ok) {
+                    ocrMetaText.text = "OCR Error: ${res.error ?: res.ocrStatus}"
+                    return@runOnUiThread
+                }
+                val latStr = if (res.latencyS > 0.0) String.format(java.util.Locale.US, "%.2fs", res.latencyS) else "—"
+                val linesInfo = if (res.lineCount > 0) "${res.lineCount} lines" else "vision"
+                ocrMetaText.text = "${res.engineUsed} · $latStr · $linesInfo · ${res.trustBoundary}"
+
+                val verifyParts = mutableListOf<String>()
+                if (res.gstinStatus != "missing") verifyParts.add("GSTIN: ${res.gstinStatus.uppercase(java.util.Locale.US)}")
+                if (res.mathStatus != "not_applicable") verifyParts.add("Bill Math: ${res.mathStatus.uppercase(java.util.Locale.US)}")
+                if (res.rupeeSuspects > 0) verifyParts.add("₹→7/2 REVIEW NEEDED!")
+                if (res.extractedKvSummary.isNotBlank()) verifyParts.add(res.extractedKvSummary)
+                if (res.reviewNote.isNotBlank()) verifyParts.add("Note: ${res.reviewNote}")
+                if (verifyParts.isNotEmpty()) {
+                    ocrVerifyText.text = verifyParts.joinToString("\n")
+                    ocrVerifyText.visibility = View.VISIBLE
+                }
+
+                val textBody = res.rawText.ifBlank { res.reply }.ifBlank { "(No text detected)" }
+                ocrResultText.text = textBody
+                ocrResultText.visibility = View.VISIBLE
+                lastOcrSpokenSummary = res.reply.ifBlank { textBody.take(240) }
+                ocrReadAloudBtn.visibility = View.VISIBLE
             }
         }
     }
@@ -478,6 +577,13 @@ class MainActivity : AppCompatActivity() {
         ttsTestButton = findViewById(R.id.ttsTestButton)
         ttsNormalizedOutput = findViewById(R.id.ttsNormalizedOutput)
         ttsRateStatus = findViewById(R.id.ttsRateStatus)
+        ocrUploadPhotoBtn = findViewById(R.id.ocrUploadPhotoBtn)
+        ocrCameraScanBtn = findViewById(R.id.ocrCameraScanBtn)
+        ocrPreviewImage = findViewById(R.id.ocrPreviewImage)
+        ocrMetaText = findViewById(R.id.ocrMetaText)
+        ocrVerifyText = findViewById(R.id.ocrVerifyText)
+        ocrResultText = findViewById(R.id.ocrResultText)
+        ocrReadAloudBtn = findViewById(R.id.ocrReadAloudBtn)
 
         chatLangBadge = findViewById(R.id.chatLangBadge)
         chatScroll = findViewById(R.id.chatScroll)
@@ -648,6 +754,20 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.rate3Btn).setOnClickListener { submitTtsRating(3) }
         findViewById<Button>(R.id.rate4Btn).setOnClickListener { submitTtsRating(4) }
         findViewById<Button>(R.id.rate5Btn).setOnClickListener { submitTtsRating(5) }
+        ocrUploadPhotoBtn.setOnClickListener { ocrGalleryLauncher.launch("image/*") }
+        ocrCameraScanBtn.setOnClickListener {
+            val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                runCatching { ocrCameraLauncher.launch(intent) }
+                    .onFailure { ocrMetaText.text = "Camera unavailable — try Upload Photo." }
+            } else {
+                requestCameraPermission.launch(Manifest.permission.CAMERA)
+            }
+        }
+        ocrReadAloudBtn.setOnClickListener {
+            val toSpeak = lastOcrSpokenSummary.ifBlank { ocrResultText.text.toString() }
+            if (toSpeak.isNotBlank()) controller.speakSafely(toSpeak)
+        }
 
         chatSendButton.setOnClickListener { submitChatMessage() }
         chatInput.setOnEditorActionListener { _, actionId, event ->

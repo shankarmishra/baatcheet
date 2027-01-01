@@ -1,0 +1,27 @@
+{
+  "schema": "baatcheet.ppocrv5_ft_dataset_stats.v1",
+  "source": "data/ocr_private_v1 (100% private synthetic, zero third-party images)",
+  "locked_eval_excluded": true,
+  "padding_policy": "pad_x=max(4,0.6%W), pad_y=max(3,0.5%H) to protect Devanagari matras & nuktas",
+  "train": {
+    "split": "train",
+    "docs": 960,
+    "crops": 22540,
+    "rupee_crops": 5751,
+    "conjunct_crops": 3221,
+    "hard_pair_crops": 5142,
+    "skipped_docs": 0,
+    "label_file": "data\\ocr_private_v1\\ppocrv5_ft\\train.txt"
+  },
+  "val": {
+    "split": "val",
+    "docs": 120,
+    "crops": 2812,
+    "rupee_crops": 756,
+    "conjunct_crops": 412,
+    "hard_pair_crops": 627,
+    "skipped_docs": 0,
+    "label_file": "data\\ocr_private_v1\\ppocrv5_ft\\val.txt"
+  },
+  "total_crops": 25352
+}

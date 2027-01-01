@@ -1241,17 +1241,44 @@ def ocr_read_docgraph(
 
     # Case 1: Real offline OCR engine produced output
     if ocr_res.status == OcrStatus.OK:
+        from baatcheet_ocr.verifiers import verify_receipt_and_fields
+
         docgraph = ocr_result_to_docgraph(ocr_res)
         rep_report = detect_repetition_loop(ocr_res.raw_text)
+        ver_report = verify_receipt_and_fields(ocr_res.raw_text)
         dg_dict = docgraph.to_dict()
+
+        # Build clean human-readable summary reply (never mutating raw_text!)
+        kv_bits = [f"{k}: {v}" for k, v in list(ver_report.extracted_kv.items())[:4]]
+        if ver_report.rupee_confusion_suspects > 0 and ver_report.suggestions:
+            sug = ver_report.suggestions[0]
+            summary_reply = (
+                f"पढ़ लिया ({len(ocr_res.lines)} lines). ध्यान दें: {sug.get('field')} में संभावित ₹→7/2 गलती है — "
+                f"{sug.get('suggested')}? कृपया स्क्रीन पर पुष्टि करें।"
+                if eff_lang != "en"
+                else f"Read {len(ocr_res.lines)} lines. Review needed: {sug.get('field')} may be {sug.get('suggested')} (suspected ₹→7/2 OCR error)."
+            )
+        elif kv_bits:
+            summary_reply = (
+                ("पढ़ लिया: " if eff_lang != "en" else "Extracted: ")
+                + ", ".join(kv_bits)
+            )
+        else:
+            preview = " ".join(ocr_res.raw_text.splitlines()[:2])[:140]
+            summary_reply = preview or ("टेक्स्ट मिल गया।" if eff_lang != "en" else "Text extracted.")
+
         return 200, {
             "ok": True,
             "mode": eff_mode,
             "engine_used": ocr_res.engine_id,
+            "model_version": ocr_res.model_version,
             "ocr_status": ocr_res.status.value,
             "docgraph_available": True,
             "raw_text": ocr_res.raw_text,
+            "reply": summary_reply,
+            "line_count": len(ocr_res.lines),
             "docgraph": dg_dict,
+            "verification": ver_report.to_dict(),
             "repetition_loop_detected": rep_report.is_looping,
             "quality_report": quality_summary,
             "warnings": list(ocr_res.warnings),

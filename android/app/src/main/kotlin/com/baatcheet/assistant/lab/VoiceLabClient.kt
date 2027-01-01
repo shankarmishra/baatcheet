@@ -85,6 +85,13 @@ data class DocGraphReadResult(
     val reply: String = "",
     val trustBoundary: String = "UNTRUSTED_DATA",
     val accuracyStatus: String = "not_measured",
+    val latencyS: Double = 0.0,
+    val lineCount: Int = 0,
+    val mathStatus: String = "not_applicable",
+    val gstinStatus: String = "missing",
+    val rupeeSuspects: Int = 0,
+    val extractedKvSummary: String = "",
+    val reviewNote: String = "",
     val error: String? = null
 )
 
@@ -403,6 +410,37 @@ class VoiceLabClient {
             val trustBoundary = jsonStringField(trimmed, "trust_boundary") ?: "UNTRUSTED_DATA"
             val accuracyStatus = jsonStringField(trimmed, "accuracy_status") ?: "not_measured"
             val ok = jsonBooleanField(trimmed, "ok") ?: false
+            val latencyS = jsonDoubleField(trimmed, "latency_s") ?: 0.0
+            val lineCount = (jsonDoubleField(trimmed, "line_count") ?: 0.0).toInt()
+            var mathStatus = "not_applicable"
+            var gstinStatus = "missing"
+            var rupeeSuspects = 0
+            var kvSummary = ""
+            var reviewNote = ""
+            runCatching {
+                val root = org.json.JSONObject(trimmed)
+                val ver = root.optJSONObject("verification")
+                if (ver != null) {
+                    mathStatus = ver.optString("math_status", "not_applicable")
+                    gstinStatus = ver.optString("gstin_status", "missing")
+                    rupeeSuspects = ver.optInt("rupee_confusion_suspects", 0)
+                    val kv = ver.optJSONObject("extracted_kv")
+                    if (kv != null && kv.length() > 0) {
+                        val parts = mutableListOf<String>()
+                        val it = kv.keys()
+                        while (it.hasNext()) {
+                            val k = it.next()
+                            parts.add("$k: ${kv.optString(k)}")
+                        }
+                        kvSummary = parts.joinToString(" · ")
+                    }
+                    val sugs = ver.optJSONArray("suggestions")
+                    if (sugs != null && sugs.length() > 0) {
+                        val s0 = sugs.getJSONObject(0)
+                        reviewNote = s0.optString("reason", "")
+                    }
+                }
+            }
             return DocGraphReadResult(
                 ok = ok,
                 mode = mode,
@@ -413,6 +451,13 @@ class VoiceLabClient {
                 reply = reply,
                 trustBoundary = trustBoundary,
                 accuracyStatus = accuracyStatus,
+                latencyS = latencyS,
+                lineCount = lineCount,
+                mathStatus = mathStatus,
+                gstinStatus = gstinStatus,
+                rupeeSuspects = rupeeSuspects,
+                extractedKvSummary = kvSummary,
+                reviewNote = reviewNote,
                 error = serverErr
             )
         }

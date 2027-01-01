@@ -1073,39 +1073,19 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
         {"role": "user", "content": clean},
     ]
     try:
-        # Fast hybrid routing (measured on RTX 3050 4GB):
-        #  - Try qwen2.5:1.5b first (~0.2-0.5s, 100% args/safety/screen)
-        #  - If reply is empty or wrong script/chat quality, escalate to gemma3:4b (~2.1s warm)
+        # Measured 4-model HI+Hinglish+EN A/B (`reports/local_brain_4model_ab.json`):
+        #  - gemma3:4b: 100.0% JSON, 83.3% Action, 91.7% ReplyLang (WINNER!)
+        #  - qwen2.5:1.5b: 25.0% Action (hallucinated open_camera on 9/12 prompts!) -> REMOVED from primary path!
         data = _ollama_chat_raw(
             messages,
-            model="qwen2.5:1.5b",
+            model="gemma3:4b",
             num_predict=110,
-            temperature=0.15,
-            timeout=25,
+            temperature=0.0,
+            timeout=35,
             format_json=True,
         )
         raw_content = str((data.get("message") or {}).get("content") or "").strip()
         parsed = _parse_brain_json(raw_content)
-        reply_s = str(parsed["reply"] or "").strip()
-        has_deva = bool(_DEVA_RE.search(reply_s))
-        script_bad = (
-            not reply_s
-            or (eff_lang in {"hi", "hi-en", "mai"} and not has_deva)
-            or (eff_lang == "en" and has_deva)
-        )
-        if script_bad or not parsed["json_parsed"] or (parsed["action"] == "chat" and eff_lang == "mai"):
-            data2 = _ollama_chat_raw(
-                messages,
-                model="gemma3:4b",
-                num_predict=110,
-                temperature=0.15,
-                timeout=35,
-                format_json=True,
-            )
-            raw2 = str((data2.get("message") or {}).get("content") or "").strip()
-            p2 = _parse_brain_json(raw2)
-            if p2["reply"]:
-                data, parsed = data2, p2
         action = _promote_camera_read_if_needed(parsed["action"], clean, parsed["args"])
         filled_args = _backfill_action_args(action, parsed["args"], clean)
         # Extra defense-in-depth: never let LLM emit a screen action targeting blocked labels.

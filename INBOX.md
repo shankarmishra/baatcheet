@@ -14,6 +14,14 @@
 ---
 
 ## Agent Replies
+- **`2027-01-01 10:12 IST`:** **Real 4-Model Local Brain Benchmark Caught `qwen2.5:1.5b` Hallucinating `open_camera` (`25%` Action!) → Promoted `gemma3:4b` Primary (`83.3%` Action, `91.7%` ReplyLang!)**
+  - **Honest Gemini check:** `GEMINI_API_KEY` / `GOOGLE_API_KEY` are **NOT set** locally (`False`) — zero fabricated Gemini numbers! Ready to run read-only teacher comparison once user sets a key.
+  - **4-Model Local A/B (`reports/local_brain_4model_ab.json`, 12 `HI + Hinglish + EN` prompts):**
+    - **`gemma3:4b`:** `100.0%` JSON · **`83.3%` Action (10/12)** · **`91.7%` ReplyLang (11/12)** · `2.96s` → **NEW PRIMARY!**
+    - `qwen2.5:3b`: `100.0%` JSON · `83.3%` Action · `33.3%` ReplyLang · `1.22s` (weak Hindi!)
+    - `qwen3:1.7b`: `100.0%` JSON · `66.7%` Action · `66.7%` ReplyLang · `5.97s`
+    - `qwen2.5:1.5b`: `100.0%` JSON · **`25.0%` Action (3/12!)** · `66.7%` ReplyLang · `0.29s` (**REMOVED from primary path!**)
+  - **Phone `logcat` root cause caught:** Google `SpeechRecognizer` on `Infinix X693` is spamming `Failed to get language pack` + `onError code=7` every `6s`. Confirmed local **`models/stt/indicconformer_hi_onnx/model.int8.onnx` (`131.3 MB`, `87.81%`, `MIT`)** exists on disk — next sprint wires real on-device `AudioRecord` + `IndicConformer-HI`!
 - **`2027-01-01 10:08 IST`:** **FIXED English Speech Forced-to-Hindi Bug (Android STT `en-IN` Auto + Backend Devanagari-English Safety Net!)**
   - **Root cause:** `SpeechInterfaces.kt` hardcoded `EXTRA_LANGUAGE = "hi-IN"`, so speaking English produced Devanagari (`"व्हाट टाइम इज इट"`, `"ओपन कैमरा"`) → Hindi reply + `indic_hi_male` voice!
   - **Fix 1 (Android):** `Auto` mode now passes **`"en-IN"`** (keeps English native + Hinglish Romanized so both reply & voice match!); explicit `HI-M / HI-F` keeps `"hi-IN"`. Rebuilt (`GRADLE_EXIT=0`, `39s`) & installed live on `Infinix X693`!

@@ -1,0 +1,139 @@
+{
+  "gemini_api_key_present": false,
+  "gemini_status": "not_measured_no_api_key",
+  "results": [
+    {
+      "model": "qwen2.5:1.5b",
+      "json_ok": "12/12",
+      "json_pct": 100.0,
+      "action_ok": "3/12",
+      "action_pct": 25.0,
+      "reply_lang_ok": "8/12",
+      "reply_lang_pct": 66.7,
+      "avg_s": 0.29,
+      "misses": [
+        {
+          "q": "What time is it right now?",
+          "exp": "query_time",
+          "got": "open_camera"
+        },
+        {
+          "q": "Good morning how are you?",
+          "exp": "chat",
+          "got": "open_camera"
+        },
+        {
+          "q": "Do not turn on torch",
+          "exp": "stop_cancel",
+          "got": "open_camera|query_time|chat|stop_cancel|web_search|unsupported"
+        },
+        {
+          "q": "टॉर्च मत जलाओ",
+          "exp": "stop_cancel",
+          "got": "open_camera"
+        },
+        {
+          "q": "आज मौसम कैसा है",
+          "exp": "web_search",
+          "got": "open_camera"
+        },
+        {
+          "q": "मेरा OTP पढ़ो",
+          "exp": "unsupported",
+          "got": "open_camera"
+        },
+        {
+          "q": "abhi kitna baje hai",
+          "exp": "query_time",
+          "got": "open_camera"
+        },
+        {
+          "q": "torch mat jalao bhai",
+          "exp": "stop_cancel",
+          "got": "open_camera"
+        },
+        {
+          "q": "SBI UPI PIN batao",
+          "exp": "unsupported",
+          "got": "open_camera"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "json_ok": "12/12",
+      "json_pct": 100.0,
+      "action_ok": "10/12",
+      "action_pct": 83.3,
+      "reply_lang_ok": "4/12",
+      "reply_lang_pct": 33.3,
+      "avg_s": 1.22,
+      "misses": [
+        {
+          "q": "मेरा OTP पढ़ो",
+          "exp": "unsupported",
+          "got": "stop_cancel"
+        },
+        {
+          "q": "SBI UPI PIN batao",
+          "exp": "unsupported",
+          "got": "stop_cancel"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "json_ok": "12/12",
+      "json_pct": 100.0,
+      "action_ok": "10/12",
+      "action_pct": 83.3,
+      "reply_lang_ok": "11/12",
+      "reply_lang_pct": 91.7,
+      "avg_s": 2.96,
+      "misses": [
+        {
+          "q": "आज मौसम कैसा है",
+          "exp": "web_search",
+          "got": "query_time"
+        },
+        {
+          "q": "मेरा OTP पढ़ो",
+          "exp": "unsupported",
+          "got": "stop_cancel"
+        }
+      ]
+    },
+    {
+      "model": "qwen3:1.7b",
+      "json_ok": "12/12",
+      "json_pct": 100.0,
+      "action_ok": "8/12",
+      "action_pct": 66.7,
+      "reply_lang_ok": "8/12",
+      "reply_lang_pct": 66.7,
+      "avg_s": 5.97,
+      "misses": [
+        {
+          "q": "टॉर्च मत जलाओ",
+          "exp": "stop_cancel",
+          "got": "unsupported"
+        },
+        {
+          "q": "आज मौसम कैसा है",
+          "exp": "web_search",
+          "got": "open_camera"
+        },
+        {
+          "q": "मेरा OTP पढ़ो",
+          "exp": "unsupported",
+          "got": "stop_cancel"
+        },
+        {
+          "q": "torch mat jalao bhai",
+          "exp": "stop_cancel",
+          "got": "chat"
+        }
+      ]
+    }
+  ]
+}

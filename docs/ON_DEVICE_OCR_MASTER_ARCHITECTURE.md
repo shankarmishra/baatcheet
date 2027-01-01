@@ -21,7 +21,7 @@
 | **1b. Region Select** *(optional)* | `MobileSAM` ONNX (Enc + Dec) | `Apache-2.0` | `~40–50 MB` | Lazy | Enc `300–700 ms` · Dec `12 ms`/tap | **Lazy** (only on tap-select) |
 | **2. Fast Core OCR** | `PP-OCRv5` ONNX (`det` + `deva` + `en`) | `Apache-2.0` | **`19.63 MB`** | **`~70–120 MB`** | **`150–350 ms` CPU** (`50–110 ms` NNAPI) | **Always-Ready Core** |
 | **2b. Extra Scripts** *(optional)* | `PP-OCRv5` script rec packs (TA/TE/BN/AR…) | `Apache-2.0` | `~7.5 MB`/script | `~30 MB` | `15–30 ms`/line | Lazy swap by `ScriptRouter` |
-| **3. Deep Reader** *(optional)* | `PaddleOCR-VL-1.6` (`0.9B`, `109` langs, `Q4_K_M`) | `Apache-2.0` | `300.2 MB` + `mmproj` | `600–1,200 MB` | Several sec/page CPU | **Lazy On-Demand** (unload after use!) |
+| **3. Deep Reader** *(PC/server or lazy-only)* | `PaddleOCR-VL-1.6` (`0.9B`, `109` langs, official GGUF) | `Apache-2.0` | `892.42 MB` + `840.92 MB mmproj` (`1.69 GB` verified!) | `~2.1 GB` *(too heavy for always-on phone!)* | On-demand complex tables / handwriting / 109 langs |
 | **4. Verifiers & Safety** | `verifiers.py` / `ReceiptVerifier.kt` + `SafetyGuard` | Private | `<1 MB` | `<5 MB` | `<5 ms` | Always-on |
 | **5. Voice Readout** | `Indic-Tiny` HI ONNX (`indic_hi_male`) | `CC-BY-4.0` | `86.8 MB` | `~160 MB` | `~180 ms`/line | Always-ready / side-load |
 
@@ -66,5 +66,5 @@
    - **`locked_eval` (`120` unseen docs) + `sarvamai/indic-ocr-bench` (22 Indian langs) are strictly excluded from training.**
 4. **Fine-Tune on Kaggle `GPU T4 x2` (`₹0`):**
    - Fast engine: `notebooks/ocr/baatcheet_ppocrv5_deva_finetune_kaggle.ipynb` -> `paddle2onnx` -> `~7.6 MB` ONNX drop-in.
-   - Deep engine: `PaddleOCR-VL-1.6` (`0.9B`) LoRA (assistant-only masked loss) -> `Q4_K_M` GGUF (`300.2 MB` + `mmproj`).
+   - Deep engine: `PaddleOCR-VL-1.6` (`0.9B`) LoRA (assistant-only masked loss) -> official GGUF (`892.42 MB` + `840.92 MB mmproj` verified on HF; custom `Q4_K_M` requant needed before phone side-load).
 5. **Promote / Revert Gate (`v2 Guide §20`):** Promote ONLY if overall `CharAcc`, `WordAcc`, and target bug slice improve with **zero regression** across other categories/languages; verify SHA-256 before shipping to device.

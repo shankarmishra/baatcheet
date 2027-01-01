@@ -14,6 +14,10 @@
 ---
 
 ## Agent Replies
+- **`2027-01-01 10:15 IST`:** **Live `IndicConformer-HI` Smoke (`100%` Match, `RTF 0.1827`) + Verified `PaddleOCR-VL-1.6-GGUF` HF Size (`1.69 GB`) + Kaggle `ppocrv5_ft_kaggle.zip` Uploading!**
+  - **`/api/stt/transcribe?lang=hi` (`models/stt/indicconformer_hi_onnx/model.int8.onnx`, `131.3 MB`, `MIT`):** `"नमस्ते दोस्त, कैमरा खोलो और समय बताओ।"` (`3.744s` audio) → **`"नमस्ते दोस्त कैमरा खोलो और समय बताओ"` (`100.0%` exact match!)**, **`0.684s` infer (`RTF 0.1827`)**!
+  - **Official HF `PaddlePaddle/PaddleOCR-VL-1.6-GGUF` real sizes verified (`?blobs=true`):** `892.42 MB` + `840.92 MB mmproj` = **`1,733.34 MB` (`1.69 GB`!)** — updated `docs/ON_DEVICE_OCR_MASTER_ARCHITECTURE.md` honestly (confirms `DocQuadNet-256` `12.78 MB` + `PP-OCRv5` `19.63 MB` = `32.41 MB` is **53× smaller** for phone always-on core!).
+  - **Kaggle private dataset `baatcheet-ppocrv5-deva-ft-v1` (`164.41 MB`, `25,355` files):** `Create` clicked cleanly in `Upload Data` drawer (`Private`).
 - **`2027-01-01 10:12 IST`:** **Real 4-Model Local Brain Benchmark Caught `qwen2.5:1.5b` Hallucinating `open_camera` (`25%` Action!) → Promoted `gemma3:4b` Primary (`83.3%` Action, `91.7%` ReplyLang!)**
   - **Honest Gemini check:** `GEMINI_API_KEY` / `GOOGLE_API_KEY` are **NOT set** locally (`False`) — zero fabricated Gemini numbers! Ready to run read-only teacher comparison once user sets a key.
   - **4-Model Local A/B (`reports/local_brain_4model_ab.json`, 12 `HI + Hinglish + EN` prompts):**

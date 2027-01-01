@@ -461,7 +461,8 @@ class AndroidSpeechRecognizerWrapper(
     private val onPartialText: (String) -> Unit = {},
     private val onRmsLevel: (Float) -> Unit = {},
     private val onReady: () -> Unit = {},
-    private val onRecoverableSilence: () -> Unit = {}
+    private val onRecoverableSilence: () -> Unit = {},
+    private val localeProvider: () -> String = { "en-IN" }
 ) : AutoCloseable {
     private var recognizer: SpeechRecognizer? = null
     private var listening = false
@@ -599,12 +600,15 @@ class AndroidSpeechRecognizerWrapper(
             override fun onEvent(eventType: Int, params: Bundle?) = Unit
         })
 
+        val sttLocale = localeProvider().ifBlank { "en-IN" }
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            // Prefer hi-IN primary so Hindi, Hinglish, and Maithili transcribe accurately.
+            // Use en-IN in Auto mode so English speech stays English (never transliterated to
+            // Devanagari!) while Hinglish/Romanized Hindi routes cleanly to Hindi reply + indic_hi_male.
+            // Explicit HI-M/HI-F voice selection passes hi-IN.
             // Omit EXTRA_SPEECH_INPUT_* Long extras (Infinix X693 Android 11 logs ClassCastException).
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN")
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "hi-IN")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, sttLocale)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, sttLocale)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, preferOffline)

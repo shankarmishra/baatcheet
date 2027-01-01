@@ -14,6 +14,10 @@
 ---
 
 ## Agent Replies
+- **`2027-01-01 10:08 IST`:** **FIXED English Speech Forced-to-Hindi Bug (Android STT `en-IN` Auto + Backend Devanagari-English Safety Net!)**
+  - **Root cause:** `SpeechInterfaces.kt` hardcoded `EXTRA_LANGUAGE = "hi-IN"`, so speaking English produced Devanagari (`"व्हाट टाइम इज इट"`, `"ओपन कैमरा"`) → Hindi reply + `indic_hi_male` voice!
+  - **Fix 1 (Android):** `Auto` mode now passes **`"en-IN"`** (keeps English native + Hinglish Romanized so both reply & voice match!); explicit `HI-M / HI-F` keeps `"hi-IN"`. Rebuilt (`GRADLE_EXIT=0`, `39s`) & installed live on `Infinix X693`!
+  - **Fix 2 (Server `:8787`):** Added `_is_devanagari_english()` in `voice_lab_server.py` (`11/11` lang-detect + `39/39` pytest PASS; live verified `"व्हाट टाइम इज इट"` → `"It's currently 10:07 AM IST..."`, `"ओपन कैमरा"` → `"Opening the camera."`, `"कैमरा खोलो"` → `"कैमरा खोल रहा हूँ।"`, `"abhi kitna baje hai"` → Hindi IST!).
 - **`2027-01-01 10:02 IST`:** **Phone Clean Reset LIVE + `Brain v8` Harvested + `DocQuadNet-256` Verified (`0/24` Flat False Warps, `+9.65/+11.33 pts` Tilted!) + Android `ReceiptVerifier.kt`!**
   1. **Clean Phone Reset on `Infinix X693` (`adb-067953119F124857`):** Uninstalled old APK, wiped old Maithili/Baatcheet Download folders (personal files safe!), installed fresh **Maithili-free APK** (`app-power-debug.apk`, `86.85 MB`), pushed BOTH latest PDFs + 3 sample Indian bills (`/sdcard/Download/baatcheet_ocr_samples/`), and verified live on screen: **zero Maithili cards**, **`OCR Photo Inspector (PP-OCRv5 ONNX)`** LIVE, and **`indic_hi_male`** live!
   2. **`DocQuadNet-256 + PP-OCRv5` Hybrid ONNX (`24` unseen `locked_eval` docs — `reports/docquad_ppocrv5_ab.json`):**

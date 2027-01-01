@@ -67,6 +67,39 @@ _HINGLISH_MARKERS = frozenset(
 )
 
 
+_DEVA_HINDI_GRAMMAR_RE = re.compile(
+    r"(?:^|\s)(?:है|हैं|हूँ|हु|का|की|के|को|में|मे|से|पर|ने|क्या|कैसे|कैसा|कैसी|कब|कहाँ|क्यों|"
+    r"बताओ|बताइए|बता|करो|करिए|करना|खोलो|खोलिए|खोल|जलाओ|बंद|चालू|चलाओ|लगाओ|भेजो|दबाओ|"
+    r"नहीं|नहि|मत|अभी|आज|कल|मेरा|मेरी|मेरे|आपका|आपकी|तुम|आप|मुझे|मैं|हम|भाई|यार|दोस्त|"
+    r"नमस्ते|प्रणाम|शुक्रिया|धन्यवाद|बजे|कितना|कितने|समय|मौसम|बैटरी|टॉर्च|आवाज़|आवाज)(?:$|\s|[।?!,])"
+)
+_DEVA_ENGLISH_TOKENS = frozenset(
+    {
+        "व्हाट", "व्हाट्स", "वॉट", "व्हेन", "व्हेयर", "व्हाय", "हू", "हाउ", "कैन", "कुड", "विल", "वुड",
+        "इज़", "इज", "आर", "यू", "मी", "माय", "योर", "दिस", "दैट", "इट", "इज्", "टाइम", "डेट", "डे",
+        "टुडे", "नाउ", "राइट", "प्लीज", "प्लीज़", "थैंक", "थैंक्स", "सॉरी", "हेलो", "हेल्लो", "हाय",
+        "गुड", "मॉर्निंग", "आफ्टरनून", "इवनिंग", "नाइट", "बाय", "टेल", "मी", "जोक", "स्टोरी", "नेम",
+        "ओपन", "क्लोज", "क्लोज़", "स्टार्ट", "स्टॉप", "टर्न", "ऑन", "ऑफ", "कॉल", "सेंड", "मैसेज",
+        "चेक", "शो", "प्ले", "पॉज़", "पॉज", "नेक्स्ट", "प्रीवियस", "वॉल्यूम", "अप", "डाउन", "म्यूट",
+        "सेट", "अलार्म", "टाइमर", "रिमाइंडर", "फॉर", "द", "अ", "ऐन", "इन", "एट", "टू", "डू", "डूइंग",
+        "स्क्रीनशॉट", "टेक", "क्लिक", "पिक्चर", "फोटो", "कैमरा", "यूट्यूब", "व्हाट्सएप", "सर्च",
+        "वेदर", "बैटरी", "परसेंट", "फ़्लैशलाइट", "फ्लैशलाइट", "टॉर्च", "ब्राइटनेस", "गूगल", "एवी", "अवी",
+        "ब्रो", "फ्रेंड", "हाउज़", "फाइन", "ओके", "यस", "नो", "रीड", "स्कैन", "बुक", "नोट",
+    }
+)
+
+
+def _is_devanagari_english(text: str) -> bool:
+    """Detect English speech transliterated into Devanagari by Android hi-IN STT."""
+    if _DEVA_HINDI_GRAMMAR_RE.search(text):
+        return False
+    tokens = [t.strip("।,?!.;:\"'()[]{}") for t in text.split() if t.strip("।,?!.;:\"'()[]{}")]
+    if not tokens:
+        return False
+    en_hits = sum(1 for t in tokens if t in _DEVA_ENGLISH_TOKENS)
+    return (len(tokens) == 1 and en_hits == 1) or (en_hits >= 2 and (en_hits / len(tokens)) >= 0.6)
+
+
 def detect_language(text: str) -> dict[str, Any]:
     """Lightweight deterministic Hindi / Hinglish / English auto-detector."""
     clean = (text or "").strip()
@@ -76,6 +109,8 @@ def detect_language(text: str) -> dict[str, Any]:
     latin_words = [w.lower() for w in re.findall(r"[A-Za-z]+", clean)]
     hi_roman_hits = sum(1 for w in latin_words if w in _HINGLISH_MARKERS)
 
+    if has_deva and not latin_words and _is_devanagari_english(clean):
+        return {"code": "en", "label": "English (from Devanagari STT)", "reply_hint": "en", "confidence": 0.88}
     if has_deva and latin_words:
         return {"code": "hi-en", "label": "Hinglish (Mixed Script)", "reply_hint": "hi-en", "confidence": 0.94}
     if has_deva:
@@ -914,8 +949,8 @@ def brain_act(text: str, lang: str | None = None) -> dict[str, Any]:
     clean = (text or "").strip()
     eff_lang = _resolve_lang_code(clean, lang)
 
-    # 1. Instant live IST clock fast path (incl. Maithili "कतेक बाजल अछि")
-    if _is_time_or_date_query(clean) or "कतेक बाजल" in clean or "time katek" in clean.lower():
+    # 1. Instant live IST clock fast path
+    if _is_time_or_date_query(clean) or "कतेक बाजल" in clean or "time katek" in clean.lower() or "व्हाट टाइम" in clean or "वॉट टाइम" in clean:
         _, hi_now, en_now = _now_ist_summary()
         if eff_lang == "en":
             reply = en_now

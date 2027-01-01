@@ -688,6 +688,12 @@ class MainActivity : AppCompatActivity() {
                 runOnUiThread {
                     handleSpeechError(code, detail)
                 }
+            },
+            localeProvider = {
+                when (selectedVoice) {
+                    "indic_hi_male", "indic_hi_female" -> "hi-IN"
+                    else -> "en-IN"
+                }
             }
         )
     }

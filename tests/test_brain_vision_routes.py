@@ -457,33 +457,21 @@ class TestTtsAutoAndParlerRouting:
         assert p_en["primary_engine"] == "kokoro_onnx"
         assert p_en["primary_voice"] == "hf_alpha"
 
-        # auto + Maithili (Devanagari, Romanized, or STT quirk "amar naam ki che") -> direct syspin_mai_female
-        for mai_text in (
-            "अहाँ केना छी? मिथिला में सब नीक अछि।",
-            "hamar naam ki chaiy",
-            "amar naam ki che",
-        ):
-            p_mai_marker = vls.resolve_tts_plan(mai_text, "auto")
-            assert p_mai_marker["effective_lang"] == "mai"
-            assert p_mai_marker["try_parler"] is False
-            assert p_mai_marker["fallback_engine"] == "syspin_maithili"
-            assert p_mai_marker["fallback_voice"] == "syspin_mai_female"
+        # Maithili removed from active scope (2027-01-01): HI + Hinglish + EN ONLY.
+        # Devanagari or explicit lang="mai" must stay inside active scope (never route to syspin_maithili).
+        p_mai_removed = vls.resolve_tts_plan("अहाँ केना छी?", "auto", lang="mai")
+        assert p_mai_removed["effective_lang"] != "mai"
+        assert p_mai_removed["fallback_engine"] != "syspin_maithili"
 
-        p_mai_explicit = vls.resolve_tts_plan("नमस्कार", "auto", lang="mai")
-        assert p_mai_explicit["effective_lang"] == "mai"
-        assert p_mai_explicit["try_parler"] is False
-        assert p_mai_explicit["fallback_voice"] == "syspin_mai_female"
-
-        # Male parler voices -> fallback hm_omega (or syspin_mai_male for mai)
+        # Male parler voices -> fallback hm_omega (or indic_hi_male on HI)
         for v in ("parler_rohit", "parler_aman"):
             pm = vls.resolve_tts_plan("Hello there", v)
             assert pm["try_parler"] is True
             assert pm["parler_voice"] == v
             assert pm["fallback_engine"] == "kokoro_onnx"
             assert pm["fallback_voice"] == "hm_omega"
-            pm_mai = vls.resolve_tts_plan("Hello", v, lang="mai")
-            assert pm_mai["fallback_engine"] == "syspin_maithili"
-            assert pm_mai["fallback_voice"] == "syspin_mai_male"
+            pm_scope = vls.resolve_tts_plan("Hello", v, lang="mai")
+            assert pm_scope["fallback_engine"] != "syspin_maithili"
 
         # Female parler voices on Hindi -> fallback indic_hi_female (never Kokoro hf_alpha!)
         for v in ("parler_divya", "parler_ananya"):
@@ -611,17 +599,17 @@ class TestTtsAutoAndParlerRouting:
             assert body_hit == b"RIFFindic"
             assert hdrs_hit["x-baatcheet-tts-cache"] == "hit"
 
-            # 2. Pure Maithili with voice="auto" bypasses Parler proxy completely
+            # 2. Maithili removed (2027-01-01): auto Devanagari stays on active indic_hi_male
             st_m, hdrs_m, body_m = _post_json(
                 port,
                 "/api/tts/synthesize",
                 {"text": "अहाँ केना छी?", "voice": "auto"},
             )
             assert st_m == 200
-            assert body_m == b"RIFFsyspin"
-            assert hdrs_m["x-baatcheet-tts-engine"] == "syspin-maithili-30hr-vits"
-            assert hdrs_m["x-baatcheet-tts-voice"] == "syspin_mai_female"
-            assert hdrs_m["x-baatcheet-tts-lang"] == "mai"
+            assert body_m == b"RIFFindic"
+            assert hdrs_m["x-baatcheet-tts-engine"] == "indic-parler-tiny-onnx"
+            assert hdrs_m["x-baatcheet-tts-voice"] == "indic_hi_male"
+            assert hdrs_m["x-baatcheet-tts-lang"] == "hi"
 
             # 3. Parler proxy OFFLINE -> graceful fallback to kokoro (female & male)
             monkeypatch.setattr(vls, "_try_parler_gpu_proxy", lambda *a, **kw: None)
@@ -646,7 +634,7 @@ class TestTtsAutoAndParlerRouting:
             assert body_male == b"RIFFkokoro"
             assert hdrs_male["x-baatcheet-tts-voice"] == "hm_omega"
             assert hdrs_male["x-baatcheet-tts-fallback"] == "true"
-            assert fake_indic.calls == ["indic_hi_male"]
+            assert fake_indic.calls == ["indic_hi_male", "indic_hi_male"]
             assert fake_kokoro.calls == ["hf_alpha", "hm_omega"]
         finally:
             server.shutdown()

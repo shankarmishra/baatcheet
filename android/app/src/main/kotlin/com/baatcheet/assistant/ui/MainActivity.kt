@@ -92,7 +92,7 @@ class MainActivity : AppCompatActivity() {
         private const val ACTIVE_WAKE_WINDOW_MS = 30000L
         private const val TRANSIENT_ERROR_BASE_DELAY_MS = 850L
         private const val MAX_CONSECUTIVE_ERRORS = 4
-        // Default "auto" -> fast crisp local Kokoro (<0.8s) for HI/EN/Hinglish + native SYSPIN for Maithili!
+        // Default "auto" -> fast crisp Indic-Tiny (indic_hi_male, 100%/100%, 0.18s) for HI/Hinglish + Kokoro hf_alpha for EN!
         // Explicit Studio Indic-Parler-TTS (`parler_divya`/`parler_rohit`) stays live on RTX 3050 (:8790).
         private const val DEFAULT_NEURAL_VOICE = "auto"
 
@@ -260,8 +260,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnVoiceAuto: Button
     private lateinit var btnVoiceHiF: Button
     private lateinit var btnVoiceHiM: Button
-    private lateinit var btnVoiceMaiF: Button
-    private lateinit var btnVoiceMaiM: Button
     private lateinit var btnVoiceEnF: Button
     private lateinit var setupChecklistStatus: TextView
     private lateinit var btnEnableAccessibility: Button
@@ -596,8 +594,6 @@ class MainActivity : AppCompatActivity() {
         btnVoiceAuto = findViewById(R.id.btnVoiceAuto)
         btnVoiceHiF = findViewById(R.id.btnVoiceHiF)
         btnVoiceHiM = findViewById(R.id.btnVoiceHiM)
-        btnVoiceMaiF = findViewById(R.id.btnVoiceMaiF)
-        btnVoiceMaiM = findViewById(R.id.btnVoiceMaiM)
         btnVoiceEnF = findViewById(R.id.btnVoiceEnF)
         setupChecklistStatus = findViewById(R.id.setupChecklistStatus)
         btnEnableAccessibility = findViewById(R.id.btnEnableAccessibility)
@@ -838,10 +834,8 @@ class MainActivity : AppCompatActivity() {
 
         val voiceButtons = listOf(
             btnVoiceAuto to "auto",
-            btnVoiceHiF to "indic_hi_female",
             btnVoiceHiM to "indic_hi_male",
-            btnVoiceMaiF to "syspin_mai_female",
-            btnVoiceMaiM to "syspin_mai_male",
+            btnVoiceHiF to "indic_hi_female",
             btnVoiceEnF to "hf_alpha"
         )
         for ((btn, vCode) in voiceButtons) {
@@ -854,7 +848,6 @@ class MainActivity : AppCompatActivity() {
                 updateVoicePickerUi()
                 controller.speakSafely(
                     when (vCode) {
-                        "syspin_mai_female", "syspin_mai_male" -> "अहाँ केना छी? ई मैथिली आवाज अछि।"
                         "hf_alpha" -> "This is your English voice."
                         else -> "नमस्ते दोस्त, यह आपकी चुनी हुई हिंदी आवाज़ है।"
                     }
@@ -1322,17 +1315,13 @@ class MainActivity : AppCompatActivity() {
         voicePickerStatus.text = when (selectedVoice) {
             "indic_hi_female" -> "Active: indic_hi_female (92–93% WordAcc · 0.23s)"
             "indic_hi_male" -> "Active: indic_hi_male (100% WordAcc · 0.18s!)"
-            "syspin_mai_female" -> "Active: syspin_mai_female (SYSPIN 30hr MAI)"
-            "syspin_mai_male" -> "Active: syspin_mai_male (SYSPIN 30hr MAI)"
             "hf_alpha" -> "Active: hf_alpha (Kokoro EN)"
-            else -> "Active: auto (HI indic_hi_female · EN hf_alpha · MAI syspin)"
+            else -> "Active: auto (HI indic_hi_male 100% · EN hf_alpha)"
         }
         val mapping = listOf(
             btnVoiceAuto to "auto",
-            btnVoiceHiF to "indic_hi_female",
             btnVoiceHiM to "indic_hi_male",
-            btnVoiceMaiF to "syspin_mai_female",
-            btnVoiceMaiM to "syspin_mai_male",
+            btnVoiceHiF to "indic_hi_female",
             btnVoiceEnF to "hf_alpha"
         )
         for ((btn, vCode) in mapping) {

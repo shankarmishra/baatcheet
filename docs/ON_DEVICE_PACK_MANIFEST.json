@@ -26,16 +26,6 @@
       "delivery": "side_load_pack"
     },
     {
-      "id": "stt_indicconformer_mai_int8",
-      "kind": "stt",
-      "path": "models/stt/indicconformer_mai_onnx/model.int8.onnx",
-      "size_mb": 131.3,
-      "sha256": "6280bd170a560d6ffe418e9362d9e4f58e23c871baaf9490eaecfac5bd45615f",
-      "license": "MIT",
-      "bundled_in_apk": false,
-      "delivery": "side_load_pack"
-    },
-    {
       "id": "tts_indic_tiny_hi",
       "kind": "tts",
       "path": "models/tts/indic_tiny_tts_hindi/onnx",
@@ -117,24 +107,16 @@
       "delivery": "side_load_pack"
     },
     {
-      "id": "tts_syspin_mai_female",
-      "kind": "tts",
-      "path": "models/tts/syspin_maithili_female/mt_female_vits_30hrs.pt",
-      "size_mb": 317.83,
-      "sha256": "8e8099493e5e8d2267e5dfea922afeef1c8c680c8372480f3bbd15218f60f7d6",
-      "license": "CC-BY-4.0",
+      "id": "ocr_ppocrv5_hybrid_onnx",
+      "kind": "ocr",
+      "path": "models/ocr/pp_ocrv5_deva",
+      "size_mb": 19.63,
+      "license": "Apache-2.0",
+      "eval_char_acc_pct_24": 87.3,
+      "eval_word_acc_pct_24": 67.3,
+      "avg_latency_s_cpu": 0.574,
       "bundled_in_apk": false,
-      "delivery": "export_onnx_pending"
-    },
-    {
-      "id": "tts_syspin_mai_male",
-      "kind": "tts",
-      "path": "models/tts/syspin_maithili_male/mt_male_vits_30hrs.pt",
-      "size_mb": 317.82,
-      "sha256": "cb77b01fea9f06c9ab51cb580509ed513d73954704fb75ef6bb1a71ede919501",
-      "license": "CC-BY-4.0",
-      "bundled_in_apk": false,
-      "delivery": "export_onnx_pending"
+      "delivery": "side_load_pack"
     },
     {
       "id": "brain_qwen25_05b_lora_v7",

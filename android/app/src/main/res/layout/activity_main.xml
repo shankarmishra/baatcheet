@@ -941,7 +941,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Active: auto (HI 100% indic_hi_female · EN hf_alpha · MAI syspin)"
+                        android:text="Active: auto (HI indic_hi_male 100% · EN hf_alpha)"
                         android:textColor="#6F665D"
                         android:textSize="12sp" />
 
@@ -965,6 +965,19 @@
                             android:textSize="12sp" />
 
                         <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnVoiceHiM"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_outline"
+                            android:stateListAnimator="@null"
+                            android:text="HI-M"
+                            android:textAllCaps="false"
+                            android:textColor="#141210"
+                            android:textSize="12sp" />
+
+                        <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnVoiceHiF"
                             android:layout_width="0dp"
                             android:layout_height="36dp"
@@ -973,51 +986,6 @@
                             android:background="@drawable/bg_pill_outline"
                             android:stateListAnimator="@null"
                             android:text="HI-F"
-                            android:textAllCaps="false"
-                            android:textColor="#141210"
-                            android:textSize="12sp" />
-
-                        <androidx.appcompat.widget.AppCompatButton
-                            android:id="@+id/btnVoiceHiM"
-                            android:layout_width="0dp"
-                            android:layout_height="36dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_pill_outline"
-                            android:stateListAnimator="@null"
-                            android:text="HI-M"
-                            android:textAllCaps="false"
-                            android:textColor="#141210"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:orientation="horizontal">
-
-                        <androidx.appcompat.widget.AppCompatButton
-                            android:id="@+id/btnVoiceMaiF"
-                            android:layout_width="0dp"
-                            android:layout_height="36dp"
-                            android:layout_marginEnd="4dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_pill_outline"
-                            android:stateListAnimator="@null"
-                            android:text="MAI-F"
-                            android:textAllCaps="false"
-                            android:textColor="#141210"
-                            android:textSize="12sp" />
-
-                        <androidx.appcompat.widget.AppCompatButton
-                            android:id="@+id/btnVoiceMaiM"
-                            android:layout_width="0dp"
-                            android:layout_height="36dp"
-                            android:layout_marginEnd="4dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_pill_outline"
-                            android:stateListAnimator="@null"
-                            android:text="MAI-M"
                             android:textAllCaps="false"
                             android:textColor="#141210"
                             android:textSize="12sp" />

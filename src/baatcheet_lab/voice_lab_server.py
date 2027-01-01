@@ -25,8 +25,16 @@ from baatcheet_stt.scoring.metrics import oi_wer, wer
 from baatcheet_tts import DEFAULT_SEED_PATH, normalize_for_tts
 from baatcheet_tts.indic_tiny import INDIC_VOICE_MAP, get_indic_tiny_tts
 from baatcheet_tts.kokoro_ipa import DEFAULT_VOICE as KOKORO_DEFAULT_VOICE, get_kokoro_tts
-from baatcheet_tts.syspin_maithili import SYSPIN_VOICE_MAP, get_syspin_maithili_tts
 from baatcheet_wake import WAKE_WORD_SPEC, get_wake_detector
+
+# Scope decision (2027-01-01): active product scope is strictly Hindi + Hinglish + Indian English.
+MAITHILI_ENABLED = False
+if MAITHILI_ENABLED:
+    from baatcheet_tts.syspin_maithili import SYSPIN_VOICE_MAP, get_syspin_maithili_tts
+else:
+    SYSPIN_VOICE_MAP = {}
+    def get_syspin_maithili_tts():  # type: ignore[misc]
+        raise RuntimeError("Maithili TTS disabled (active scope: HI + Hinglish + EN)")
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -237,16 +245,18 @@ def build_models_summary() -> dict[str, Any]:
             pass
 
     mai_acc: float | None = None
-    mai_status = "Live ONNX · Unbenchmarked" if get_indic_stt("mai").is_available() else "Not downloaded"
-    mai_bench_path = REPO_ROOT / "reports" / "maithili_stt_benchmark.json"
-    if mai_bench_path.is_file():
-        try:
-            md = json.loads(mai_bench_path.read_text(encoding="utf-8"))
-            if md.get("word_accuracy_pct") is not None:
-                mai_acc = float(md["word_accuracy_pct"])
-                mai_status = f"Measured: {mai_acc}% ({md.get('clips', 0)} clips)"
-        except (json.JSONDecodeError, ValueError, TypeError):
-            pass
+    mai_status = "Disabled (HI + Hinglish + EN scope)"
+    if MAITHILI_ENABLED:
+        mai_status = "Live ONNX · Unbenchmarked" if get_indic_stt("mai").is_available() else "Not downloaded"
+        mai_bench_path = REPO_ROOT / "reports" / "maithili_stt_benchmark.json"
+        if mai_bench_path.is_file():
+            try:
+                md = json.loads(mai_bench_path.read_text(encoding="utf-8"))
+                if md.get("word_accuracy_pct") is not None:
+                    mai_acc = float(md["word_accuracy_pct"])
+                    mai_status = f"Measured: {mai_acc}% ({md.get('clips', 0)} clips)"
+            except (json.JSONDecodeError, ValueError, TypeError):
+                pass
 
     wake_acc: float | None = None
     wake_status = "Phase 1"
@@ -322,14 +332,20 @@ def build_models_summary() -> dict[str, Any]:
                 "baseline_acc_pct": 100.0,
                 "post_ft_acc_pct": None,
             },
-            {
-                "id": "baatcheet-stt-indic-mai",
-                "name": "Baatcheet-STT · Maithili",
-                "base": "IndicConformer-Mai 120M int8 ONNX (MIT)",
-                "status": mai_status,
-                "baseline_acc_pct": mai_acc,
-                "post_ft_acc_pct": None,
-            },
+            *(
+                [
+                    {
+                        "id": "baatcheet-stt-indic-mai",
+                        "name": "Baatcheet-STT · Maithili",
+                        "base": "IndicConformer-Mai 120M int8 ONNX (MIT)",
+                        "status": mai_status,
+                        "baseline_acc_pct": mai_acc,
+                        "post_ft_acc_pct": None,
+                    }
+                ]
+                if MAITHILI_ENABLED
+                else []
+            ),
             {
                 "id": "baatcheet-wake",
                 "name": f"Baatcheet-Wake · {WAKE_WORD_SPEC.phrase}",
@@ -486,7 +502,7 @@ def _is_maithili_text(text: str) -> bool:
 
 def _resolve_lang_code(text: str, requested_lang: str | None = None) -> str:
     req = (requested_lang or "").strip().lower()
-    if req in {"mai", "maithili"}:
+    if MAITHILI_ENABLED and req in {"mai", "maithili"}:
         return "mai"
     if req in {"hi", "hindi"}:
         return "hi"
@@ -494,7 +510,7 @@ def _resolve_lang_code(text: str, requested_lang: str | None = None) -> str:
         return "hi-en"
     if req in {"en", "english"}:
         return "en"
-    if _is_maithili_text(text):
+    if MAITHILI_ENABLED and _is_maithili_text(text):
         return "mai"
     detected = detect_language(text).get("code", "en")
     return detected if detected in {"hi", "hi-en", "en"} else "en"
@@ -1335,7 +1351,7 @@ def resolve_tts_plan(text: str, voice: str, lang: str | None = None) -> dict[str
     is_male = req_voice in PARLER_MALE_VOICES
 
     if req_voice == "auto":
-        if eff_lang == "mai":
+        if MAITHILI_ENABLED and eff_lang == "mai":
             return {
                 "effective_lang": eff_lang,
                 "try_parler": False,
@@ -1345,8 +1361,7 @@ def resolve_tts_plan(text: str, voice: str, lang: str | None = None) -> dict[str
                 "fallback_engine": "syspin_maithili",
                 "fallback_voice": "syspin_mai_female",
             }
-        # Winning per-language routing (approved sarvam_realtime_hindi_male_plan.md):
-        #  - MAI -> native SYSPIN 30hr Maithili VITS
+        # Winning per-language routing (HI + Hinglish + EN scope):
         #  - HI & HI-EN -> native Indian Indic-Tiny (`indic_hi_male`, 100.0%/100.0% round-trip, 0.18s, 94.3% 20-line!)
         #  - EN -> fast crisp Kokoro-82M (`hf_alpha`, 0.77s)
         # `indic_hi_female` & studio Indic-Parler-TTS (`parler_*`) remain explicitly selectable.
@@ -1371,7 +1386,7 @@ def resolve_tts_plan(text: str, voice: str, lang: str | None = None) -> dict[str
         }
 
     if req_voice in PARLER_VOICES:
-        if eff_lang == "mai":
+        if MAITHILI_ENABLED and eff_lang == "mai":
             fb_engine = "syspin_maithili"
             fb_voice = "syspin_mai_male" if is_male else "syspin_mai_female"
         elif eff_lang in {"hi", "hi-en"} and get_indic_tiny_tts().is_available():
@@ -1390,7 +1405,7 @@ def resolve_tts_plan(text: str, voice: str, lang: str | None = None) -> dict[str
             "fallback_voice": fb_voice,
         }
 
-    if req_voice in SYSPIN_VOICE_MAP:
+    if MAITHILI_ENABLED and req_voice in SYSPIN_VOICE_MAP:
         return {
             "effective_lang": eff_lang,
             "try_parler": False,
@@ -1735,6 +1750,9 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                 return
 
             if target_engine == "syspin_maithili":
+                if not MAITHILI_ENABLED:
+                    self._send_json({"error": "Maithili TTS disabled (active scope: HI + Hinglish + EN)"}, 410)
+                    return
                 syspin_tts = get_syspin_maithili_tts()
                 if not syspin_tts.is_available():
                     self._send_json({"error": "SYSPIN Maithili TTS not downloaded yet"}, 503)
@@ -1790,16 +1808,18 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
             if path == "/api/tts/voices":
                 tts = get_kokoro_tts()
                 indic_tts = get_indic_tiny_tts()
-                syspin_tts = get_syspin_maithili_tts()
-                all_voices = (
-                    list(tts.available_voices())
-                    + list(indic_tts.available_voices())
-                    + list(syspin_tts.available_voices())
-                )
+                all_voices = list(tts.available_voices()) + list(indic_tts.available_voices())
+                avail = tts.is_available() or indic_tts.is_available()
+                engine_label = "kokoro-82m-onnx + indic-tiny-tts-onnx"
+                if MAITHILI_ENABLED:
+                    syspin_tts = get_syspin_maithili_tts()
+                    all_voices.extend(list(syspin_tts.available_voices()))
+                    avail = avail or syspin_tts.is_available()
+                    engine_label = "kokoro-82m-onnx + indic-tiny-tts-onnx + syspin-maithili-30hr"
                 self._send_json(
                     {
-                        "available": tts.is_available() or indic_tts.is_available() or syspin_tts.is_available(),
-                        "engine": "kokoro-82m-onnx + indic-tiny-tts-onnx + syspin-maithili-30hr",
+                        "available": avail,
+                        "engine": engine_label,
                         "license": "Apache-2.0 / CC-BY-4.0 (zero copyleft runtime)",
                         "default_voice": KOKORO_DEFAULT_VOICE,
                         "auto_voice": "auto",

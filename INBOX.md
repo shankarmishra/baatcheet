@@ -14,6 +14,13 @@
 ---
 
 ## Agent Replies
+- **`2027-01-01 09:49 IST`:** **Maithili Removed Everywhere Active + Crisp 3-Page STT/TTS PDF + Maithili-Free APK Built (`GRADLE_EXIT=0`)!**
+  1. **Active Scope Locked → Strictly `Hindi + Hinglish + Indian English`:**
+     - `MAITHILI_ENABLED = False` gated in `src/baatcheet_lab/voice_lab_server.py` (no `syspin_mai_*` voices, no `baatcheet-stt-indic-mai` card, `/api/tts/synthesize` stays inside `HI + Hinglish + EN`, `42/42` pytest PASS!).
+     - Maithili buttons/labels removed from Android `activity_main.xml` + `MainActivity.kt` + `docs/ON_DEVICE_PACK_MANIFEST.json`.
+  2. **Fresh Maithili-Free Android APK Built (`GRADLE_EXIT=0`):** Includes `Lab` tab **OCR Photo Inspector** (`Upload Photo` + `Camera Scan` + `GSTIN`/`Bill Math`/`₹→7` badges + `Read Aloud`) + `indic_hi_male` streaming. Ready for clean uninstall/reinstall once ADB reconnects!
+  3. **3-Page Executive STT & TTS Evolution PDF Verified (`423.4 KB`):** `reports/Baatcheet_STT_TTS_Complete_Evolution_and_Phone_Guide.pdf` (visually inspected all 3 pages — zero clip/overflow, honest BEFORE→NOW numbers, exact round-trip transcripts, `Infinix X693` RAM budget, 4-hour sprint plan!).
+  4. **Starting 4-Hour Autonomous Sprint Loop** (`*/15 * * * *`, `MaxIterations=16`) focused strictly on `HI + Hinglish + EN` + finalized on-device OCR (`DocQuadNet-256` + `PP-OCRv5` ONNX + `ReceiptVerifier` + `25,352` FT crops + `PaddleOCR-VL-1.6`).
 - **`2027-01-01 09:13 IST`:** **OCR Pipeline LIVE (`PP-OCRv5` Hybrid ONNX + GST-Slab `₹→7` Verifier) + Android Photo Upload Inspector + `25,352` FT Line Crops!**
   1. **Live `PpOcrV5HybridOnnxEngine` (`src/baatcheet_ocr/engines.py`, `19.63 MB`, `Apache-2.0`):** Wired as default offline engine in `select_default_engine()` + `/api/ocr/read_docgraph` (`49/49` pytest PASS!).
   2. **Deterministic Indian Bill Math + GSTIN + `₹→7/2` Verifier (`src/baatcheet_ocr/verifiers.py`):**

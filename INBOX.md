@@ -14,6 +14,9 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 13:52 IST`:** **Built & Visually Verified 7-Page Executive PDF Report (`reports/Baatcheet_STT_TTS_Current_Status_and_95pct_FT_Plan.pdf`, `281.2 KB`) + Markdown Plan (`reports/Baatcheet_Hindi_Hinglish_95pct_FT_Plan.md`)!**
+  - Strict English, zero fabricated WER, 3 crisp high-DPI charts (accuracy, stereo speed, baseline vs target roadmap), 6 error buckets, permissive legal dataset plan, zero-budget Kaggle `GPU T4 x2` `TinyASR HI` `float32 -> INT4 QAT` fine-tuning recipe, **6-suite test case plan (`TC-01..64`)**, and strict `v2 Guide §20` Promote/Revert Gate.
+  - Visually inspected all `7/7` rendered PNG pages — zero clipping, zero overlap, zero broken entities!
 - **`2027-01-02 13:44 IST`:** **Saved Master 3-Language STT & TTS Status Report (`reports/Baatcheet_3Language_STT_TTS_Status_Report.md` + `.json`, Strict English)!**
   - Covers **Hindi (`hi`)**, **English (`en`)**, and **Code-Mixed (`hi-en`)** with exact ground-truth accuracy %, real call speeds, TTS scores, and fine-tuning targets.
   - Completed `2.00 min` `hinglish_02_call` 4-model comparison (`reports/hinglish_02_call_2m_compare.json`): **`tinyasr_hi` `3.56s` (`33.7× RT`, `10` EN, `30` punct, `10` digits)** vs `indicconformer_hi` `51.19s` (`0` EN/punct/digits) vs `whisper_small` `99.95s` (`0` EN/digits, garbled Hindi) vs `tinyasr_en` `2.18s` (`6w`).

@@ -1,0 +1,26 @@
+{
+  "schema": "baatcheet.ft_pool_1000plus_audit.v1",
+  "generated_at": "2027-01-02T08:25:00.972624+00:00",
+  "total_clips": 3178,
+  "total_hours": 7.81,
+  "by_lang": {
+    "hi": 2166,
+    "en": 33,
+    "en-IN": 7,
+    "hi-en": 972
+  },
+  "by_source": {
+    "fleurs_hi_in": 1252,
+    "fleurs_en_us": 33,
+    "spoken_digits_en_in": 7,
+    "noisy_hinglish_hinglish_clean": 485,
+    "noisy_hinglish_hinglish_noisy": 487,
+    "noisy_hinglish_hi_conv_clean": 357,
+    "noisy_hinglish_hi_conv_noisy": 357,
+    "noisy_hinglish_read_hi": 200
+  },
+  "locked_hashes_checked": 420,
+  "skipped_locked_or_dup": 2,
+  "skipped_duration": 8,
+  "skipped_empty_text": 0
+}

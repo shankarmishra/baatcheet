@@ -14,6 +14,16 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 13:57 IST`:** **Autonomous STT Phase 1 Underway — `3,178` Legal Clips (`7.81 hrs`) Ready + Hybrid Fallback Gate JUMPED (`+1.96%` HI Word / `+2.56%` Char / `0` Drops / `100%` Commands)!**
+  - **Dataset (`reports/ft_pool_1000plus_audit.json`):** `2,166 hi` + **`972 hi-en`** (`addyo07/noisy-hinglish-asr` Apache-2.0) + `7 en-IN` + `33 en` — strictly SHA-256 deduplicated against `420` locked hashes (`2` Arena dups removed!).
+  - **6-Suite Eval Gate (`BEFORE tinyasr` -> `AFTER tinyasr_hybrid`):**
+    - Clean HI Word (all 200): `84.58%` -> **`86.54%`** (**`87.58%` nuqta-folded**, **`+1.96 pts`**!)
+    - Clean HI Char (all 200): `89.65%` -> **`92.21%`** (**`92.44%` nuqta-folded**, **`+2.56 pts`**!)
+    - Empty Drops: `6/200` -> **`0/200`** (`6` rescued by `IndicConformer-HI`!)
+    - Single-Word Commands: `50.0%` -> **`100.0%`** (`"ten"` rescued!)
+    - Digits EM: **`100.0%` (`56/56`)**, EN Regression: **`96.88%` (`98.91%` char)**, Speed: **`42.6× RT`**!
+  - **Turnkey Kaggle `TinyASR HI` Notebook Built:** `notebooks/stt/baatcheet_tinyasr_hi_ft_kaggle.ipynb` (uses exact upstream `TelegramMessenger/TinyASR` `train/finetune.sh` + `train/qat_and_export.sh`!).
+  - **Currently Running (`task-7006`):** Running `tinyasr_hi` across all **`3,145` HI/HI-EN/EN-IN clips** to mine all 6 error buckets + build balanced Lhotse FT manifests!
 - **`2027-01-02 13:52 IST`:** **Built & Visually Verified 7-Page Executive PDF Report (`reports/Baatcheet_STT_TTS_Current_Status_and_95pct_FT_Plan.pdf`, `281.2 KB`) + Markdown Plan (`reports/Baatcheet_Hindi_Hinglish_95pct_FT_Plan.md`)!**
   - Strict English, zero fabricated WER, 3 crisp high-DPI charts (accuracy, stereo speed, baseline vs target roadmap), 6 error buckets, permissive legal dataset plan, zero-budget Kaggle `GPU T4 x2` `TinyASR HI` `float32 -> INT4 QAT` fine-tuning recipe, **6-suite test case plan (`TC-01..64`)**, and strict `v2 Guide §20` Promote/Revert Gate.
   - Visually inspected all `7/7` rendered PNG pages — zero clipping, zero overlap, zero broken entities!

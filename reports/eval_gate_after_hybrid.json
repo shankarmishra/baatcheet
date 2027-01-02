@@ -1,0 +1,56 @@
+{
+  "schema": "baatcheet.stt_eval_gate.v1",
+  "generated_at": "2027-01-02T08:27:15.693482+00:00",
+  "mode": "tinyasr_hybrid",
+  "hi_model": "C:\\Users\\xshan\\Desktop\\Baatcheet\\models\\stt\\tinyasr\\hi-mr-ur.tzf.gz",
+  "hi_model_mb": 30.37,
+  "suite_a_clean_hi": {
+    "count": 200,
+    "word_acc_overall_pct": 86.54,
+    "word_acc_nuqta_folded_pct": 87.58,
+    "word_acc_nonempty_pct": 86.54,
+    "char_acc_overall_pct": 92.21,
+    "char_acc_nuqta_folded_pct": 92.44,
+    "empty_drops": 0,
+    "fallback_rescues": 6,
+    "foreign_leaks": 0,
+    "wall_s": 53.46,
+    "realtime_x": 42.6
+  },
+  "suite_b_code_mixed_hien": {
+    "count": 2,
+    "word_acc_pct": 76.36,
+    "char_acc_pct": 77.41,
+    "en_token_retention_pct": 100.0
+  },
+  "suite_c_single_word_cmd": {
+    "count": 2,
+    "exact_match_pct": 100.0,
+    "details": [
+      {
+        "id": "sd_en_in_00068",
+        "ref": "ten",
+        "hyp": "तेन",
+        "ok": true,
+        "used_fallback": true
+      },
+      {
+        "id": "sd_en_in_00009",
+        "ref": "six",
+        "hyp": "6.",
+        "ok": true,
+        "used_fallback": false
+      }
+    ]
+  },
+  "suite_d_digits": {
+    "numeric_tokens_total": 56,
+    "numeric_tokens_exact": 56,
+    "numeric_em_pct": 100.0
+  },
+  "suite_f_en_regression": {
+    "count": 4,
+    "word_acc_pct": 96.88,
+    "char_acc_pct": 98.91
+  }
+}

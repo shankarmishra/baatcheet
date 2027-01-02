@@ -1,0 +1,32 @@
+{
+  "schema": "baatcheet.hi_01_full_top2_compare.v1",
+  "generated_at": "2027-01-02T07:44:09.144608+00:00",
+  "clip_id": "hi_01_call",
+  "duration_min": 10.39,
+  "tinyasr_hi": {
+    "stt_time_s": 14.1,
+    "realtime_x": 44.2,
+    "words": 1123,
+    "punct": 142,
+    "digits": 11,
+    "tts_wav_rel": "data/audio/tts_compare/hi_01_call_FULL_1123w_tinyasr_hi_tts.wav",
+    "tts_duration_s": 412.9,
+    "tts_duration_min": 6.88
+  },
+  "indicconformer_hi": {
+    "stt_time_s": 218.46,
+    "realtime_x": 2.85,
+    "words": 1174,
+    "channel_words": {
+      "Spk A (L)": 467,
+      "Spk B (R)": 707
+    },
+    "punct": 0,
+    "digits": 0,
+    "transcript_rel": "reports/full_transcripts/hi_01_call_FULL_indicconformer_hi.txt",
+    "tts_wav_rel": "data/audio/tts_compare/hi_01_call_FULL_indicconformer_hi_tts.wav",
+    "tts_duration_s": 390.7,
+    "tts_duration_min": 6.51,
+    "tts_size_mb": 17.88
+  }
+}

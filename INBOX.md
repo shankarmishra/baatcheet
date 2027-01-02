@@ -14,6 +14,10 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 13:14 IST`:** **EXACT FULL `10.39 min` Apples-to-Apples Top-2 Comparison (`hi_01_call`, Stereo L/R) + BOTH FULL TTS WAVs Built!**
+  - **🥇 #1 `Telegram TinyASR HI` (`30.4 MB`):** **`14.10s` (`44.2× RT`)**, `1,123w`, **`142` punct**, **`11` digits**, FULL TTS **`6.88 min`** (`18.90 MB`).
+  - **🥈 #2 `IndicConformer-HI 120M` (`131.3 MB`):** `218.46s` (`2.85× RT` — **`15.5×` slower!**), `1,174w`, **`0` punct**, **`0` digits**, FULL TTS **`6.51 min`** (`17.88 MB`).
+  - Saved: `reports/hi_01_call_FULL_top2_compare.json` + `reports/full_transcripts/hi_01_call_FULL_indicconformer_hi.txt`!
 - **`2027-01-02 12:59 IST`:** **ALL `10/10` FULL-LENGTH Stereo Calls (`157.3 min` / `2.62 hrs`!) Transcribed with `TinyASR` in `194.66s` (`48.5× RT`!) — `6,408` Total Words!**
   - Saved full untruncated `[Spk A (L)]` + `[Spk B (R)]` transcripts to `reports/full_transcripts/` + `reports/full_10_calls_tinyasr_summary.json` (with full `CC-BY-4.0` attribution headers!).
   - Highlights:

@@ -14,6 +14,19 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 11:29 IST`:** **Textract-Style 6-Stage OCR Pipeline LIVE + `24`-Doc Benchmark + `Brain v9` Dataset (`1,821` rows, `0` Maithili, `5×` OCR Boost!)**
+  1. **Live 6-Stage Pipeline Wired in `voice_lab_server.py` (`/api/ocr/read_docgraph`):**
+     - `DocQuadNet-256` (`12.78 MB`) → `PP-OCRv5` Hybrid ONNX (`19.63 MB`) → **`layout_graph.py` (`0.00 MB`, `0.72 ms/doc`!)** → `verifiers.py` (`₹→7` GST-slab detector)!
+     - Live verified on `bc_lo_for_0015.png` (KYC form): **`7/7` exact KV pairs** (`आवेदक नाम → क्षमा त्रिपाठी`, `आवेदन संख्या → APP-2026-488875`, `दिनांक → 02-05-2026`, `मोवाइल → + 91 96609 92207`, `पता`, `शुल्क`, `कुल देय राशि`) + `1` table!
+  2. **24-Doc `locked_eval` `layout_graph` Benchmark (`reports/ocr_layout_graph_benchmark.json`):** **`123` KV pairs (`5.12/doc`)**, **`15` tables**, **`0.72 ms/doc`**, **`gstin_pass=7/review=1`**, **`math_pass=4/review=4`**, **`rupee_confusion_suspects=2`**, `Char 87.31% → 87.17%` / `Word 67.29% → 67.23%`.
+  3. **Android OS-Level Port:** `LayoutGraphBuilder.kt` + `VoiceLabClient.kt` + `MainActivity.kt` updated to display `orderedText` + **`tbl · KV`** counts cleanly.
+  4. **`Baatcheet-Brain SFT v9` Built (`data/manifests/brain_sft_v9.jsonl`, `reports/brain_sft_v9_stats.json`):** **`1,821` rows**, **`0` Maithili** (`274` dropped), **`ocr_docgraph: 24 → 120 (5×)`**, **`calling_dynamic: 13 → 55 (4.2×)`**, **`risk_leaks: 0`**!
+- **`2027-01-01 10:36 IST`:** **Textract-Style Stage 4+5 `LayoutGraphBuilder` Built in Python + Native Android Kotlin (`0.00 MB` extra, `<1 ms` CPU!)**
+  - Research map saved: `docs/TEXTRACT_VS_BAATCHEET_ARCHITECTURE_MAP.md` (AWS Textract + `PP-StructureV3` `Apache-2.0` + `Docling` `MIT` + `docTR` `Apache-2.0`).
+  - Built 1:1 pure-math `src/baatcheet_ocr/layout_graph.py` + Android `LayoutGraphBuilder.kt` (`8/8` pytest PASS, Android `GRADLE_EXIT=0`!).
+  - **Live REAL extraction (`0.54–0.76 ms`!):**
+    - `bc_lo_for_0015.png` (KYC): `आवेदक नाम → क्षमा त्रिपाठी (0.92)`, `आवेदन संख्या → APP-2026-488875 (0.99)`, `पता → मकान 88, धरती पथ, पटना (0.98)`, `शुल्क → ₹250.00`, `1` table!
+    - `bc_lo_kir_0040.png` (Kirana GST): `GSTIN → 09ABCDE6352F1Z6 (1.00)`, `Bill No → KRN-21198 (1.00)`, `Date → 05/11/2026 (1.00)`, `Subtotal → ₹1,276.00`, `CGST 2.5% → ₹31.90`, `SGST 2.5% → ₹31.90`, `Total → ₹1,339.80`!
 - **`2027-01-01 10:30 IST`:** **Live `IndicConformer-HI` Wired Into Android (`LocalWavRecorder.kt`!) + Turnkey `PP-OCRv5` Kaggle FT Ready (`25,355` crops attached!)**
   1. **Android `LocalWavRecorder.kt` + `VoiceLabClient.transcribeWav()` (`GRADLE_EXIT=0`, `25s`):** Captures 16 kHz mono PCM16 + energy VAD silence stop → `POST /api/stt/transcribe?lang=hi` (`IndicConformer-HI 120M int8`, `87.81%`, `MIT`, **`RTF 0.1827`**, `100%` smoke match!) — bypasses `Infinix X693`'s broken `Google SpeechRecognizer` (`Failed to get language pack`, `onError code=7`) in `HI-M / HI-F` active mode with graceful fallback!
   2. **Live `:8787` OCR Tested on Exact 3 Phone Sample Bills (`ppocrv5_hybrid_onnx`):**

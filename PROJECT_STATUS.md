@@ -4,11 +4,11 @@
 > **Ownership:** 100% private (`baatcheet_stt_private: true`, `baatcheet_tts_private: true`, `baatcheet_brain_private: true`, `m9_public_release: false`).  
 > **Commercial Goal:** Offline-first, zero-cloud, paid-product-grade voice-to-task AI ecosystem (**`Hindi + Hinglish + Indian English`** + `DocQuadNet-256` + `PP-OCRv5` ONNX + `PaddleOCR-VL-1.6` lazy OCR). *(Maithili removed from active scope on `2027-01-01` per user instruction.)*
 
-- **Last updated:** `2027-01-01 10:02 IST`
-- **Repository commit:** `f73ab6b` + `DocQuadNet-256` live guard, `ReceiptVerifier.kt`, `Brain v8` harvest (branch: `main`, private GitHub `shankarmishra/baatcheet`)
+- **Last updated:** `2027-01-02 11:29 IST`
+- **Repository commit:** `43f3857` + 6-stage Textract-style OCR (`layout_graph.py` + `LayoutGraphBuilder.kt`), 24-doc benchmark, & `Brain v9` dataset (branch: `main`, private GitHub `shankarmishra/baatcheet`)
 - **Current active marathon:** 4-Hour Autonomous Sprint Loop (`HI + Hinglish + EN` + finalized on-device OCR)
-- **Build status:** Fresh Maithili-free Android `power` debug APK **cleanly reinstalled & verified LIVE on `Infinix X693`** (`adb-067953119F124857-rl4fxt._adb-tls-connect._tcp`) with **OCR Photo Inspector**, **`indic_hi_male`** live readout, **zero Maithili cards/folders**, both PDFs + 3 sample bills pushed, `adb reverse tcp:8787 tcp:8787`. Android `ReceiptVerifierTest` (`4/4`): **`GRADLE_EXIT=0`**.
-- **Test status:** `tests/test_docquad_scanner.py` + `tests/test_ocr_verifiers.py` + `tests/test_brain_vision_routes.py` → **`45/45` PASS (`4.93s`)**.
+- **Build status:** Fresh Maithili-free Android `power` debug APK with **`LocalWavRecorder → IndicConformer-HI`**, **`ReceiptVerifier.kt`**, **`LayoutGraphBuilder.kt`**, and **OCR Photo Inspector (`tbl · KV`)** compiling/verifying (`adb devices` currently empty — ready to install on reconnect!).
+- **Test status:** `tests/test_layout_graph.py` + `tests/test_docquad_scanner.py` + `tests/test_ocr_verifiers.py` + `tests/test_brain_vision_routes.py` → **`47/47` PASS (`5.20s`)**.
 
 ## Verified working (Real Measured Metrics)
 - **Wake Word (`hey_avi_v1.onnx`, 100% Private, bundled on phone!):**

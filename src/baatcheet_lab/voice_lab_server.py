@@ -1272,15 +1272,34 @@ def ocr_read_docgraph(
 
     # Case 1: Real offline OCR engine produced output
     if ocr_res.status == OcrStatus.OK:
+        from baatcheet_ocr.layout_graph import build_textract_style_graph
         from baatcheet_ocr.verifiers import verify_receipt_and_fields
 
         docgraph = ocr_result_to_docgraph(ocr_res)
+        page_w = max(
+            [1]
+            + [int(l.bounding_box.x2) for l in ocr_res.lines if l.bounding_box is not None]
+        )
+        page_h = max(
+            [1]
+            + [int(l.bounding_box.y2) for l in ocr_res.lines if l.bounding_box is not None]
+        )
+        layout_graph = build_textract_style_graph(
+            ocr_res.lines,
+            page_width=page_w,
+            page_height=page_h,
+        )
+        ordered_text = layout_graph.ordered_text or ocr_res.raw_text
         rep_report = detect_repetition_loop(ocr_res.raw_text)
-        ver_report = verify_receipt_and_fields(ocr_res.raw_text)
+        # Verify over row-ordered text so 2-column KEY->VALUE forms line up cleanly
+        ver_report = verify_receipt_and_fields(ordered_text)
         dg_dict = docgraph.to_dict()
+        lg_dict = layout_graph.to_dict()
 
         # Build clean human-readable summary reply (never mutating raw_text!)
         kv_bits = [f"{k}: {v}" for k, v in list(ver_report.extracted_kv.items())[:4]]
+        if not kv_bits and layout_graph.kv_pairs:
+            kv_bits = [f"{k}: {v}" for k, v, _ in layout_graph.kv_pairs[:4]]
         if ver_report.rupee_confusion_suspects > 0 and ver_report.suggestions:
             sug = ver_report.suggestions[0]
             summary_reply = (
@@ -1295,7 +1314,7 @@ def ocr_read_docgraph(
                 + ", ".join(kv_bits)
             )
         else:
-            preview = " ".join(ocr_res.raw_text.splitlines()[:2])[:140]
+            preview = " ".join(ordered_text.splitlines()[:2])[:140]
             summary_reply = preview or ("टेक्स्ट मिल गया।" if eff_lang != "en" else "Text extracted.")
 
         return 200, {
@@ -1306,9 +1325,11 @@ def ocr_read_docgraph(
             "ocr_status": ocr_res.status.value,
             "docgraph_available": True,
             "raw_text": ocr_res.raw_text,
+            "ordered_text": ordered_text,
             "reply": summary_reply,
             "line_count": len(ocr_res.lines),
             "docgraph": dg_dict,
+            "layout_graph": lg_dict,
             "verification": ver_report.to_dict(),
             "repetition_loop_detected": rep_report.is_looping,
             "quality_report": quality_summary,

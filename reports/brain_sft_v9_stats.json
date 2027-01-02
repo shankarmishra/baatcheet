@@ -1,0 +1,28 @@
+{
+  "schema": "baatcheet.brain_sft_v9_stats.v1",
+  "generated_at": "2027-01-02T05:58:44.778596+00:00",
+  "active_scope": "Hindi + Hinglish + Indian English ONLY (Maithili dropped)",
+  "total_rows": 1821,
+  "dropped_maithili_rows": 274,
+  "ocr_docgraph_added": 100,
+  "calling_dynamic_added": 44,
+  "risk_leaks": 0,
+  "langs": {
+    "en": 714,
+    "hi": 267,
+    "hi-en": 840
+  },
+  "buckets": {
+    "safety_refusals": 77,
+    "ask_chat": 200,
+    "noisy_stt": 500,
+    "clean_human": 200,
+    "ocr_docgraph": 120,
+    "negation_disambiguation": 320,
+    "screen_actions": 105,
+    "device_live_cmds": 109,
+    "hostile": 100,
+    "calling_dynamic": 55,
+    "lang_autoswitch": 35
+  }
+}

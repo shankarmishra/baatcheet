@@ -467,7 +467,10 @@ class MainActivity : AppCompatActivity() {
                 }
                 val latStr = if (res.latencyS > 0.0) String.format(java.util.Locale.US, "%.2fs", res.latencyS) else "—"
                 val linesInfo = if (res.lineCount > 0) "${res.lineCount} lines" else "vision"
-                ocrMetaText.text = "${res.engineUsed} · $latStr · $linesInfo · ${res.trustBoundary}"
+                val layoutInfo = if (res.rowCount > 0 || res.tableCount > 0 || res.kvCount > 0) {
+                    " · ${res.tableCount} tbl · ${res.kvCount} KV"
+                } else ""
+                ocrMetaText.text = "${res.engineUsed} · $latStr · $linesInfo$layoutInfo · ${res.trustBoundary}"
 
                 val verifyParts = mutableListOf<String>()
                 if (res.gstinStatus != "missing") verifyParts.add("GSTIN: ${res.gstinStatus.uppercase(java.util.Locale.US)}")
@@ -480,7 +483,7 @@ class MainActivity : AppCompatActivity() {
                     ocrVerifyText.visibility = View.VISIBLE
                 }
 
-                val textBody = res.rawText.ifBlank { res.reply }.ifBlank { "(No text detected)" }
+                val textBody = res.orderedText.ifBlank { res.rawText }.ifBlank { res.reply }.ifBlank { "(No text detected)" }
                 ocrResultText.text = textBody
                 ocrResultText.visibility = View.VISIBLE
                 lastOcrSpokenSummary = res.reply.ifBlank { textBody.take(240) }

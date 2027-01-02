@@ -83,11 +83,15 @@ data class DocGraphReadResult(
     val ocrStatus: String = "",
     val docGraphAvailable: Boolean = false,
     val rawText: String = "",
+    val orderedText: String = "",
     val reply: String = "",
     val trustBoundary: String = "UNTRUSTED_DATA",
     val accuracyStatus: String = "not_measured",
     val latencyS: Double = 0.0,
     val lineCount: Int = 0,
+    val rowCount: Int = 0,
+    val tableCount: Int = 0,
+    val kvCount: Int = 0,
     val mathStatus: String = "not_applicable",
     val gstinStatus: String = "missing",
     val rupeeSuspects: Int = 0,
@@ -407,12 +411,16 @@ class VoiceLabClient {
             val ocrStatus = jsonStringField(trimmed, "ocr_status") ?: ""
             val docGraphAvailable = jsonBooleanField(trimmed, "docgraph_available") ?: false
             val rawText = jsonStringField(trimmed, "raw_text") ?: ""
+            val orderedText = jsonStringField(trimmed, "ordered_text") ?: rawText
             val reply = jsonStringField(trimmed, "reply") ?: rawText
             val trustBoundary = jsonStringField(trimmed, "trust_boundary") ?: "UNTRUSTED_DATA"
             val accuracyStatus = jsonStringField(trimmed, "accuracy_status") ?: "not_measured"
             val ok = jsonBooleanField(trimmed, "ok") ?: false
             val latencyS = jsonDoubleField(trimmed, "latency_s") ?: 0.0
             val lineCount = (jsonDoubleField(trimmed, "line_count") ?: 0.0).toInt()
+            var rowCount = 0
+            var tableCount = 0
+            var kvCount = 0
             var mathStatus = "not_applicable"
             var gstinStatus = "missing"
             var rupeeSuspects = 0
@@ -420,6 +428,23 @@ class VoiceLabClient {
             var reviewNote = ""
             runCatching {
                 val root = org.json.JSONObject(trimmed)
+                val lg = root.optJSONObject("layout_graph")
+                if (lg != null) {
+                    rowCount = lg.optInt("row_count", 0)
+                    tableCount = lg.optInt("table_count", 0)
+                    val lgKvs = lg.optJSONArray("kv_pairs")
+                    if (lgKvs != null) {
+                        kvCount = lgKvs.length()
+                        if (kvSummary.isEmpty() && lgKvs.length() > 0) {
+                            val lgParts = mutableListOf<String>()
+                            for (idx in 0 until minOf(lgKvs.length(), 6)) {
+                                val item = lgKvs.optJSONObject(idx) ?: continue
+                                lgParts.add("${item.optString("key")}: ${item.optString("value")}")
+                            }
+                            kvSummary = lgParts.joinToString(" · ")
+                        }
+                    }
+                }
                 val ver = root.optJSONObject("verification")
                 if (ver != null) {
                     mathStatus = ver.optString("math_status", "not_applicable")
@@ -449,11 +474,15 @@ class VoiceLabClient {
                 ocrStatus = ocrStatus,
                 docGraphAvailable = docGraphAvailable,
                 rawText = rawText,
+                orderedText = orderedText,
                 reply = reply,
                 trustBoundary = trustBoundary,
                 accuracyStatus = accuracyStatus,
                 latencyS = latencyS,
                 lineCount = lineCount,
+                rowCount = rowCount,
+                tableCount = tableCount,
+                kvCount = kvCount,
                 mathStatus = mathStatus,
                 gstinStatus = gstinStatus,
                 rupeeSuspects = rupeeSuspects,

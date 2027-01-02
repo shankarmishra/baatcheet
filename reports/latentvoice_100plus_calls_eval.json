@@ -1,0 +1,92 @@
+{
+  "schema": "baatcheet.latentvoice_100plus_eval.v1",
+  "generated_at": "2027-01-02T09:15:01.147351+00:00",
+  "license": "CC-BY-4.0",
+  "synthetic_disclosure": "Synthetic duplex Hindi conversations (LLM script + TTS + matched phone degradation)",
+  "conversations_extracted": 130,
+  "total_conversation_min": 421.3,
+  "total_turns_extracted": 1992,
+  "turns_evaluated": 1200,
+  "eval_audio_hours": 2.06,
+  "wall_time_s": 162.71,
+  "realtime_x": 45.7,
+  "overall_word_acc_pct": 87.57,
+  "overall_char_acc_pct": 89.05,
+  "pure_hi_word_acc_pct": 89.86,
+  "code_mixed_hien_word_acc_pct": 86.36,
+  "empty_drops": 14,
+  "by_condition": {
+    "background_tv_or_family": {
+      "count": 139,
+      "word_acc_pct": 88.81,
+      "char_acc_pct": 89.42,
+      "empty_drops": 2
+    },
+    "clean_close_mic": {
+      "count": 185,
+      "word_acc_pct": 87.31,
+      "char_acc_pct": 89.57,
+      "empty_drops": 3
+    },
+    "fan_or_ac_hum": {
+      "count": 78,
+      "word_acc_pct": 86.5,
+      "char_acc_pct": 87.88,
+      "empty_drops": 2
+    },
+    "home_room_reverb": {
+      "count": 214,
+      "word_acc_pct": 86.84,
+      "char_acc_pct": 88.52,
+      "empty_drops": 3
+    },
+    "low_quality_speakerphone": {
+      "count": 32,
+      "word_acc_pct": 87.57,
+      "char_acc_pct": 87.44,
+      "empty_drops": 1
+    },
+    "market_crowd": {
+      "count": 48,
+      "word_acc_pct": 83.02,
+      "char_acc_pct": 86.1,
+      "empty_drops": 1
+    },
+    "phone_narrowband_8k": {
+      "count": 31,
+      "word_acc_pct": 90.2,
+      "char_acc_pct": 91.42,
+      "empty_drops": 0
+    },
+    "phone_wideband_16k": {
+      "count": 290,
+      "word_acc_pct": 89.77,
+      "char_acc_pct": 91.12,
+      "empty_drops": 1
+    },
+    "street_traffic": {
+      "count": 103,
+      "word_acc_pct": 86.08,
+      "char_acc_pct": 86.71,
+      "empty_drops": 1
+    },
+    "vehicle_interior": {
+      "count": 80,
+      "word_acc_pct": 84.72,
+      "char_acc_pct": 86.79,
+      "empty_drops": 0
+    }
+  },
+  "conversations_by_condition": {
+    "phone_wideband_16k": 25,
+    "background_tv_or_family": 12,
+    "clean_close_mic": 27,
+    "fan_or_ac_hum": 8,
+    "home_room_reverb": 22,
+    "street_traffic": 13,
+    "phone_narrowband_8k": 10,
+    "low_quality_speakerphone": 2,
+    "vehicle_interior": 7,
+    "market_crowd": 4
+  }
+}

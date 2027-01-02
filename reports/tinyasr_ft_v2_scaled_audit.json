@@ -1,0 +1,13 @@
+{
+  "schema": "baatcheet.tinyasr_ft_v2_scaled_audit.v1",
+  "generated_at": "2027-01-02T09:15:32.974341+00:00",
+  "total_train_rows": 6674,
+  "real_human_rows": 5282,
+  "real_human_hours": 11.96,
+  "latentvoice_synth_phone_rows": 1392,
+  "latentvoice_synth_phone_hours": 2.41,
+  "valid_rows": 188,
+  "unique_wavs_in_zip": 4725,
+  "zip_mb": 1180.62,
+  "locked_shas_excluded": 420
+}

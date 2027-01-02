@@ -1,0 +1,67 @@
+{
+  "schema": "baatcheet.empty_189_rescue_ab.v1",
+  "generated_at": "2027-01-02T08:42:07.030156+00:00",
+  "total_clips": 3145,
+  "total_empty": 189,
+  "overall_3145_before_word_pct": 77.69,
+  "fix1_pad_norm_tinyasr": {
+    "rescued": 62,
+    "rescue_pct": 32.8,
+    "avg_word_on_empties_pct": 20.29,
+    "overall_3145_after_word_pct": 78.91
+  },
+  "fix2_indicconformer_fallback": {
+    "rescued": 188,
+    "rescue_pct": 99.5,
+    "avg_word_on_empties_pct": 28.5,
+    "overall_3145_after_word_pct": 79.4
+  },
+  "combined_pad_then_indic": {
+    "overall_3145_after_word_pct": 79.96,
+    "gain_pts": 2.28
+  },
+  "by_source": {
+    "fleurs_hi_in": {
+      "n": 17,
+      "pad_rescued": 6,
+      "ic_rescued": 17,
+      "pad_avg_word_pct": 28.26,
+      "ic_avg_word_pct": 70.51
+    },
+    "noisy_hinglish_hi_conv_clean": {
+      "n": 5,
+      "pad_rescued": 2,
+      "ic_rescued": 5,
+      "pad_avg_word_pct": 13.33,
+      "ic_avg_word_pct": 30.0
+    },
+    "noisy_hinglish_hi_conv_noisy": {
+      "n": 20,
+      "pad_rescued": 5,
+      "ic_rescued": 19,
+      "pad_avg_word_pct": 9.95,
+      "ic_avg_word_pct": 36.02
+    },
+    "noisy_hinglish_hinglish_clean": {
+      "n": 57,
+      "pad_rescued": 20,
+      "ic_rescued": 57,
+      "pad_avg_word_pct": 18.87,
+      "ic_avg_word_pct": 22.36
+    },
+    "noisy_hinglish_hinglish_noisy": {
+      "n": 86,
+      "pad_rescued": 26,
+      "ic_rescued": 86,
+      "pad_avg_word_pct": 20.61,
+      "ic_avg_word_pct": 21.08
+    },
+    "noisy_hinglish_read_hi": {
+      "n": 4,
+      "pad_rescued": 3,
+      "ic_rescued": 4,
+      "pad_avg_word_pct": 59.87,
+      "ic_avg_word_pct": 57.54
+    }
+  }
+}

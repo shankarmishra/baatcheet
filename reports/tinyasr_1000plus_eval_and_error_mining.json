@@ -1,0 +1,426 @@
+{
+  "schema": "baatcheet.tinyasr_1000plus_error_mining.v1",
+  "generated_at": "2027-01-02T08:36:42.741430+00:00",
+  "total_clips_evaluated": 3145,
+  "total_audio_hours": 7.71,
+  "wall_time_s": 513.84,
+  "realtime_x": 54.0,
+  "overall_avg_word_acc_pct": 77.69,
+  "balanced_train_rows": 5282,
+  "valid_rows": 188,
+  "hard_clips_under_65_pct": 560,
+  "by_source": {
+    "fleurs_hi_in": {
+      "count": 1252,
+      "hours": 3.93,
+      "avg_word_acc_pct": 87.11,
+      "avg_char_acc_pct": 91.5,
+      "empty_drops": 17
+    },
+    "noisy_hinglish_hi_conv_clean": {
+      "count": 357,
+      "hours": 0.57,
+      "avg_word_acc_pct": 79.41,
+      "avg_char_acc_pct": 86.7,
+      "empty_drops": 5
+    },
+    "noisy_hinglish_hi_conv_noisy": {
+      "count": 357,
+      "hours": 0.57,
+      "avg_word_acc_pct": 72.92,
+      "avg_char_acc_pct": 81.04,
+      "empty_drops": 20
+    },
+    "noisy_hinglish_hinglish_clean": {
+      "count": 485,
+      "hours": 1.04,
+      "avg_word_acc_pct": 69.39,
+      "avg_char_acc_pct": 74.82,
+      "empty_drops": 57
+    },
+    "noisy_hinglish_hinglish_noisy": {
+      "count": 487,
+      "hours": 1.04,
+      "avg_word_acc_pct": 61.37,
+      "avg_char_acc_pct": 66.76,
+      "empty_drops": 86
+    },
+    "noisy_hinglish_read_hi": {
+      "count": 200,
+      "hours": 0.54,
+      "avg_word_acc_pct": 86.2,
+      "avg_char_acc_pct": 90.95,
+      "empty_drops": 4
+    },
+    "spoken_digits_en_in": {
+      "count": 7,
+      "hours": 0.0,
+      "avg_word_acc_pct": 14.29,
+      "avg_char_acc_pct": 14.29,
+      "empty_drops": 0
+    }
+  },
+  "error_buckets": {
+    "code_mixed_hien": 1024,
+    "digits_time_currency": 329,
+    "hard_low_acc": 620,
+    "empty_output": 189,
+    "single_word_cmd": 73,
+    "noisy_acoustic": 1886
+  },
+  "hard_sample_20_consensus": [
+    {
+      "id": "fleurs_hi_in_train_13006845912596704877",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 6.78,
+      "ref": "आयरलैंड की सरकार स्थिति को सुधारने के लिए संसदीय कानून की अत्यावश्यकता पर जोर दे रही है।",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_train_13006845912596704877.wav",
+      "indic_hyp": "आयरलैंड की सरकार स्थिति को सुधारने के लिए संसदीय कानून की अत्यावश्यकता पर ज़ोर दे रही है",
+      "indic_wa": 100.0,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_train_14187581541505677930",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 6.48,
+      "ref": "उस विशेष जहर के लिए विशेष प्राथमिक चिकित्सा निर्देशों के लिए लेबल को देखेंं।",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_train_14187581541505677930.wav",
+      "indic_hyp": "उस विशेष जहर के लिए विशेष प्राथमिक चिकित्सा निर्देशकों के लिए नेबल को देखें",
+      "indic_wa": 78.57,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_train_9247690074375303520",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 12.3,
+      "ref": "लिंग के साथ पासपोर्ट जारी करने की सरकारों की इच्छा नहीं बताई गई या नाम और लिंग को मैच करने के लिए अपडेट किए गए डॉक्यूमेंट अलग-अलग हैं.",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_train_9247690074375303520.wav",
+      "indic_hyp": "लिंक के साथ पासपोर्ट जारी करने की सरकारों की इच्छा नहीं बताई गई या नाम और लिंक को मैच करने के लिए अपडेट किए गए डॉक्यूमेंट अलग अलग हैं",
+      "indic_wa": 93.1,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_train_312226858176680730",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 11.88,
+      "ref": "इफिसुस में आर्टेमिस के मंदिर को 21 जुलाई, 356 ई.पू. को एस्तोस्टस द्वारा आगजनी में नष्ट कर दिया गया था.",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output",
+        "digits_time_currency"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_train_312226858176680730.wav",
+      "indic_hyp": "इफ़िसुस में आटेमस के मंदिर को इक्कीस जुलाई ती सौ छप्पन ईवी पूर्व को एस्तोस्टस द्वारा आगज़नी में नष्ट कर दिया गया था",
+      "indic_wa": 66.67,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_test_1939",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 7.56,
+      "ref": "तथा, क्रांति के बाद व्यवसाय सभी पुरुष आवेदकों के लिए खुले थे जिसमें सबसे महत्त्वाकांक्षी और सफल होने वाले सफल हो सकते थे।",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_test_1939.wav",
+      "indic_hyp": "तथा प्राति के बाद व्यवसाय सभी पुलिस आवेदों पर लिए पलेिसम सबसे महत्वपूर्ण है",
+      "indic_wa": 30.43,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_train_14093863379325395714",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 11.4,
+      "ref": "अनुभवहीन फ़ोल्डर्स या सीमित मोटर स्किल्स वालों की मदद के लिए इसे 1970 के दशक में जॉन स्मिथ ने विकसित किया था.",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output",
+        "digits_time_currency"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_train_14093863379325395714.wav",
+      "indic_hyp": "अनुभवहीन फ़ोल्डर्स या सीमित मोटर स्किल्स मॉलों की मदद के लिए इसे एक ह़ सौ सत्त के दशक में जॉन स्मिथ ने विकसित किया था",
+      "indic_wa": 77.27,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_train_4751065880784862264",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 12.54,
+      "ref": "ग्रीस की एक और मशहूर हस्ती गणितज्ञ पाइथागोरस, जिन्हें समकोण त्रिकोण की भुजाओं पर बनी थ्योरम के लिए जाना जाता है.",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_train_4751065880784862264.wav",
+      "indic_hyp": "ग्रीस की एक और मशहूर हस्ती गणितज्ञ पाइथागोरस जिन्हें समकोण त्रिकोण की भुजाओं पर बनी थ्योरम के लिए जाना जाता है",
+      "indic_wa": 100.0,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_train_2967423780100396067",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 8.28,
+      "ref": "ग्रीस में मिनोअन सिटीज़ ऑफ़ क्रेटे एंड सांटोरिनी के घरों में सिवेज सिस्टम्स के अवशेष पाए गए हैं.",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_train_2967423780100396067.wav",
+      "indic_hyp": "ग्रीस में मिनियन सिटीज़ ऑफ़ क्रेटे एंड सेंटोरनी के घरों में सिवेज सिस्टम का अवशेष पाए गए हैं",
+      "indic_wa": 77.78,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_test_1736",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 6.6,
+      "ref": "रोलैंडो मेंडोज़ा ने अपनी M16 राइफल से पर्यटकों के ऊपर फायर किया।",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output",
+        "digits_time_currency"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_test_1736.wav",
+      "indic_hyp": "वो लोग मे किया",
+      "indic_wa": 8.33,
+      "label_suspect": true
+    },
+    {
+      "id": "fleurs_hi_in_test_1866",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 7.32,
+      "ref": "सबसे पहले, अधिकांश सवार हील और एक चिकनी, काफी पतले तले वाले राइडिंग बूट्स पहनते हैं।",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_test_1866.wav",
+      "indic_hyp": "सबसे पहले ही पनेने वाले राइडिंगते है",
+      "indic_wa": 18.75,
+      "label_suspect": true
+    },
+    {
+      "id": "fleurs_hi_in_test_1810",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 23.28,
+      "ref": "कैलिफोर्निया के गवर्नर अर्नोल्ड श्वार्ज़नेगर ने कानून में एक बिल पर हस्ताक्षर किए, जो नाबालिगों को हिंसक वीडियो गेम उन्हें बेचने या किराये पर देने से प्रतिबंध लगाता है।",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_test_1810.wav",
+      "indic_hyp": "कैलिफोर्निया के गवर्नर नल्ड स्वजनेगर ने कानून में एक बिल पर हताक्षर किए जो नाबालिगों के हिंसक वीडियो गेम उन्हें बेचने या किराए पर देने से प्रब ल है",
+      "indic_wa": 75.86,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_train_6471741939138374352",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 8.58,
+      "ref": "पिटमैन के अनुसार, पैक बर्फ की मात्रा और मोटाई पिछले 15 वर्षों में सीलर्स के लिए सबसे ख़राब है.",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output",
+        "digits_time_currency"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_train_6471741939138374352.wav",
+      "indic_hyp": "पिटमैन के अनुसार पैट बर्फ की मात्रा और मोटाई पिछले पंद्रह वर्षों में सीलर्स के लिए सबसे ख़राब है",
+      "indic_wa": 89.47,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_train_14887541390633445933",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 10.86,
+      "ref": "तुर्की का क्षेत्रफल 1,600 किलोमीटर (1,000 मीटर) लंबा और 800 किमी (500 मील) चौड़ा है, जिसकी आकृति आयताकार है.",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output",
+        "digits_time_currency"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_train_14887541390633445933.wav",
+      "indic_hyp": "तुर्की का क्षेत्रफ़ल एक ह़ सौ कि हज़ार मीटर लंबा और आठौ कि पाँच सौ मील चोड़ा है जिसकी आकृति आयताकार है",
+      "indic_wa": 52.38,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_train_16009813401156705109",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 12.0,
+      "ref": "ट्राईसेराटॉप्स प्रजाति के डायनासोर, पेड़ के तने खाने से पहले उनकी पत्तियों और टहनियों को अपनी शक्तिशाली चोंच से तोड़कर अलग कर सकते थे.",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_train_16009813401156705109.wav",
+      "indic_hyp": "ट्राइसेरा टॉप्स प्रजाति के डायनासोर पेन के तने खाने से पहले उनकी पत्तियों और टहनियों को अपने शक्तिशाली चोंच से तोड़कर अलग कर सकते थे",
+      "indic_wa": 83.33,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_test_1904",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 7.14,
+      "ref": "हालाँकि धीमे कम्युनिकेशन चैनल की वजह से पश्चिम का रहन-सहन 25-30 साल पीछे जा सकता है.",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output",
+        "digits_time_currency"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_test_1904.wav",
+      "indic_hyp": "नाकीधीमे कम्यूनिकेशन चैनल की वजह से पश्चिम का रहनसहन पच्चीस तीस साल पीछे जा सकता है",
+      "indic_wa": 61.11,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_train_14288277411793609178",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 9.6,
+      "ref": "हालांकि, पहली वास्तविक दूरबीन 16वीं शताब्दी के अंत में यूरोप में बनाई गई थी।",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output",
+        "digits_time_currency"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_train_14288277411793609178.wav",
+      "indic_hyp": "हालांकि पहली वास्तविक दूरबीन सोलवीं शताब्दी के अंत में यूरोप में मनाई गई थी",
+      "indic_wa": 85.71,
+      "label_suspect": false
+    },
+    {
+      "id": "fleurs_hi_in_test_1922",
+      "source": "fleurs_hi_in",
+      "lang": "hi",
+      "dur_s": 12.84,
+      "ref": "बेशक इस परंपरा के पीछे ईसाई धर्मशास्त्र के स्पष्टीकरण दिए जाते हैं, लेकिन एक प्री-क्रिश्चयन स्प्रिंग और फ़र्टिलिटी रस्म भी हो सकती है.",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output"
+      ],
+      "audio_rel": "data/audio/processed/fleurs_hi_in/fleurs_hi_in_test_1922.wav",
+      "indic_hyp": "बेशक इस परंपरा के पीछे ईसाई धर्मशास्त्र के स्पष्टीकरण दिए जाते हैं लेकिन एक प्रीक्रिश्चन स्प्रिंग और फर्टिलिटी रस्म भी हो सकती है",
+      "indic_wa": 91.67,
+      "label_suspect": false
+    },
+    {
+      "id": "nh_hinglish_clean_7_137494_fpL6MBSZsci9d",
+      "source": "noisy_hinglish_hinglish_clean",
+      "lang": "hi-en",
+      "dur_s": 3.55,
+      "ref": "थंडरबर्ड लॉगिन करें",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output",
+        "code_mixed_hien",
+        "noisy_acoustic"
+      ],
+      "audio_rel": "data/audio/ft_hindi_hinglish/hinglish_clean/137494_fpL6MBSZsci9dyAn_0146_wav_7.wav",
+      "indic_hyp": "",
+      "indic_wa": 0.0,
+      "label_suspect": true
+    },
+    {
+      "id": "nh_hinglish_clean_12_347099_K5BlLYB9ynemL",
+      "source": "noisy_hinglish_hinglish_clean",
+      "lang": "hi-en",
+      "dur_s": 8.55,
+      "ref": "फिलहाल इस option को हम नहीं चुनेंगे आप खुद इसे बाद में देख लीजिए",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output",
+        "code_mixed_hien",
+        "noisy_acoustic"
+      ],
+      "audio_rel": "data/audio/ft_hindi_hinglish/hinglish_clean/347099_K5BlLYB9ynemLTVa_0029_wav_12.wav",
+      "indic_hyp": "फिलहाल इस ऑप्शन को हम नहीं चुनेंगे आप खुद इसे बाद में देख लीजिए आगा",
+      "indic_wa": 85.71,
+      "label_suspect": false
+    },
+    {
+      "id": "nh_hinglish_clean_13_133511_swLUjPHatcTk0",
+      "source": "noisy_hinglish_hinglish_clean",
+      "lang": "hi-en",
+      "dur_s": 6.55,
+      "ref": "एक्सफिग लेटेक कमांड्स को समझ नहीं सकता   यह बात हमें ध्यान में रखनी है",
+      "tinyasr_hyp": "",
+      "wa": 0.0,
+      "ca": 0.0,
+      "buckets": [
+        "empty_output",
+        "code_mixed_hien",
+        "noisy_acoustic"
+      ],
+      "audio_rel": "data/audio/ft_hindi_hinglish/hinglish_clean/133511_swLUjPHatcTk0wf8_0057_wav_13.wav",
+      "indic_hyp": "बात हमें ध्यान में रखनी है पीडीएफ है",
+      "indic_wa": 28.57,
+      "label_suspect": false
+    }
+  ]
+}

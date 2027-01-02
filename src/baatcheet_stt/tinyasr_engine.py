@@ -62,7 +62,38 @@ class TinyAsrEngine:
             self._models[code] = model
             return model, code
 
-    def transcribe_bytes(self, audio_bytes: bytes, *, lang: str = "hi") -> dict[str, Any]:
+    def _pad_and_normalize_wav(self, audio_bytes: bytes, pad_s: float = 0.35) -> bytes | None:
+        """Peak-normalize quiet audio and add leading/trailing silence (rescued 62/189 empties!)."""
+        import io
+        import wave
+        import numpy as np
+
+        try:
+            with wave.open(io.BytesIO(audio_bytes), "rb") as wf:
+                if wf.getsampwidth() != 2 or wf.getnchannels() != 1:
+                    return None
+                sr = wf.getframerate()
+                raw = wf.readframes(wf.getnframes())
+            x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+            if len(x) == 0:
+                return None
+            pk = float(np.max(np.abs(x)))
+            if pk > 1e-4:
+                x = x * (0.90 / pk)
+            pad = np.zeros(int(sr * pad_s), dtype=np.float32)
+            xp = np.concatenate([pad, x, pad])
+            pcm = np.clip(xp * 32767.0, -32768, 32767).astype(np.int16)
+            buf = io.BytesIO()
+            with wave.open(buf, "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(sr)
+                wf.writeframes(pcm.tobytes())
+            return buf.getvalue()
+        except Exception:
+            return None
+
+    def transcribe_bytes(self, audio_bytes: bytes, *, lang: str = "hi", enable_pad_retry: bool = True) -> dict[str, Any]:
         if not audio_bytes:
             raise ValueError("Empty audio bytes")
         model, code = self._ensure_model(lang)
@@ -72,14 +103,25 @@ class TinyAsrEngine:
         try:
             t0 = time.perf_counter()
             res = model.transcribe(tmp_path, language=code)
-            infer_s = time.perf_counter() - t0
             text = str(getattr(res, "text", "") or "").strip()
+            pad_retried = False
+            if not text and enable_pad_retry:
+                padded = self._pad_and_normalize_wav(audio_bytes)
+                if padded is not None:
+                    tmp_path.write_bytes(padded)
+                    res2 = model.transcribe(tmp_path, language=code)
+                    t2 = str(getattr(res2, "text", "") or "").strip()
+                    if t2:
+                        text = t2
+                        pad_retried = True
+            infer_s = time.perf_counter() - t0
             return {
                 "text": text,
                 "infer_seconds": round(infer_s, 4),
                 "model": f"telegram-tinyasr-int4-{code}",
                 "lang": code,
                 "license": "Apache-2.0",
+                "pad_retry_rescued": pad_retried,
             }
         finally:
             tmp_path.unlink(missing_ok=True)

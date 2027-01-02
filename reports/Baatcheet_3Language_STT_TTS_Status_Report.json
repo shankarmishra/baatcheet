@@ -1,0 +1,53 @@
+{
+  "schema": "baatcheet.3language_stt_tts_status_report.v1",
+  "generated_at": "2027-01-02",
+  "language_policy": "Strict English only",
+  "languages": {
+    "hi": {
+      "primary_stt": "tinyasr_hi",
+      "fallback_stt": "indicconformer_hi",
+      "fleurs_200_nonempty_word_pct": 88.1,
+      "fleurs_200_overall_word_pct": 85.45,
+      "arena_3clip_word_pct": 82.6,
+      "full_call_hi_01_min": 10.39,
+      "full_call_tinyasr_s": 14.1,
+      "full_call_tinyasr_rt_x": 44.2,
+      "full_call_indic_s": 218.46,
+      "full_call_indic_rt_x": 2.85,
+      "primary_tts": "indic_hi_male",
+      "tts_license": "CC-BY-4.0",
+      "target_after_ft_word_pct": "92-95%"
+    },
+    "en": {
+      "primary_stt": "tinyasr_en",
+      "accuracy_ref_stt": "whisper_small",
+      "arena_3clip_word_pct": 100.0,
+      "fleurs_4clip_word_pct": 98.33,
+      "full_call_en_02_min": 11.11,
+      "full_call_tinyasr_en_s": 24.01,
+      "full_call_tinyasr_en_rt_x": 27.8,
+      "primary_tts": "indic_en_male",
+      "tts_intelligibility_pct": 92.5,
+      "tts_license": "CC-BY-4.0",
+      "status": "Production ready"
+    },
+    "hi_en": {
+      "primary_stt": "tinyasr_hi",
+      "fallback_stt": "indicconformer_hi",
+      "controlled_2clip_word_pct": 76.4,
+      "whisper_small_2clip_word_pct": 31.8,
+      "indicconformer_2clip_word_pct": 26.1,
+      "full_call_hinglish_02_min": 17.24,
+      "full_call_tinyasr_s": 22.47,
+      "full_call_tinyasr_rt_x": 46.0,
+      "full_call_words": 2217,
+      "full_call_en_tokens": 96,
+      "sample_2m_tinyasr_s": 3.56,
+      "sample_2m_indic_s": 51.19,
+      "sample_2m_whisper_s": 99.95,
+      "primary_tts": "indic_hi_male",
+      "target_after_ft_word_pct": "86-91%"
+    }
+  },
+  "next_priority": "Fine-tune Telegram TinyASR HI (hi-mr-ur float32 checkpoint -> QAT -> ~30 MB .tzf.gz) on Hindi + Code-Mixed HI-EN + single-word commands"
+}

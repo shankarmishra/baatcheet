@@ -14,6 +14,9 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 13:44 IST`:** **Saved Master 3-Language STT & TTS Status Report (`reports/Baatcheet_3Language_STT_TTS_Status_Report.md` + `.json`, Strict English)!**
+  - Covers **Hindi (`hi`)**, **English (`en`)**, and **Code-Mixed (`hi-en`)** with exact ground-truth accuracy %, real call speeds, TTS scores, and fine-tuning targets.
+  - Completed `2.00 min` `hinglish_02_call` 4-model comparison (`reports/hinglish_02_call_2m_compare.json`): **`tinyasr_hi` `3.56s` (`33.7× RT`, `10` EN, `30` punct, `10` digits)** vs `indicconformer_hi` `51.19s` (`0` EN/punct/digits) vs `whisper_small` `99.95s` (`0` EN/digits, garbled Hindi) vs `tinyasr_en` `2.18s` (`6w`).
 - **`2027-01-02 13:21 IST`:** **Unified English STT & TTS Benchmark Report Complete (`reports/Baatcheet_Full_STT_TTS_Benchmark_Report.md`) + English-Only Web UI!**
   - **English (`en_02_call.mp3`, `11.11 min` stereo L/R):**
     - **#1 `tinyasr_en` (`30.7 MB`, `Apache-2.0`):** Full `11.11 min` in **`24.01s` (`27.8× RT`)**, **`1,018w`**, **`100.0%` Latin**, **`246` punct**, **`62` digits**, Full TTS **`6.89 min`** (`indic_en_male`, `CC-BY-4.0`).

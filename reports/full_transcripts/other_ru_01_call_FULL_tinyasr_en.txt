@@ -1,0 +1,10 @@
+# Other #2 — Russian Call (Whisper test) (other_ru_01_call)
+# Category: other | Duration: 6.68 min (401.1s) | Stereo L/R: True (corr=0.001) | Model: tinyasr_en | Time: 4.88s (82.2x RT)
+# License: CC-BY-4.0 | Source: datahiveai/russian-conversations-sample
+
+=== Spk A (L) (0 words) ===
+
+
+
+=== Spk B (R) (27 words) ===
+The book are not in a massive worlda. Yes, no, it and gives you group of sewer. The weapons is margin used to. What murder mystery? Analysis.

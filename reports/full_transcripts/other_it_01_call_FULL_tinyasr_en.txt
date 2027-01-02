@@ -1,0 +1,10 @@
+# Other #1 — Italian Call (TinyASR EN pack!) (other_it_01_call)
+# Category: other | Duration: 54.72 min (3283.3s) | Stereo L/R: True (corr=0.0) | Model: tinyasr_en | Time: 64.86s (50.6x RT)
+# License: CC-BY-4.0 | Source: datahiveai/italian-conversations-sample
+
+=== Spk A (L) (1 words) ===
+No.
+
+
+=== Spk B (R) (38 words) ===
+Okay, okay. Okay, well, but. Wi-Fi. Let's see. I ain't bad at all. Love that. Bravo, even. We need 32. See, see, I pushrop a cozy. Postimportant famili, the destro in the Ultra million in Italia don't Kurarsi.

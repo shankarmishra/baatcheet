@@ -1,0 +1,10 @@
+# English Call #1 (2-person stereo) (en_01_call)
+# Category: en | Duration: 6.48 min (389.0s) | Stereo L/R: True (corr=0.001) | Model: tinyasr_en | Time: 8.68s (44.8x RT)
+# License: CC-BY-4.0 | Source: datahiveai/english-conversations-sample
+
+=== Spk A (L) (124 words) ===
+Yes, sir. I can hear you, sir. Yes, sir. Yes, I can hear you. But again, just try that team with your brother. I swear I was trying to even create an account with the wallet, even the app is not even change me something where wrong, something where wrong. No problem. Okay, still breaking back okay. I've not even seen a credit Aleid first. They have not told me that I've credited. Okay. Yes, sir. Thank you, man of God. The level Christ now. I don't need that. This is. Wow! I have OP. I also have opi fancy down. He knows me. He know me? You're telling your friend he will know me. It's where my brother. My brother, info is part.
+
+
+=== Spk B (R) (202 words) ===
+The app is not even working. Just keep trying the USSD code for him so that you can redraw it for him. You guys are still together. What also with your own, you have not been able to. Okay, don't worry, you will receive that I told that my friend, the one that received this evening. That's how they told that I was singing at all yesterday or the yesterday. Your own is 99% sure. This is my friend Jay. He sent me that same message as of your first today. So I told her to keep trying the code. Today said she accepted the offer. Because since then she did not try and dying the code again. So when she called me, I told her to just create a memo account, whether memo account she did, and then went and died that code again. There was no like random serious information now and just see boys know a guy I'll receive to check your open so since you've got in that message, you will get the credit addressing. Information is power. I've activated my Mumu account already. No time. That's a village now. Which of the family activity is going on?

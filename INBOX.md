@@ -14,6 +14,14 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 12:59 IST`:** **ALL `10/10` FULL-LENGTH Stereo Calls (`157.3 min` / `2.62 hrs`!) Transcribed with `TinyASR` in `194.66s` (`48.5× RT`!) — `6,408` Total Words!**
+  - Saved full untruncated `[Spk A (L)]` + `[Spk B (R)]` transcripts to `reports/full_transcripts/` + `reports/full_10_calls_tinyasr_summary.json` (with full `CC-BY-4.0` attribution headers!).
+  - Highlights:
+    - **`hinglish_02_call` (`17.24m`):** **`2,217w` in `22.47s` (`46.0× RT`)** (`+845w` vs old mono mix!), `EN=96`, `punct=275`, `digits=97`!
+    - **`hi_01_call` (`10.39m`):** **`1,123w` in `14.10s` (`44.2× RT`)**, `EN=10`, `punct=142`, `digits=11`!
+    - **`en_02_call` (`11.11m`):** **`1,018w` in `18.07s` (`36.9× RT`)**, `punct=246`, `digits=62`!
+    - **`hi_02_call` (`9.91m`):** `522w` (`12.75s`), **`hi_03_call` (`10.98m`):** `566w` (`14.11s`), **`hinglish_01_call` (`7.24m`):** `351w` (`8.54s`), **`en_01_call` (`6.48m`):** `326w` (`8.68s`).
+  - Honest edge-case catches: `other_ru_01_call` (`27w`, Russian unsupported by TinyASR packs), `other_it_01_call` (`39w`, `54.7m` forced `lang="en"` instead of `"it"` + very long single buffer), `en_03_call` (`219w`, `22.5m` long quiet/buffer).
 - **`2027-01-02 12:46 IST`:** **Clean STT-Only Long-Audio Arena + 3 Real Hindi Calls Full Quality Report & Spoken TTS Playback!**
   - **UI (`http://127.0.0.1:8787/arena`):** Simplified to **100% STT-only** (4-model roster bar, zero TTS clutter, drag/drop upload, **`10` real `CC-BY-4.0` stereo calls: `3 HI · 3 EN · 2 Hinglish · 2 Other: Italian & Russian`, `157.3 min`**). Auto dual-stereo L/R split + 28s chunked Whisper-Small + loop guard!
   - **3 Real Hindi Calls (`hi_01`, `hi_02`, `hi_03`, `reports/hindi_3calls_stt_tts_report.md`):**

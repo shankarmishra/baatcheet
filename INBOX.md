@@ -14,6 +14,15 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 14:36 IST`:** **BREAKTHROUGH: `PaddleOCR-VL-1.8-GGUF` (`0.9B`, `Apache-2.0`, `1.69 GB`) LIVE Offline on `:8118` — `171/171` (`100.0%`) `₹` Symbols & `98.78% / 93.28%` Devanagari!!**
+  - Installed `ggml.llamacpp b13880` (`winget`), downloaded official BF16 `PaddleOCR-VL-1.8-GGUF.gguf` (`892.4 MB`) + `mmproj` (`840.9 MB`) = **`1.69 GB`**.
+  - **Full `24`-Doc `locked_eval` Benchmark (`reports/ocr_paddleocr_vl_18_full24.json`, `10.62s/doc` CPU):**
+    - **Overall (24):** `PP-OCRv5` `87.31% / 67.29%` -> **`PaddleOCR-VL-1.8` `87.54% / 75.75%` (`+8.46 pts` Word!)**
+    - **`₹` Symbol Recall:** **`171 / 171` (`100.00%`!!)** — **ZERO `₹→7` errors!**
+    - **`devanagari_stress` (8):** `PP-OCRv5` `94.21% / 72.14%` -> **`PaddleOCR-VL-1.8` `98.78% / 93.28%` (`+21.14 pts` Word!! — `bc_lo_dev_0001` & `0005` hit PERFECT `100.0% / 100.0%`!!)**
+    - **`form_kv_table` (8):** Word `62.50%` -> **`70.09%` (`+7.59 pts`!)**, `₹ 40/40`.
+  - **3-Doc VLM vs OCR A/B (`ocr_vlm_vs_ppocrv5_ab.json`):** `gemma3:4b` Vision `80.17% / 67.89%` (`₹ 14/15`, transliterates names) vs `PaddleOCR-VL-1.8` **`87.00% / 75.11%`** (`₹ 15/15`, pure Devanagari!).
+  - Added reusable client `src/baatcheet_ocr/paddle_vl_engine.py` + blueprint `docs/INSANE_OPENSOURCE_VISION_OCR_ARCHITECTURE.md`.
 - **`2027-01-02 13:57 IST`:** **Autonomous STT Phase 1 Underway — `3,178` Legal Clips (`7.81 hrs`) Ready + Hybrid Fallback Gate JUMPED (`+1.96%` HI Word / `+2.56%` Char / `0` Drops / `100%` Commands)!**
   - **Dataset (`reports/ft_pool_1000plus_audit.json`):** `2,166 hi` + **`972 hi-en`** (`addyo07/noisy-hinglish-asr` Apache-2.0) + `7 en-IN` + `33 en` — strictly SHA-256 deduplicated against `420` locked hashes (`2` Arena dups removed!).
   - **6-Suite Eval Gate (`BEFORE tinyasr` -> `AFTER tinyasr_hybrid`):**

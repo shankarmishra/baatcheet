@@ -1,0 +1,56 @@
+{
+  "schema": "baatcheet.ocr_paddleocr_vl_18_vs_ppocrv5.v1",
+  "generated_at": "2027-01-02T09:01:21.539754+00:00",
+  "model": "PaddlePaddle/PaddleOCR-VL-1.8-GGUF (0.9B, BF16, Apache-2.0)",
+  "prompt": "OCR:",
+  "docs_tested": 3,
+  "summary": {
+    "ppocrv5_avg_char_pct": 86.62,
+    "ppocrv5_avg_word_pct": 59.48,
+    "vl18_avg_char_pct": 87.0,
+    "vl18_avg_word_pct": 75.11,
+    "vl18_avg_time_s": 16.82,
+    "char_delta_vl18_minus_pp": 0.38,
+    "word_delta_vl18_minus_pp": 15.63,
+    "rupee_total_vl18": 15,
+    "rupee_total_ref": 15
+  },
+  "per_doc": [
+    {
+      "doc_id": "bc_lo_kir_0000",
+      "category": "kirana_gst_receipt",
+      "ppocrv5_char_pct": 89.29,
+      "ppocrv5_word_pct": 53.57,
+      "vl18_char_pct": 87.5,
+      "vl18_word_pct": 67.65,
+      "vl18_time_s": 29.39,
+      "rupee_ref": 10,
+      "rupee_vl18": 10,
+      "hyp_preview": "त्रिवेणी किराना मार्ट\nTriveni Kirana Mart, प्रमाणराज\nGSTIN: 09ABCDE9124F1Z9\nBill No: KRN-93228\nDate: 24/08/2026\nवस्तु (Item)\nQty\n₹ Amt\nमूराफली दाना 500g\n1\n₹85.00\nलाल मिर्च 200g\n1\n₹76.00\nकाबू पैक 200g\n2\n₹420.00\nसूजी 500g\n2\n₹72.00\nसाबुन नहाने का 3x\n2\n₹210.00\nSubtotal\n₹863.00\nCGST 2.5%\n₹21.58\nSGST 2.5%\n₹21.58\nकुल राशि (To"
+    },
+    {
+      "doc_id": "bc_lo_for_0000",
+      "category": "form_kv_table",
+      "ppocrv5_char_pct": 76.9,
+      "ppocrv5_word_pct": 58.21,
+      "vl18_char_pct": 74.6,
+      "vl18_word_pct": 64.71,
+      "vl18_time_s": 13.59,
+      "rupee_ref": 5,
+      "rupee_vl18": 5,
+      "hyp_preview": "बैंक के वार्डसी अद्यतन प्रपत्र\nBank KYC Update Form\n\nआवेदक नाम\nभारती कुलकर्णी\nआवेदन संख्या\nAPP-2026-417415\n\nदिनांक\n03-11-2026\n\nपता\nमकान 88, धरती पथ, पटना\n\nमोबाइल\n+ 91 72604 74589\n\nशुल्क\n₹250.00\n\nविवरण एवं श्रेणी (Merged Header)\n\nसरखा\nराशि (₹)\n\nश्रेणी\nमद का नाम\nQty\nAmount\n\nपंजीकरण एवं सलापन\n1\n₹200.00\n\nमुख्य शुल्क\n\nदस्ता"
+    },
+    {
+      "doc_id": "bc_lo_dev_0000",
+      "category": "devanagari_stress",
+      "ppocrv5_char_pct": 93.68,
+      "ppocrv5_word_pct": 66.67,
+      "vl18_char_pct": 98.89,
+      "vl18_word_pct": 92.98,
+      "vl18_time_s": 7.49,
+      "rupee_ref": 0,
+      "rupee_vl18": 0,
+      "hyp_preview": "देवनागरी परीक्षण पत्रक | Devanagari Stress #0000\nपरीक्षण युग्मः वा↔वा | घ↔ध | म↔भ | द↔ध | ड↔ड़ | ढ↔ढ\nक्षेत्रीय शिक्षा, परीक्षा केंद्र, क्षमा याचना और सुरक्षा व्यवस्था।\nमध्यान्ह भोजन वितरणः चावल, दाल, सब्जी, घी और शुद्ध पेयजल।\nक्षेत्रीय शिक्षा, परीक्षा केंद्र, क्षमा याचना और सुरक्षा व्यवस्था।\nक्षेत्रीय शिक्षा, परीक्षा क"
+    }
+  ]
+}

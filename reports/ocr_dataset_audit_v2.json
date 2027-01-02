@@ -1,0 +1,96 @@
+{
+  "schema": "baatcheet.ocr_dataset_audit.v2",
+  "manifest_splits": {
+    "train": {
+      "unique_ids": 960,
+      "hashed_images": 960,
+      "categories": {
+        "kirana_gst_receipt": 384,
+        "form_kv_table": 336,
+        "devanagari_stress": 240
+      }
+    },
+    "val": {
+      "unique_ids": 120,
+      "hashed_images": 120,
+      "categories": {
+        "kirana_gst_receipt": 48,
+        "form_kv_table": 42,
+        "devanagari_stress": 30
+      }
+    },
+    "locked_eval": {
+      "unique_ids": 120,
+      "hashed_images": 120,
+      "categories": {
+        "kirana_gst_receipt": 48,
+        "form_kv_table": 42,
+        "devanagari_stress": 30
+      }
+    }
+  },
+  "manifest_leakage": {
+    "id_train_vs_val": 0,
+    "id_train_vs_locked": 0,
+    "id_val_vs_locked": 0,
+    "sha256_train_vs_val": 0,
+    "sha256_train_vs_locked": 0,
+    "sha256_val_vs_locked": 0
+  },
+  "ppocrv5_ft_train": {
+    "total_crops": 22540,
+    "unique_img_paths": 22540,
+    "unique_src_docs": 22540,
+    "bad_format_lines": 0,
+    "empty_labels": 0,
+    "missing_images": 0,
+    "rupee_crops": 5751,
+    "rupee_char_count": 5751,
+    "devanagari_only_crops": 7202,
+    "latin_only_crops": 4800,
+    "mixed_script_crops": 4501,
+    "digit_crops": 10558,
+    "duplicate_label_rows": 19125,
+    "unique_labels": 3415,
+    "conjunct_crops": {
+      "श्र": 1034,
+      "द्ध": 303,
+      "स्त": 1155,
+      "क्ष": 987,
+      "ज्ञ": 254,
+      "प्र": 1050,
+      "र्व": 71,
+      "त्र": 751,
+      "क्त": 84,
+      "क्र": 192
+    }
+  },
+  "ppocrv5_ft_val": {
+    "total_crops": 2812,
+    "unique_img_paths": 2812,
+    "unique_src_docs": 2812,
+    "bad_format_lines": 0,
+    "empty_labels": 0,
+    "missing_images": 0,
+    "rupee_crops": 756,
+    "rupee_char_count": 802,
+    "devanagari_only_crops": 900,
+    "latin_only_crops": 600,
+    "mixed_script_crops": 560,
+    "digit_crops": 1356,
+    "duplicate_label_rows": 2219,
+    "unique_labels": 593,
+    "conjunct_crops": {
+      "क्ष": 151,
+      "प्र": 123,
+      "स्त": 132,
+      "श्र": 117,
+      "ज्ञ": 58,
+      "त्र": 110,
+      "द्ध": 16,
+      "क्त": 16,
+      "क्र": 16
+    }
+  },
+  "crop_src_doc_leak_train_vs_val": 0
+}

@@ -1,0 +1,404 @@
+{
+  "schema": "baatcheet.document_graph.v2",
+  "mode_requested": "deep",
+  "source_image": "bc_lo_dev_0000.jpg",
+  "page_size": {
+    "width": 880,
+    "height": 390
+  },
+  "verbatim_ocr": {
+    "fast_ppocrv5": "देवनागरी परीक्षण पत्रक | Devanagari Stress #0000\nपरीक्षण युगम: वा-वा| घ-ध | म-भ | द-ध | ड-ड| ढ-ढ़\nक्े्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुक्षा व्यवस्था।\nमध्यान्ह भोजन वितरण: चावल, दाल, सब्जी, घी और शुदध पेयजला।\nकेत्ीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।\nक्ेत्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।",
+    "deep_paddleocr_vl_18": "देवनागरी परीक्षण पत्रक | Devanagari Stress #0000\nपरीक्षण युग्मः वा↔वा | घ↔ध | म↔भ | द↔ध | ड↔ड़ | ढ↔ढ\nक्षेत्रीय शिक्षा, परीक्षा केंद्र, क्षमा याचना और सुरक्षा व्यवस्था।\nमध्यान्ह भोजन वितरणः चावल, दाल, सब्जी, घी और शुद्ध पेयजल।\nक्षेत्रीय शिक्षा, परीक्षा केंद्र, क्षमा याचना और सुरक्षा व्यवस्था।\nक्षेत्रीय शिक्षा, परीक्षा केंद्र, क्षमा याचना और सुरक्षा व्यवस्था।",
+    "ordered_fast_text": "देवनागरी परीक्षण पत्रक | Devanagari Stress #0000\nपरीक्षण युगम: वा-वा| घ-ध | म-भ | द-ध | ड-ड| ढ-ढ़\nक्े्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुक्षा व्यवस्था।\nमध्यान्ह भोजन वितरण: चावल, दाल, सब्जी, घी और शुदध पेयजला।\nकेत्ीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।\nक्ेत्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।",
+    "ordered_fused_text": "देवनागरी परीक्षण पत्रक | Devanagari Stress #0000\nपरीक्षण युगम: वा-वा| घ-ध | म-भ | द-ध | ड-ड| ढ-ढ़\nक्े्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुक्षा व्यवस्था।\nमध्यान्ह भोजन वितरण: चावल, दाल, सब्जी, घी और शुदध पेयजला।\nकेत्ीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।\nक्ेत्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।"
+  },
+  "fused_output": {
+    "schema": "baatcheet.ocr_fusion.v1",
+    "fast_model": "ppocrv5_hybrid_onnx",
+    "deep_model": "paddleocr_vl_18_gguf",
+    "total_lines": 6,
+    "agreed_lines": 4,
+    "upgraded_from_deep": 0,
+    "needs_review_lines": 1,
+    "transliteration_blocked": 0,
+    "consensus_pct": 66.7,
+    "fused_text": "देवनागरी परीक्षण पत्रक | Devanagari Stress #0000\nपरीक्षण युगम: वा-वा| घ-ध | म-भ | द-ध | ड-ड| ढ-ढ़\nक्े्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुक्षा व्यवस्था।\nमध्यान्ह भोजन वितरण: चावल, दाल, सब्जी, घी और शुदध पेयजला।\nकेत्ीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।\nक्ेत्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।",
+    "lines": [
+      {
+        "line_id": "L1_1",
+        "bbox": [
+          28.0,
+          16.0,
+          521.0,
+          56.0
+        ],
+        "selected_text": "देवनागरी परीक्षण पत्रक | Devanagari Stress #0000",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9892,
+        "agreement_score": 0.4792,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "देवनागरी परीक्षण पत्रक | Devanagari Stress #0000",
+            "confidence": 0.9892
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "Devanagari Stress #0000",
+            "similarity": 0.4792
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_2",
+        "bbox": [
+          30.0,
+          66.0,
+          543.0,
+          106.0
+        ],
+        "selected_text": "परीक्षण युगम: वा-वा| घ-ध | म-भ | द-ध | ड-ड| ढ-ढ़",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.8925,
+        "agreement_score": 0.3333,
+        "verification_status": "fast_only",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "परीक्षण युगम: वा-वा| घ-ध | म-भ | द-ध | ड-ड| ढ-ढ़",
+            "confidence": 0.8925
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_3",
+        "bbox": [
+          30.0,
+          121.0,
+          527.0,
+          161.0
+        ],
+        "selected_text": "क्े्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुक्षा व्यवस्था।",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9365,
+        "agreement_score": 0.9394,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "क्े्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुक्षा व्यवस्था।",
+            "confidence": 0.9365
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "क्षेत्रीय शिक्षा, परीक्षा केंद्र, क्षमा याचना और सुरक्षा व्यवस्था।",
+            "similarity": 0.9394
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_4",
+        "bbox": [
+          30.0,
+          179.0,
+          534.0,
+          212.0
+        ],
+        "selected_text": "मध्यान्ह भोजन वितरण: चावल, दाल, सब्जी, घी और शुदध पेयजला।",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9472,
+        "agreement_score": 0.9474,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "मध्यान्ह भोजन वितरण: चावल, दाल, सब्जी, घी और शुदध पेयजला।",
+            "confidence": 0.9472
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "मध्यान्ह भोजन वितरणः चावल, दाल, सब्जी, घी और शुद्ध पेयजल।",
+            "similarity": 0.9474
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_5",
+        "bbox": [
+          30.0,
+          232.0,
+          511.0,
+          269.0
+        ],
+        "selected_text": "केत्ीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9177,
+        "agreement_score": 0.9394,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "केत्ीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।",
+            "confidence": 0.9177
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "क्षेत्रीय शिक्षा, परीक्षा केंद्र, क्षमा याचना और सुरक्षा व्यवस्था।",
+            "similarity": 0.9394
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_6",
+        "bbox": [
+          34.0,
+          287.0,
+          507.0,
+          321.0
+        ],
+        "selected_text": "क्ेत्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9212,
+        "agreement_score": 0.9697,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "क्ेत्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।",
+            "confidence": 0.9212
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "क्षेत्रीय शिक्षा, परीक्षा केंद्र, क्षमा याचना और सुरक्षा व्यवस्था।",
+            "similarity": 0.9697
+          }
+        ],
+        "manual_corrected": false
+      }
+    ],
+    "deep_only_unmatched_lines": [
+      "देवनागरी परीक्षण पत्रक",
+      "परीक्षण युग्मः वा↔वा",
+      "घ↔ध",
+      "म↔भ",
+      "द↔ध",
+      "ड↔ड़",
+      "ढ↔ढ"
+    ]
+  },
+  "lines": [
+    {
+      "line_id": "L1_1",
+      "bbox": [
+        28.0,
+        16.0,
+        521.0,
+        56.0
+      ],
+      "selected_text": "देवनागरी परीक्षण पत्रक | Devanagari Stress #0000",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9892,
+      "agreement_score": 0.4792,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "देवनागरी परीक्षण पत्रक | Devanagari Stress #0000",
+          "confidence": 0.9892
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "Devanagari Stress #0000",
+          "similarity": 0.4792
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_2",
+      "bbox": [
+        30.0,
+        66.0,
+        543.0,
+        106.0
+      ],
+      "selected_text": "परीक्षण युगम: वा-वा| घ-ध | म-भ | द-ध | ड-ड| ढ-ढ़",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.8925,
+      "agreement_score": 0.3333,
+      "verification_status": "fast_only",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "परीक्षण युगम: वा-वा| घ-ध | म-भ | द-ध | ड-ड| ढ-ढ़",
+          "confidence": 0.8925
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_3",
+      "bbox": [
+        30.0,
+        121.0,
+        527.0,
+        161.0
+      ],
+      "selected_text": "क्े्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुक्षा व्यवस्था।",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9365,
+      "agreement_score": 0.9394,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "क्े्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुक्षा व्यवस्था।",
+          "confidence": 0.9365
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "क्षेत्रीय शिक्षा, परीक्षा केंद्र, क्षमा याचना और सुरक्षा व्यवस्था।",
+          "similarity": 0.9394
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_4",
+      "bbox": [
+        30.0,
+        179.0,
+        534.0,
+        212.0
+      ],
+      "selected_text": "मध्यान्ह भोजन वितरण: चावल, दाल, सब्जी, घी और शुदध पेयजला।",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9472,
+      "agreement_score": 0.9474,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "मध्यान्ह भोजन वितरण: चावल, दाल, सब्जी, घी और शुदध पेयजला।",
+          "confidence": 0.9472
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "मध्यान्ह भोजन वितरणः चावल, दाल, सब्जी, घी और शुद्ध पेयजल।",
+          "similarity": 0.9474
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_5",
+      "bbox": [
+        30.0,
+        232.0,
+        511.0,
+        269.0
+      ],
+      "selected_text": "केत्ीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9177,
+      "agreement_score": 0.9394,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "केत्ीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।",
+          "confidence": 0.9177
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "क्षेत्रीय शिक्षा, परीक्षा केंद्र, क्षमा याचना और सुरक्षा व्यवस्था।",
+          "similarity": 0.9394
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_6",
+      "bbox": [
+        34.0,
+        287.0,
+        507.0,
+        321.0
+      ],
+      "selected_text": "क्ेत्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9212,
+      "agreement_score": 0.9697,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "क्ेत्रीय शिक्षा, परीक्षा केंद्र क्षमा याचना और सुरक्षा व्यवस्था।",
+          "confidence": 0.9212
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "क्षेत्रीय शिक्षा, परीक्षा केंद्र, क्षमा याचना और सुरक्षा व्यवस्था।",
+          "similarity": 0.9697
+        }
+      ],
+      "manual_corrected": false
+    }
+  ],
+  "kv_pairs": [],
+  "tables_count": 0,
+  "avg_confidence": 0.9341,
+  "verifiers": {
+    "gstin": null,
+    "gstin_status": "missing",
+    "math_status": "not_applicable",
+    "math_detail": null,
+    "math_suggested": null,
+    "rupee_confusion_suspects": 0,
+    "extracted_kv": {},
+    "suggestions": []
+  },
+  "verifiers_fast": {
+    "gstin": null,
+    "gstin_status": "missing",
+    "math_status": "not_applicable",
+    "math_detail": null,
+    "math_suggested": null,
+    "rupee_confusion_suspects": 0,
+    "extracted_kv": {},
+    "suggestions": []
+  },
+  "deep_escalation": {
+    "invoked": true,
+    "reasons": [],
+    "available": true,
+    "latency_s": 9.48,
+    "rupee_count": 0,
+    "model": "PaddleOCR-VL-1.8-0.9B"
+  },
+  "total_latency_s": 10.886
+}

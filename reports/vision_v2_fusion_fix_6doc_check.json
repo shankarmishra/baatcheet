@@ -1,0 +1,80 @@
+[
+  {
+    "doc_id": "bc_lo_kir_0001",
+    "rupee_ref": 10,
+    "rupee_v6": 9,
+    "rupee_vl": 10,
+    "rupee_fused": 10,
+    "v6_lw": 87.27,
+    "vl_lw": 89.09,
+    "fused_lw": 90.91,
+    "fused_lc": 95.81,
+    "math_fused": "pass",
+    "gstin_fused": "pass"
+  },
+  {
+    "doc_id": "bc_lo_kir_0002",
+    "rupee_ref": 11,
+    "rupee_v6": 8,
+    "rupee_vl": 11,
+    "rupee_fused": 11,
+    "v6_lw": 79.31,
+    "vl_lw": 89.66,
+    "fused_lw": 87.93,
+    "fused_lc": 95.44,
+    "math_fused": "pass",
+    "gstin_fused": "pass"
+  },
+  {
+    "doc_id": "bc_lo_kir_0004",
+    "rupee_ref": 9,
+    "rupee_v6": 4,
+    "rupee_vl": 9,
+    "rupee_fused": 9,
+    "v6_lw": 75.0,
+    "vl_lw": 90.38,
+    "fused_lw": 86.54,
+    "fused_lc": 94.81,
+    "math_fused": "review",
+    "gstin_fused": "pass"
+  },
+  {
+    "doc_id": "bc_lo_kir_0005",
+    "rupee_ref": 10,
+    "rupee_v6": 2,
+    "rupee_vl": 10,
+    "rupee_fused": 2,
+    "v6_lw": 61.11,
+    "vl_lw": 83.33,
+    "fused_lw": 61.11,
+    "fused_lc": 89.94,
+    "math_fused": "pass",
+    "gstin_fused": "pass"
+  },
+  {
+    "doc_id": "bc_lo_dev_0000",
+    "rupee_ref": 0,
+    "rupee_v6": 0,
+    "rupee_vl": 0,
+    "rupee_fused": 0,
+    "v6_lw": 68.63,
+    "vl_lw": 92.16,
+    "fused_lw": 68.63,
+    "fused_lc": 94.4,
+    "math_fused": "not_applicable",
+    "gstin_fused": "missing"
+  },
+  {
+    "doc_id": "bc_lo_dev_0003",
+    "rupee_ref": 6,
+    "rupee_v6": 1,
+    "rupee_vl": 6,
+    "rupee_fused": 1,
+    "v6_lw": 81.08,
+    "vl_lw": 90.54,
+    "fused_lw": 81.08,
+    "fused_lc": 95.74,
+    "math_fused": "not_applicable",
+    "gstin_fused": "missing"
+  }
+]

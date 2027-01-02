@@ -1925,6 +1925,11 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                 else:
                     self._send_json({"error": "Matrix report not generated yet"}, 404)
                 return
+            if path == "/api/vision/registry":
+                from baatcheet_ocr.model_registry import export_registry_summary
+
+                self._send_json(export_registry_summary())
+                return
             if path == "/api/health/full":
                 cur_p = REPO_ROOT / "data" / "manifests" / "curated_manifest.jsonl"
                 verified_cnt = 0
@@ -2291,6 +2296,30 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                 mode = str(payload.get("mode") or "auto").strip()
                 status, res_obj = ocr_read_docgraph(image_b64, question=question, lang=lang, mode=mode)
                 self._send_json(res_obj, status=status)
+                return
+
+            if parsed.path == "/api/vision/v2":
+                from baatcheet_ocr.vision_engine import run_vision_pipeline
+                import tempfile as _tf
+
+                image_b64 = str(payload.get("image_b64") or payload.get("image_base64") or "").strip()
+                if not image_b64:
+                    self._send_json({"error": "Missing image_b64"}, 400)
+                    return
+                mode = str(payload.get("mode") or "auto").strip().lower()
+                question = str(payload.get("question") or "").strip()
+                try:
+                    raw = base64.b64decode(image_b64.split(",")[-1])
+                    with _tf.NamedTemporaryFile(suffix=".png", delete=False) as tf:
+                        tf.write(raw)
+                        tmp_p = Path(tf.name)
+                    try:
+                        out = run_vision_pipeline(tmp_p, mode=mode, question=question)
+                    finally:
+                        tmp_p.unlink(missing_ok=True)
+                    self._send_json(out)
+                except Exception as exc:
+                    self._send_json({"error": f"Vision Engine v2 failed: {exc}"}, 500)
                 return
 
             if parsed.path == "/api/tts/normalize":

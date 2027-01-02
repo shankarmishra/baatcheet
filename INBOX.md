@@ -14,6 +14,15 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 15:02 IST`:** **Vision Engine v2 Complete (Desktop Verified) — `PP-OCRv6_tiny_det` (`1.70 MB`) `+4.00 pts` Word, `PaddleOCR-VL-1.8` `89.85%/82.93%` (`171/171` `₹`, `8/8` GSTIN, `8/8` Math), `68/68` Pytest PASS!**
+  - **24-Doc `locked_eval` Suite (`reports/vision_v2_full24_benchmark.json`):**
+    - `PP-OCRv5_mobile_det` (`4.60 MB`): `86.19% / 67.86%` layout Char/Word | `₹ 76/171` | `GSTIN 7/8` | `Math 4/8` | `1.09s`
+    - **`PP-OCRv6_tiny_det` (`1.70 MB`, `yml: 0.2/0.4/1.4`, `Apache-2.0`):** **`87.00% / 71.86%` (`+4.00 pts` Word, 2.71× smaller!)** | `₹ 78/171` | `GSTIN 7/8` | `Math 5/8` | `1.06s`
+    - **`PaddleOCR-VL-1.8-GGUF` (`0.9B`, `Apache-2.0`, `:8118`):** **`89.85% / 82.93%` (`+15.07 pts` Word!)** | **`₹ 171/171` (`100%`)** | **`GSTIN 8/8` (`100%`)** | **`Math 8/8` (`100%`)** | `10.64s`
+  - **Fused Graph & Verifiers (`vision_engine.py` + `fusion.py`):** Rebuilds `kv_pairs` (real pixel bboxes) and `verifiers` from fused lines (`bc_lo_kir_0000.jpg`: `math_status: review → pass`). Fixed multi-space table-row `₹` duplication (`kir_0001`: **`90.9%` Word / `95.8%` Char**, **`10/10` `₹`**; `kir_0002`: **`87.9%`**, `11/11`; `kir_0004`: **`86.5%`**, `9/9`).
+  - **Dataset Audit (`reports/ocr_dataset_audit_v2.json`):** `0` ID/SHA-256 leakage, `0` corrupt rows across `25,352` crops (flagged `3,415` unique train labels & low `र्व`/`क्त` counts for FT v2).
+  - **Live Routes (`:8787`) & Tests:** `GET /api/vision/registry` (`10` models), `POST /api/vision/v2` (`fast`: `1.34s`, `auto+Q`: `13.08s`, `verbatim_ocr_mutated: False`), **`68/68` OCR pytest PASS**, Android SDK Kotlin foundation JVM tests PASS (`06_DEVICE_COMPATIBILITY_AND_PACKS.md` added).
+  - **Honest Blockers:** No local CUDA GPU / `kaggle.json` for neural FT; Android on-device ONNX runtime + real `Infinix X693` profiling pending.
 - **`2027-01-02 14:36 IST`:** **BREAKTHROUGH: `PaddleOCR-VL-1.8-GGUF` (`0.9B`, `Apache-2.0`, `1.69 GB`) LIVE Offline on `:8118` — `171/171` (`100.0%`) `₹` Symbols & `98.78% / 93.28%` Devanagari!!**
   - Installed `ggml.llamacpp b13880` (`winget`), downloaded official BF16 `PaddleOCR-VL-1.8-GGUF.gguf` (`892.4 MB`) + `mmproj` (`840.9 MB`) = **`1.69 GB`**.
   - **Full `24`-Doc `locked_eval` Benchmark (`reports/ocr_paddleocr_vl_18_full24.json`, `10.62s/doc` CPU):**

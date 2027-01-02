@@ -433,9 +433,18 @@ class PpOcrV5HybridOnnxEngine(OcrEngine):
     _DEVA_RE_STR = r"[\u0900-\u097f]"
     _EN_ALNUM_RE_STR = r"[A-Za-z0-9]"
 
-    def __init__(self, model_dir: str | Path | None = None, *, auto_docquad: bool = True) -> None:
+    def __init__(
+        self,
+        model_dir: str | Path | None = None,
+        *,
+        auto_docquad: bool = True,
+        det_model_path: str | Path | None = None,
+        det_params: dict[str, object] | None = None,
+    ) -> None:
         self._model_dir = Path(model_dir) if model_dir is not None else self.DEFAULT_MODEL_DIR
         self._auto_docquad = auto_docquad
+        self._det_model_path = Path(det_model_path) if det_model_path is not None else None
+        self._det_params = dict(det_params or {})
         self._deva_engine = None
         self._en_engine = None
 
@@ -492,18 +501,19 @@ class PpOcrV5HybridOnnxEngine(OcrEngine):
         from rapidocr import OCRVersion, RapidOCR
 
         det_p, deva_p, deva_dict = self._required_files()
-        self._deva_engine = RapidOCR(
-            params={
-                "Global.use_cls": False,
-                "Det.model_path": str(det_p),
-                "Det.ocr_version": OCRVersion.PPOCRV5,
-                "Det.limit_side_len": 1280,
-                "Det.limit_type": "max",
-                "Rec.model_path": str(deva_p),
-                "Rec.rec_keys_path": str(deva_dict),
-                "Rec.ocr_version": OCRVersion.PPOCRV5,
-            }
-        )
+        eff_det_p = self._det_model_path if self._det_model_path is not None else det_p
+        rapid_params = {
+            "Global.use_cls": False,
+            "Det.model_path": str(eff_det_p),
+            "Det.ocr_version": OCRVersion.PPOCRV5,
+            "Det.limit_side_len": 1280,
+            "Det.limit_type": "max",
+            "Rec.model_path": str(deva_p),
+            "Rec.rec_keys_path": str(deva_dict),
+            "Rec.ocr_version": OCRVersion.PPOCRV5,
+        }
+        rapid_params.update(self._det_params)
+        self._deva_engine = RapidOCR(params=rapid_params)
         en_p, en_dict = self._en_files()
         if en_p.is_file() and en_dict.is_file():
             self._en_engine = RapidOCR(

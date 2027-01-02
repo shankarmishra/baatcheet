@@ -1,0 +1,1952 @@
+{
+  "schema": "baatcheet.document_graph.v2",
+  "mode_requested": "deep",
+  "source_image": "bc_lo_kir_0000.jpg",
+  "page_size": {
+    "width": 520,
+    "height": 590
+  },
+  "verbatim_ocr": {
+    "fast_ppocrv5": "त्रिवेणी किराना मार्ट\nTriveni Kirana Mart प्रयागराज\nGSTIN: 09ABCDE9124F1Z9\nBill No: KRN-93228\nDate: 24/08/2026\nवस्तु (Item)\nQty\n₹Amt\nमंगफली दाना 500g\n785.00\nलाल मिर्च 2009\n776.00\nकाजूपैक 200g\n2\n420.00\nसूजी 500g\n272.00\nसाबुन नहाने का 3\n210.00\nSubtotal\n7863.00\nCGST 2.5%\n721.58\nSGST 2.5%\nF21.58\nकुल राशि (Total)\n7906.16\nPAID/CASH",
+    "deep_paddleocr_vl_18": "त्रिवेणी किराना मार्ट\nTriveni Kirana Mart, प्रमाणराज\nGSTIN: 09ABCDE9124F1Z9\nBill No: KRN-93228\nDate: 24/08/2026\nवस्तु (Item)\nQty\n₹ Amt\nमूराफली दाना 500g\n1\n₹85.00\nलाल मिर्च 200g\n1\n₹76.00\nकाबू पैक 200g\n2\n₹420.00\nसूजी 500g\n2\n₹72.00\nसाबुन नहाने का 3x\n2\n₹210.00\nSubtotal\n₹863.00\nCGST 2.5%\n₹21.58\nSGST 2.5%\n₹21.58\nकुल राशि (Total)\n₹906.16\nPAID / CASH",
+    "ordered_fast_text": "त्रिवेणी किराना मार्ट\nTriveni Kirana Mart प्रयागराज\nGSTIN: 09ABCDE9124F1Z9\nBill No: KRN-93228\nDate: 24/08/2026\nवस्तु (Item)\nQty\n₹Amt\nमंगफली दाना 500g\n785.00\nलाल मिर्च 2009\n776.00\nकाजूपैक 200g\n2\n420.00\nसूजी 500g\n272.00\nसाबुन नहाने का 3\n210.00\nSubtotal\n7863.00\nCGST 2.5%\n721.58\nSGST 2.5%\nF21.58\nकुल राशि (Total)\n7906.16\nPAID/CASH",
+    "ordered_fused_text": "त्रिवेणी किराना मार्ट\nTriveni Kirana Mart प्रयागराज\nGSTIN: 09ABCDE9124F1Z9\nBill No: KRN-93228\nDate: 24/08/2026\nवस्तु (Item)\nQty\n₹Amt\nमूराफली दाना 500g\n₹85.00\nलाल मिर्च 2009\n₹76.00\nकाबू पैक 200g\n2\n₹420.00\nसूजी 500g\n₹72.00\nसाबुन नहाने का 3\n₹210.00\nSubtotal\n₹863.00\nCGST 2.5%\n₹21.58\nSGST 2.5%\n₹21.58\nकुल राशि (Total)\n₹906.16\nPAID/CASH"
+  },
+  "fused_output": {
+    "schema": "baatcheet.ocr_fusion.v1",
+    "fast_model": "ppocrv5_hybrid_onnx",
+    "deep_model": "paddleocr_vl_18_gguf",
+    "total_lines": 28,
+    "agreed_lines": 14,
+    "upgraded_from_deep": 11,
+    "needs_review_lines": 14,
+    "transliteration_blocked": 0,
+    "consensus_pct": 50.0,
+    "fused_text": "त्रिवेणी किराना मार्ट\nTriveni Kirana Mart प्रयागराज\nGSTIN: 09ABCDE9124F1Z9\nBill No: KRN-93228\nDate: 24/08/2026\nवस्तु (Item)\nQty\n₹Amt\nमूराफली दाना 500g\n₹85.00\nलाल मिर्च 2009\n₹76.00\nकाबू पैक 200g\n2\n₹420.00\nसूजी 500g\n₹72.00\nसाबुन नहाने का 3\n₹210.00\nSubtotal\n₹863.00\nCGST 2.5%\n₹21.58\nSGST 2.5%\n₹21.58\nकुल राशि (Total)\n₹906.16\nPAID/CASH",
+    "lines": [
+      {
+        "line_id": "L1_1",
+        "bbox": [
+          161.0,
+          17.0,
+          366.0,
+          57.0
+        ],
+        "selected_text": "त्रिवेणी किराना मार्ट",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9809,
+        "agreement_score": 1.0,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "त्रिवेणी किराना मार्ट",
+            "confidence": 0.9809
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "त्रिवेणी किराना मार्ट",
+            "similarity": 1.0
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_2",
+        "bbox": [
+          159.0,
+          54.0,
+          368.0,
+          77.0
+        ],
+        "selected_text": "Triveni Kirana Mart प्रयागराज",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.972,
+        "agreement_score": 0.9,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "Triveni Kirana Mart प्रयागराज",
+            "confidence": 0.972
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "Triveni Kirana Mart, प्रमाणराज",
+            "similarity": 0.9
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_3",
+        "bbox": [
+          170.0,
+          78.0,
+          358.0,
+          100.0
+        ],
+        "selected_text": "GSTIN: 09ABCDE9124F1Z9",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9855,
+        "agreement_score": 1.0,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "GSTIN: 09ABCDE9124F1Z9",
+            "confidence": 0.9855
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "GSTIN: 09ABCDE9124F1Z9",
+            "similarity": 1.0
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_4",
+        "bbox": [
+          30.0,
+          117.0,
+          166.0,
+          140.0
+        ],
+        "selected_text": "Bill No: KRN-93228",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9855,
+        "agreement_score": 1.0,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "Bill No: KRN-93228",
+            "confidence": 0.9855
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "Bill No: KRN-93228",
+            "similarity": 1.0
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_5",
+        "bbox": [
+          258.0,
+          114.0,
+          382.0,
+          139.0
+        ],
+        "selected_text": "Date: 24/08/2026",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9769,
+        "agreement_score": 1.0,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "Date: 24/08/2026",
+            "confidence": 0.9769
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "Date: 24/08/2026",
+            "similarity": 1.0
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_6",
+        "bbox": [
+          31.0,
+          155.0,
+          113.0,
+          179.0
+        ],
+        "selected_text": "वस्तु (Item)",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.932,
+        "agreement_score": 1.0,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "वस्तु (Item)",
+            "confidence": 0.932
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "वस्तु (Item)",
+            "similarity": 1.0
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_7",
+        "bbox": [
+          327.0,
+          155.0,
+          361.0,
+          178.0
+        ],
+        "selected_text": "Qty",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9959,
+        "agreement_score": 1.0,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "Qty",
+            "confidence": 0.9959
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "Qty",
+            "similarity": 1.0
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_8",
+        "bbox": [
+          444.0,
+          153.0,
+          498.0,
+          175.0
+        ],
+        "selected_text": "₹Amt",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.8122,
+        "agreement_score": 0.8,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "₹Amt",
+            "confidence": 0.8122
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "₹ Amt",
+            "similarity": 0.8
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_9",
+        "bbox": [
+          31.0,
+          181.0,
+          156.0,
+          209.0
+        ],
+        "selected_text": "मूराफली दाना 500g",
+        "selected_model": "paddleocr_vl_18_gguf",
+        "raw_confidence": 0.9184,
+        "agreement_score": 0.8235,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "deep_devanagari_preferred",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "मंगफली दाना 500g",
+            "confidence": 0.9184
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "मूराफली दाना 500g",
+            "similarity": 0.8235
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_10",
+        "bbox": [
+          443.0,
+          181.0,
+          499.0,
+          204.0
+        ],
+        "selected_text": "₹85.00",
+        "selected_model": "paddleocr_vl_18_gguf",
+        "raw_confidence": 0.9207,
+        "agreement_score": 0.8333,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "rupee_symbol_mismatch",
+          "numeric_value_mismatch",
+          "deep_rupee_symbol_recovered",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "785.00",
+            "confidence": 0.9207
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "₹85.00",
+            "similarity": 0.8333
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_11",
+        "bbox": [
+          29.0,
+          208.0,
+          132.0,
+          239.0
+        ],
+        "selected_text": "लाल मिर्च 2009",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9767,
+        "agreement_score": 0.9286,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "numeric_value_mismatch",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "लाल मिर्च 2009",
+            "confidence": 0.9767
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "लाल मिर्च 200g",
+            "similarity": 0.9286
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_12",
+        "bbox": [
+          443.0,
+          212.0,
+          499.0,
+          234.0
+        ],
+        "selected_text": "₹76.00",
+        "selected_model": "paddleocr_vl_18_gguf",
+        "raw_confidence": 0.9419,
+        "agreement_score": 0.8333,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "rupee_symbol_mismatch",
+          "numeric_value_mismatch",
+          "deep_rupee_symbol_recovered",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "776.00",
+            "confidence": 0.9419
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "₹76.00",
+            "similarity": 0.8333
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_13",
+        "bbox": [
+          26.0,
+          237.0,
+          133.0,
+          271.0
+        ],
+        "selected_text": "काबू पैक 200g",
+        "selected_model": "paddleocr_vl_18_gguf",
+        "raw_confidence": 0.8821,
+        "agreement_score": 0.8462,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "deep_devanagari_preferred",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "काजूपैक 200g",
+            "confidence": 0.8821
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "काबू पैक 200g",
+            "similarity": 0.8462
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_14",
+        "bbox": [
+          338.0,
+          248.0,
+          350.0,
+          261.0
+        ],
+        "selected_text": "2",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9996,
+        "agreement_score": 1.0,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "2",
+            "confidence": 0.9996
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "2",
+            "similarity": 1.0
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_15",
+        "bbox": [
+          435.0,
+          243.0,
+          499.0,
+          264.0
+        ],
+        "selected_text": "₹420.00",
+        "selected_model": "paddleocr_vl_18_gguf",
+        "raw_confidence": 0.9996,
+        "agreement_score": 0.8571,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "rupee_symbol_mismatch",
+          "numeric_value_mismatch",
+          "deep_rupee_symbol_recovered",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "420.00",
+            "confidence": 0.9996
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "₹420.00",
+            "similarity": 0.8571
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_16",
+        "bbox": [
+          27.0,
+          269.0,
+          104.0,
+          300.0
+        ],
+        "selected_text": "सूजी 500g",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9596,
+        "agreement_score": 1.0,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "सूजी 500g",
+            "confidence": 0.9596
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "सूजी 500g",
+            "similarity": 1.0
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_17",
+        "bbox": [
+          442.0,
+          271.0,
+          501.0,
+          296.0
+        ],
+        "selected_text": "₹72.00",
+        "selected_model": "paddleocr_vl_18_gguf",
+        "raw_confidence": 0.9241,
+        "agreement_score": 0.8333,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "rupee_symbol_mismatch",
+          "numeric_value_mismatch",
+          "deep_rupee_symbol_recovered",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "272.00",
+            "confidence": 0.9241
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "₹72.00",
+            "similarity": 0.8333
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_18",
+        "bbox": [
+          28.0,
+          303.0,
+          144.0,
+          328.0
+        ],
+        "selected_text": "साबुन नहाने का 3",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9458,
+        "agreement_score": 0.9412,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "साबुन नहाने का 3",
+            "confidence": 0.9458
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "साबुन नहाने का 3x",
+            "similarity": 0.9412
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_19",
+        "bbox": [
+          437.0,
+          304.0,
+          500.0,
+          326.0
+        ],
+        "selected_text": "₹210.00",
+        "selected_model": "paddleocr_vl_18_gguf",
+        "raw_confidence": 0.999,
+        "agreement_score": 0.8571,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "rupee_symbol_mismatch",
+          "numeric_value_mismatch",
+          "deep_rupee_symbol_recovered",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "210.00",
+            "confidence": 0.999
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "₹210.00",
+            "similarity": 0.8571
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_20",
+        "bbox": [
+          27.0,
+          349.0,
+          90.0,
+          371.0
+        ],
+        "selected_text": "Subtotal",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9997,
+        "agreement_score": 1.0,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "Subtotal",
+            "confidence": 0.9997
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "Subtotal",
+            "similarity": 1.0
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_21",
+        "bbox": [
+          435.0,
+          351.0,
+          498.0,
+          372.0
+        ],
+        "selected_text": "₹863.00",
+        "selected_model": "paddleocr_vl_18_gguf",
+        "raw_confidence": 0.9876,
+        "agreement_score": 0.8571,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "rupee_symbol_mismatch",
+          "numeric_value_mismatch",
+          "deep_rupee_symbol_recovered",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "7863.00",
+            "confidence": 0.9876
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "₹863.00",
+            "similarity": 0.8571
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_22",
+        "bbox": [
+          27.0,
+          378.0,
+          109.0,
+          399.0
+        ],
+        "selected_text": "CGST 2.5%",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9962,
+        "agreement_score": 1.0,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "CGST 2.5%",
+            "confidence": 0.9962
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "CGST 2.5%",
+            "similarity": 1.0
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_23",
+        "bbox": [
+          440.0,
+          377.0,
+          499.0,
+          402.0
+        ],
+        "selected_text": "₹21.58",
+        "selected_model": "paddleocr_vl_18_gguf",
+        "raw_confidence": 0.9137,
+        "agreement_score": 0.8333,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "rupee_symbol_mismatch",
+          "numeric_value_mismatch",
+          "deep_rupee_symbol_recovered",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "721.58",
+            "confidence": 0.9137
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "₹21.58",
+            "similarity": 0.8333
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_24",
+        "bbox": [
+          26.0,
+          405.0,
+          106.0,
+          426.0
+        ],
+        "selected_text": "SGST 2.5%",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9512,
+        "agreement_score": 1.0,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "SGST 2.5%",
+            "confidence": 0.9512
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "SGST 2.5%",
+            "similarity": 1.0
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_25",
+        "bbox": [
+          441.0,
+          404.0,
+          500.0,
+          428.0
+        ],
+        "selected_text": "₹21.58",
+        "selected_model": "paddleocr_vl_18_gguf",
+        "raw_confidence": 0.8878,
+        "agreement_score": 0.8333,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "rupee_symbol_mismatch",
+          "numeric_value_mismatch",
+          "deep_rupee_symbol_recovered",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "F21.58",
+            "confidence": 0.8878
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "₹21.58",
+            "similarity": 0.8333
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_26",
+        "bbox": [
+          23.0,
+          425.0,
+          168.0,
+          462.0
+        ],
+        "selected_text": "कुल राशि (Total)",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9425,
+        "agreement_score": 1.0,
+        "verification_status": "agreed",
+        "review_reasons": [],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "कुल राशि (Total)",
+            "confidence": 0.9425
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "कुल राशि (Total)",
+            "similarity": 1.0
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_27",
+        "bbox": [
+          418.0,
+          433.0,
+          498.0,
+          458.0
+        ],
+        "selected_text": "₹906.16",
+        "selected_model": "paddleocr_vl_18_gguf",
+        "raw_confidence": 0.9098,
+        "agreement_score": 0.8571,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement",
+          "rupee_symbol_mismatch",
+          "numeric_value_mismatch",
+          "deep_rupee_symbol_recovered",
+          "sensitive_field_confirm"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "7906.16",
+            "confidence": 0.9098
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "₹906.16",
+            "similarity": 0.8571
+          }
+        ],
+        "manual_corrected": false
+      },
+      {
+        "line_id": "L1_28",
+        "bbox": [
+          362.0,
+          487.0,
+          465.0,
+          511.0
+        ],
+        "selected_text": "PAID/CASH",
+        "selected_model": "ppocrv5_hybrid_onnx",
+        "raw_confidence": 0.9988,
+        "agreement_score": 0.8182,
+        "verification_status": "needs_review",
+        "review_reasons": [
+          "model_disagreement"
+        ],
+        "candidates": [
+          {
+            "model": "ppocrv5_hybrid_onnx",
+            "text": "PAID/CASH",
+            "confidence": 0.9988
+          },
+          {
+            "model": "paddleocr_vl_18_gguf",
+            "text": "PAID / CASH",
+            "similarity": 0.8182
+          }
+        ],
+        "manual_corrected": false
+      }
+    ],
+    "deep_only_unmatched_lines": [
+      "1",
+      "1",
+      "2",
+      "2"
+    ]
+  },
+  "lines": [
+    {
+      "line_id": "L1_1",
+      "bbox": [
+        161.0,
+        17.0,
+        366.0,
+        57.0
+      ],
+      "selected_text": "त्रिवेणी किराना मार्ट",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9809,
+      "agreement_score": 1.0,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "त्रिवेणी किराना मार्ट",
+          "confidence": 0.9809
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "त्रिवेणी किराना मार्ट",
+          "similarity": 1.0
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_2",
+      "bbox": [
+        159.0,
+        54.0,
+        368.0,
+        77.0
+      ],
+      "selected_text": "Triveni Kirana Mart प्रयागराज",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.972,
+      "agreement_score": 0.9,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "Triveni Kirana Mart प्रयागराज",
+          "confidence": 0.972
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "Triveni Kirana Mart, प्रमाणराज",
+          "similarity": 0.9
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_3",
+      "bbox": [
+        170.0,
+        78.0,
+        358.0,
+        100.0
+      ],
+      "selected_text": "GSTIN: 09ABCDE9124F1Z9",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9855,
+      "agreement_score": 1.0,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "GSTIN: 09ABCDE9124F1Z9",
+          "confidence": 0.9855
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "GSTIN: 09ABCDE9124F1Z9",
+          "similarity": 1.0
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_4",
+      "bbox": [
+        30.0,
+        117.0,
+        166.0,
+        140.0
+      ],
+      "selected_text": "Bill No: KRN-93228",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9855,
+      "agreement_score": 1.0,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "Bill No: KRN-93228",
+          "confidence": 0.9855
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "Bill No: KRN-93228",
+          "similarity": 1.0
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_5",
+      "bbox": [
+        258.0,
+        114.0,
+        382.0,
+        139.0
+      ],
+      "selected_text": "Date: 24/08/2026",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9769,
+      "agreement_score": 1.0,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "Date: 24/08/2026",
+          "confidence": 0.9769
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "Date: 24/08/2026",
+          "similarity": 1.0
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_6",
+      "bbox": [
+        31.0,
+        155.0,
+        113.0,
+        179.0
+      ],
+      "selected_text": "वस्तु (Item)",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.932,
+      "agreement_score": 1.0,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "वस्तु (Item)",
+          "confidence": 0.932
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "वस्तु (Item)",
+          "similarity": 1.0
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_7",
+      "bbox": [
+        327.0,
+        155.0,
+        361.0,
+        178.0
+      ],
+      "selected_text": "Qty",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9959,
+      "agreement_score": 1.0,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "Qty",
+          "confidence": 0.9959
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "Qty",
+          "similarity": 1.0
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_8",
+      "bbox": [
+        444.0,
+        153.0,
+        498.0,
+        175.0
+      ],
+      "selected_text": "₹Amt",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.8122,
+      "agreement_score": 0.8,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "₹Amt",
+          "confidence": 0.8122
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "₹ Amt",
+          "similarity": 0.8
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_9",
+      "bbox": [
+        31.0,
+        181.0,
+        156.0,
+        209.0
+      ],
+      "selected_text": "मूराफली दाना 500g",
+      "selected_model": "paddleocr_vl_18_gguf",
+      "raw_confidence": 0.9184,
+      "agreement_score": 0.8235,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "deep_devanagari_preferred",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "मंगफली दाना 500g",
+          "confidence": 0.9184
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "मूराफली दाना 500g",
+          "similarity": 0.8235
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_10",
+      "bbox": [
+        443.0,
+        181.0,
+        499.0,
+        204.0
+      ],
+      "selected_text": "₹85.00",
+      "selected_model": "paddleocr_vl_18_gguf",
+      "raw_confidence": 0.9207,
+      "agreement_score": 0.8333,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "rupee_symbol_mismatch",
+        "numeric_value_mismatch",
+        "deep_rupee_symbol_recovered",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "785.00",
+          "confidence": 0.9207
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "₹85.00",
+          "similarity": 0.8333
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_11",
+      "bbox": [
+        29.0,
+        208.0,
+        132.0,
+        239.0
+      ],
+      "selected_text": "लाल मिर्च 2009",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9767,
+      "agreement_score": 0.9286,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "numeric_value_mismatch",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "लाल मिर्च 2009",
+          "confidence": 0.9767
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "लाल मिर्च 200g",
+          "similarity": 0.9286
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_12",
+      "bbox": [
+        443.0,
+        212.0,
+        499.0,
+        234.0
+      ],
+      "selected_text": "₹76.00",
+      "selected_model": "paddleocr_vl_18_gguf",
+      "raw_confidence": 0.9419,
+      "agreement_score": 0.8333,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "rupee_symbol_mismatch",
+        "numeric_value_mismatch",
+        "deep_rupee_symbol_recovered",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "776.00",
+          "confidence": 0.9419
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "₹76.00",
+          "similarity": 0.8333
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_13",
+      "bbox": [
+        26.0,
+        237.0,
+        133.0,
+        271.0
+      ],
+      "selected_text": "काबू पैक 200g",
+      "selected_model": "paddleocr_vl_18_gguf",
+      "raw_confidence": 0.8821,
+      "agreement_score": 0.8462,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "deep_devanagari_preferred",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "काजूपैक 200g",
+          "confidence": 0.8821
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "काबू पैक 200g",
+          "similarity": 0.8462
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_14",
+      "bbox": [
+        338.0,
+        248.0,
+        350.0,
+        261.0
+      ],
+      "selected_text": "2",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9996,
+      "agreement_score": 1.0,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "2",
+          "confidence": 0.9996
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "2",
+          "similarity": 1.0
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_15",
+      "bbox": [
+        435.0,
+        243.0,
+        499.0,
+        264.0
+      ],
+      "selected_text": "₹420.00",
+      "selected_model": "paddleocr_vl_18_gguf",
+      "raw_confidence": 0.9996,
+      "agreement_score": 0.8571,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "rupee_symbol_mismatch",
+        "numeric_value_mismatch",
+        "deep_rupee_symbol_recovered",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "420.00",
+          "confidence": 0.9996
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "₹420.00",
+          "similarity": 0.8571
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_16",
+      "bbox": [
+        27.0,
+        269.0,
+        104.0,
+        300.0
+      ],
+      "selected_text": "सूजी 500g",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9596,
+      "agreement_score": 1.0,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "सूजी 500g",
+          "confidence": 0.9596
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "सूजी 500g",
+          "similarity": 1.0
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_17",
+      "bbox": [
+        442.0,
+        271.0,
+        501.0,
+        296.0
+      ],
+      "selected_text": "₹72.00",
+      "selected_model": "paddleocr_vl_18_gguf",
+      "raw_confidence": 0.9241,
+      "agreement_score": 0.8333,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "rupee_symbol_mismatch",
+        "numeric_value_mismatch",
+        "deep_rupee_symbol_recovered",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "272.00",
+          "confidence": 0.9241
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "₹72.00",
+          "similarity": 0.8333
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_18",
+      "bbox": [
+        28.0,
+        303.0,
+        144.0,
+        328.0
+      ],
+      "selected_text": "साबुन नहाने का 3",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9458,
+      "agreement_score": 0.9412,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "साबुन नहाने का 3",
+          "confidence": 0.9458
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "साबुन नहाने का 3x",
+          "similarity": 0.9412
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_19",
+      "bbox": [
+        437.0,
+        304.0,
+        500.0,
+        326.0
+      ],
+      "selected_text": "₹210.00",
+      "selected_model": "paddleocr_vl_18_gguf",
+      "raw_confidence": 0.999,
+      "agreement_score": 0.8571,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "rupee_symbol_mismatch",
+        "numeric_value_mismatch",
+        "deep_rupee_symbol_recovered",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "210.00",
+          "confidence": 0.999
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "₹210.00",
+          "similarity": 0.8571
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_20",
+      "bbox": [
+        27.0,
+        349.0,
+        90.0,
+        371.0
+      ],
+      "selected_text": "Subtotal",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9997,
+      "agreement_score": 1.0,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "Subtotal",
+          "confidence": 0.9997
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "Subtotal",
+          "similarity": 1.0
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_21",
+      "bbox": [
+        435.0,
+        351.0,
+        498.0,
+        372.0
+      ],
+      "selected_text": "₹863.00",
+      "selected_model": "paddleocr_vl_18_gguf",
+      "raw_confidence": 0.9876,
+      "agreement_score": 0.8571,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "rupee_symbol_mismatch",
+        "numeric_value_mismatch",
+        "deep_rupee_symbol_recovered",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "7863.00",
+          "confidence": 0.9876
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "₹863.00",
+          "similarity": 0.8571
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_22",
+      "bbox": [
+        27.0,
+        378.0,
+        109.0,
+        399.0
+      ],
+      "selected_text": "CGST 2.5%",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9962,
+      "agreement_score": 1.0,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "CGST 2.5%",
+          "confidence": 0.9962
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "CGST 2.5%",
+          "similarity": 1.0
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_23",
+      "bbox": [
+        440.0,
+        377.0,
+        499.0,
+        402.0
+      ],
+      "selected_text": "₹21.58",
+      "selected_model": "paddleocr_vl_18_gguf",
+      "raw_confidence": 0.9137,
+      "agreement_score": 0.8333,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "rupee_symbol_mismatch",
+        "numeric_value_mismatch",
+        "deep_rupee_symbol_recovered",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "721.58",
+          "confidence": 0.9137
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "₹21.58",
+          "similarity": 0.8333
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_24",
+      "bbox": [
+        26.0,
+        405.0,
+        106.0,
+        426.0
+      ],
+      "selected_text": "SGST 2.5%",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9512,
+      "agreement_score": 1.0,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "SGST 2.5%",
+          "confidence": 0.9512
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "SGST 2.5%",
+          "similarity": 1.0
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_25",
+      "bbox": [
+        441.0,
+        404.0,
+        500.0,
+        428.0
+      ],
+      "selected_text": "₹21.58",
+      "selected_model": "paddleocr_vl_18_gguf",
+      "raw_confidence": 0.8878,
+      "agreement_score": 0.8333,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "rupee_symbol_mismatch",
+        "numeric_value_mismatch",
+        "deep_rupee_symbol_recovered",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "F21.58",
+          "confidence": 0.8878
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "₹21.58",
+          "similarity": 0.8333
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_26",
+      "bbox": [
+        23.0,
+        425.0,
+        168.0,
+        462.0
+      ],
+      "selected_text": "कुल राशि (Total)",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9425,
+      "agreement_score": 1.0,
+      "verification_status": "agreed",
+      "review_reasons": [],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "कुल राशि (Total)",
+          "confidence": 0.9425
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "कुल राशि (Total)",
+          "similarity": 1.0
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_27",
+      "bbox": [
+        418.0,
+        433.0,
+        498.0,
+        458.0
+      ],
+      "selected_text": "₹906.16",
+      "selected_model": "paddleocr_vl_18_gguf",
+      "raw_confidence": 0.9098,
+      "agreement_score": 0.8571,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement",
+        "rupee_symbol_mismatch",
+        "numeric_value_mismatch",
+        "deep_rupee_symbol_recovered",
+        "sensitive_field_confirm"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "7906.16",
+          "confidence": 0.9098
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "₹906.16",
+          "similarity": 0.8571
+        }
+      ],
+      "manual_corrected": false
+    },
+    {
+      "line_id": "L1_28",
+      "bbox": [
+        362.0,
+        487.0,
+        465.0,
+        511.0
+      ],
+      "selected_text": "PAID/CASH",
+      "selected_model": "ppocrv5_hybrid_onnx",
+      "raw_confidence": 0.9988,
+      "agreement_score": 0.8182,
+      "verification_status": "needs_review",
+      "review_reasons": [
+        "model_disagreement"
+      ],
+      "candidates": [
+        {
+          "model": "ppocrv5_hybrid_onnx",
+          "text": "PAID/CASH",
+          "confidence": 0.9988
+        },
+        {
+          "model": "paddleocr_vl_18_gguf",
+          "text": "PAID / CASH",
+          "similarity": 0.8182
+        }
+      ],
+      "manual_corrected": false
+    }
+  ],
+  "kv_pairs": [
+    {
+      "key": "GSTIN",
+      "value": "09ABCDE9124F1Z9",
+      "confidence": 0.9855,
+      "page": 1,
+      "bbox": [
+        170.0,
+        78.0,
+        358.0,
+        100.0
+      ]
+    },
+    {
+      "key": "Bill No",
+      "value": "KRN-93228",
+      "confidence": 0.9855,
+      "page": 1,
+      "bbox": [
+        30.0,
+        117.0,
+        166.0,
+        140.0
+      ]
+    },
+    {
+      "key": "Date",
+      "value": "24/08/2026",
+      "confidence": 0.9769,
+      "page": 1,
+      "bbox": [
+        258.0,
+        114.0,
+        382.0,
+        139.0
+      ]
+    },
+    {
+      "key": "Subtotal",
+      "value": "₹863.00",
+      "confidence": 0.9876,
+      "page": 1,
+      "bbox": [
+        435.0,
+        351.0,
+        498.0,
+        372.0
+      ]
+    },
+    {
+      "key": "CGST 2.5%",
+      "value": "₹21.58",
+      "confidence": 0.9137,
+      "page": 1,
+      "bbox": [
+        440.0,
+        377.0,
+        499.0,
+        402.0
+      ]
+    },
+    {
+      "key": "SGST 2.5%",
+      "value": "₹21.58",
+      "confidence": 0.8878,
+      "page": 1,
+      "bbox": [
+        441.0,
+        404.0,
+        500.0,
+        428.0
+      ]
+    },
+    {
+      "key": "कुल राशि (Total)",
+      "value": "₹906.16",
+      "confidence": 0.9098,
+      "page": 1,
+      "bbox": [
+        418.0,
+        433.0,
+        498.0,
+        458.0
+      ]
+    }
+  ],
+  "tables_count": 0,
+  "avg_confidence": 0.9534,
+  "verifiers": {
+    "gstin": "09ABCDE9124F1Z9",
+    "gstin_status": "pass",
+    "math_status": "pass",
+    "math_detail": "863.00+21.58+21.58=906.16 (Arithmetic verified (±₹1).)",
+    "math_suggested": null,
+    "rupee_confusion_suspects": 0,
+    "extracted_kv": {
+      "GSTIN": "09ABCDE9124F1Z9",
+      "Bill No": "KRN-93228",
+      "Date": "24/08/2026",
+      "Subtotal": "₹863.00",
+      "CGST": "₹21.58",
+      "SGST": "₹21.58",
+      "Total": "₹906.16"
+    },
+    "suggestions": []
+  },
+  "verifiers_fast": {
+    "gstin": "09ABCDE9124F1Z9",
+    "gstin_status": "pass",
+    "math_status": "review",
+    "math_detail": "7863.00 / 7906.16 (Suspected ₹→7/2 OCR confusion — confirm highlighted amounts!)",
+    "math_suggested": "₹863.00 + ₹21.58 + ₹21.58 = ₹906.16",
+    "rupee_confusion_suspects": 1,
+    "extracted_kv": {
+      "GSTIN": "09ABCDE9124F1Z9",
+      "Bill No": "KRN-93228",
+      "Date": "24/08/2026",
+      "Subtotal": "7863.00",
+      "CGST": "721.58",
+      "SGST": "21.58",
+      "Total": "7906.16"
+    },
+    "suggestions": [
+      {
+        "field": "Total",
+        "original": "7906.16",
+        "suggested": "₹906.16",
+        "reason": "Bill math matches ONLY after replacing leading ₹-like digit (₹863.00 + ₹21.58 + ₹21.58 = ₹906.16).",
+        "requires_user_review": true
+      },
+      {
+        "field": "Subtotal",
+        "original": "7863.00",
+        "suggested": "₹863.00",
+        "reason": "Leading 7/2 likely misread ₹ glyph.",
+        "requires_user_review": true
+      }
+    ]
+  },
+  "deep_escalation": {
+    "invoked": true,
+    "reasons": [
+      "math_review",
+      "rupee_confusion_suspect"
+    ],
+    "available": true,
+    "latency_s": 10.13,
+    "rupee_count": 10,
+    "model": "PaddleOCR-VL-1.8-0.9B"
+  },
+  "total_latency_s": 12.94,
+  "assistant_answer": {
+    "answer": "GSTIN: 09ABCDE9124F1Z9 | CGST 2.5%: ₹21.58 | SGST 2.5%: ₹21.58 | GSTIN: 09ABCDE9124F1Z9",
+    "grounded": true,
+    "confidence": 0.888,
+    "verification_status": "pass",
+    "citations": [
+      {
+        "page": 1,
+        "node_id": "kv_0",
+        "bbox": [
+          170.0,
+          78.0,
+          358.0,
+          100.0
+        ],
+        "text": "GSTIN: 09ABCDE9124F1Z9"
+      },
+      {
+        "page": 1,
+        "node_id": "kv_4",
+        "bbox": [
+          440.0,
+          377.0,
+          499.0,
+          402.0
+        ],
+        "text": "CGST 2.5%: ₹21.58"
+      },
+      {
+        "page": 1,
+        "node_id": "kv_5",
+        "bbox": [
+          441.0,
+          404.0,
+          500.0,
+          428.0
+        ],
+        "text": "SGST 2.5%: ₹21.58"
+      },
+      {
+        "page": 1,
+        "node_id": "L1_3",
+        "bbox": [
+          170.0,
+          78.0,
+          358.0,
+          100.0
+        ],
+        "text": "GSTIN: 09ABCDE9124F1Z9"
+      }
+    ],
+    "uncertainty": null,
+    "verbatim_ocr_mutated": false
+  }
+}

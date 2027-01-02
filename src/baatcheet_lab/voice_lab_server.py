@@ -1958,6 +1958,13 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                     }
                 )
                 return
+            if path == "/api/calls10":
+                cp = REPO_ROOT / "reports" / "real_10_calls_comparison.json"
+                if cp.is_file():
+                    self._send_json(json.loads(cp.read_text(encoding="utf-8")))
+                else:
+                    self._send_json({"error": "10-call comparison not generated yet"}, 404)
+                return
             if path == "/api/clips":
                 self._send_json({"clips": load_benchmark_clips(limit=30)})
                 return
@@ -1965,11 +1972,15 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                 qs = urllib.parse.parse_qs(parsed.query)
                 rel = (qs.get("path") or [""])[0]
                 target = (REPO_ROOT / rel).resolve()
-                allowed_root = (REPO_ROOT / "data" / "audio" / "processed").resolve()
-                if allowed_root not in target.parents or not target.is_file():
+                allowed_roots = (
+                    (REPO_ROOT / "data" / "audio" / "processed").resolve(),
+                    (REPO_ROOT / "data" / "audio" / "ccby_conversations_10").resolve(),
+                )
+                if not any(root in target.parents for root in allowed_roots) or not target.is_file():
                     self._send_json({"error": "Audio path not allowed or missing"}, 403)
                     return
-                self._send_file(target, "audio/wav")
+                ctype = "audio/mpeg" if target.suffix.lower() == ".mp3" else "audio/wav"
+                self._send_file(target, ctype)
                 return
             self._send_json({"error": "Not found"}, 404)
 

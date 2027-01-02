@@ -163,6 +163,12 @@
       </div>
 
       <div class="card">
+        <h3>1e. 10 Real Unscripted 2-Person Hindi/Hinglish Phone Calls (<code>CC-BY-4.0</code> · Play + Compare!)</h3>
+        <p class="sub" id="mxCallsMeta" style="font-size:12px;">Loading <code>datahiveai/hindi-conversations-sample</code> (100% legal alternative to scraping YouTube)…</p>
+        <div class="table-wrap" id="mxCalls10">Loading…</div>
+      </div>
+
+      <div class="card">
         <h3>2. Live Multi-Language STT Round-Trip Summary (Multiple Tests per Language!)</h3>
         <div class="table-wrap" id="mxLangSum">Loading…</div>
       </div>
@@ -472,10 +478,50 @@
     }
     document.getElementById("btnRefreshMatrix").onclick = loadMatrix;
 
+    async function loadCalls10() {
+      const esc = s => String(s || "").replace(/[&<>"]/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[ch]));
+      try {
+        const c = await (await fetch("/api/calls10")).json();
+        if (c.error) { document.getElementById("mxCallsMeta").textContent = c.error; return; }
+        const lrInfo = (c.stereo_split_first45s_lr_words != null)
+          ? ` · <b>Stereo L/R Split Recovery (first 45s): ${c.stereo_split_first45s_mix_words}w → ${c.stereo_split_first45s_lr_words}w (${c.stereo_split_first45s_lr_en_tokens} EN tokens)!</b>`
+          : "";
+        document.getElementById("mxCallsMeta").innerHTML =
+          `<b>${c.calls_count} real calls · ${c.total_audio_min} min total</b> (${esc(c.license)}, <code>${esc(c.source_dataset)}</code>) · ` +
+          `TinyASR FULL mix calls in <b>${c.total_tinyasr_full_s}s (${c.avg_tinyasr_realtime_x}× RT!)</b> · ` +
+          `First 45s avg: TinyASR <b>${c.avg_first45s_tinyasr_s}s</b> vs IndicConformer-HI <b>${c.avg_first45s_indic_s}s</b>${lrInfo}`;
+        document.getElementById("mxCalls10").innerHTML = `<table>
+          <thead><tr><th>Call / Play Full MP3 + 45s L/R</th><th>Full Dur</th><th>TinyASR (L+R Split vs Mix · 45s)</th><th>IndicConformer-HI (45s Mix)</th></tr></thead>
+          <tbody>${(c.calls || []).map(r => {
+            const fullAudio = r.full_mp3_rel
+              ? `<div style="margin-top:4px;"><small><b>Full (${r.duration_min}m MP3):</b></small><br/><audio controls preload="none" style="width:210px;height:28px;" src="/api/audio?path=${encodeURIComponent(r.full_mp3_rel)}"></audio></div>`
+              : "";
+            const lrAudio = (r.audio_L_rel && r.audio_R_rel)
+              ? `<div style="margin-top:3px;"><small>Spk A (L, 45s):</small><br/><audio controls preload="none" style="width:210px;height:26px;" src="/api/audio?path=${encodeURIComponent(r.audio_L_rel)}"></audio><br/><small>Spk B (R, 45s):</small><br/><audio controls preload="none" style="width:210px;height:26px;" src="/api/audio?path=${encodeURIComponent(r.audio_R_rel)}"></audio></div>`
+              : `<audio controls preload="none" style="width:200px;height:32px;margin-top:4px;" src="/api/audio?path=${encodeURIComponent(r.audio_rel)}"></audio>`;
+            const tinyLR = (r.first45s_tinyasr_L_words != null)
+              ? `<div style="margin-bottom:4px;"><span class="badge ok">L: ${r.first45s_tinyasr_L_words}w</span> <span class="badge ok">R: ${r.first45s_tinyasr_R_words}w</span> <span class="badge info">${r.first45s_tinyasr_LR_en_tokens || 0} EN</span> <small>(${r.first45s_tinyasr_lr_s}s)</small></div>` +
+                `<div><b>Spk A (L):</b> ${esc(r.first45s_tinyasr_L_text) || "<i>(empty)</i>"}</div>` +
+                `<div><b>Spk B (R):</b> ${esc(r.first45s_tinyasr_R_text) || "<i>(empty)</i>"}</div>` +
+                `<div style="opacity:.65;margin-top:3px;"><small><b>Old Mix:</b> ${esc(r.first45s_tinyasr_text) || "<i>(empty)</i>"}</small></div>`
+              : `<b>${r.first45s_tinyasr_s}s</b> <span class="badge ok">${r.first45s_tinyasr_en_tokens} EN</span> <small>(full ${r.full_call_tinyasr_s}s)</small><br/>${esc(r.first45s_tinyasr_text) || "<i>(empty)</i>"}`;
+            return `<tr>
+              <td style="min-width:225px;"><b><code>${esc(r.id)}</code></b>${fullAudio}${lrAudio}</td>
+              <td><b>${r.duration_min} min</b><br/><small>${r.size_mb} MB<br/>Mix: ${r.full_call_words}w<br/>Full Tiny: ${r.full_call_tinyasr_s}s</small></td>
+              <td style="font-size:12px;">${tinyLR}</td>
+              <td style="font-size:12px;"><b>${r.first45s_indic_s}s</b> <span class="badge info">${r.first45s_indic_en_tokens} EN</span><br/>${esc(r.first45s_indic_text) || "<i>(empty)</i>"}</td>
+            </tr>`;
+          }).join("")}</tbody></table>`;
+      } catch (e) {
+        document.getElementById("mxCallsMeta").textContent = "Error loading calls: " + e;
+      }
+    }
+
     refreshStatus();
     runTtsCheck();
     loadClips();
     loadMatrix();
+    loadCalls10();
   </script>
 </body>
 </html>

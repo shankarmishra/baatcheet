@@ -14,6 +14,12 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 12:10 IST`:** **10 Real 2-Person Hindi/Hinglish Phone Calls (`CC-BY-4.0`, `108.0 min` total) Downloaded + Stereo L/R Split Recovery (`138w → 412w`, `3.0×`!!) LIVE on `http://127.0.0.1:8787/`!**
+  - Source: `datahiveai/hindi-conversations-sample` (`CC-BY-4.0` — 100% legal alternative to arbitrary YouTube scraping per `docs/DATA_RIGHTS_REGISTER.md`).
+  - Saved locally (gitignored): `data/audio/ccby_conversations_10/hi_000001..000010.mp3` + `first45s.wav` + `first45s_L.wav` + `first45s_R.wav`.
+  - **Root cause found (`corr ≈ 0.000`, `max_amp 1.21–1.43`):** Recordings are true dual-channel stereo (Speaker A = L, Speaker B = R). Naive mono downmix halved active speaker RMS and caused `TinyASR` to drop huge chunks (`hi_000003`: `7w → 74w`, `hi_000004`: `0w → 18w`, `hi_000007`: `0w → 29w`, `hi_000008`: `1w → 22w`, `hi_000009`: `13w → 74w`!).
+  - **Total first-45s recovery across 10 calls:** **`138w → 412w` (`+274 words`, `0 → 9` English tokens!)** with anti-aliased `fltp` stereo split + peak-safe `0.90` normalization in `14.54s`!
+  - **Web Dashboard (`#mxCalls10`):** Verified `10` rows, **`30` live audio players** (Full MP3 + Spk A L + Spk B R for every call!).
 - **`2027-01-02 11:39 IST`:** **Live Web Dashboard Upgraded (`http://127.0.0.1:8787/` — ALL Models + Multi-Language Matrix) + `TinyASR` Wired Into Phone APK (`GRADLE_EXIT=0`, `37s`)!**
   - **Web Dashboard (`src/baatcheet_lab/static/index.html`, `/api/matrix`, `reports/web_models_matrix.json`):** Visually verified (`0` JS errors, `4` STT 206-clip rows, `14` live multi-language tests across **Hindi `94.4% @ 136ms`**, **Indian English `92.5% @ 86ms`**, **Hinglish**, **TTS**, **6-stage OCR**, **Brain v8 + 4-model Ollama**, **Wake `hey_avi_v1.onnx`**).
   - **Phone APK (`Infinix X693`):** Switched `LocalWavRecorder` → **`/api/stt/transcribe?engine=auto`** (`TinyASR INT4` `41.8× RT` primary + automatic `IndicConformer-HI` empty-output fallback!) + `LayoutGraphBuilder.kt` (`tbl · KV`) + `indic_en_male` EN default (`92.5%` vs `hf_alpha` `32.6%`!). `47/47` pytest PASS, `GRADLE_EXIT=0`.

@@ -518,5 +518,209 @@
       "indic_ms": 1576.0,
       "indic_acc_pct": 84.6
     }
+  ],
+  "winners_per_language": [
+    {
+      "lang": "Hindi (hi)",
+      "winner": "TinyASR INT4 + IndicHI Fallback",
+      "score": "88.10% (non-empty) · 41.8× RT",
+      "why": "30.4 MB, real digits (9876543210), punctuation & 0 empty drops with IndicHI fallback."
+    },
+    {
+      "lang": "Hinglish (hi-en)",
+      "winner": "Telegram TinyASR INT4 (#1)",
+      "score": "20/20 YT · 139.9 ms",
+      "why": "Keeps real English words (AI, digital twin, WhatsApp, GST, payment) instead of garbling!"
+    },
+    {
+      "lang": "English (en)",
+      "winner": "Telegram TinyASR INT4 (tie Qwen3)",
+      "score": "98.33% · 85.5 ms",
+      "why": "3/4 perfect 100% with full punctuation & capitalization on CPU — zero GPU needed!"
+    },
+    {
+      "lang": "EN-IN Digits (en-IN)",
+      "winner": "Qwen3-ASR 1.7B (Cloud)",
+      "score": "100.0% (2 clips)",
+      "why": "TinyASR returned empty on single words (ten/six) — fallback handles short digits."
+    }
+  ],
+  "telegram_official_langs": [
+    {
+      "lang": "Hindi (hi)",
+      "size_mb": 30.4,
+      "tinyasr_wer": 10.4,
+      "tinyasr_cer": 3.9,
+      "apple_wer": 26.1,
+      "mlkit_wer": 26.5,
+      "winner": "TinyASR"
+    },
+    {
+      "lang": "Urdu (ur)",
+      "size_mb": 30.4,
+      "tinyasr_wer": 13.1,
+      "tinyasr_cer": 4.6,
+      "apple_wer": 92.1,
+      "mlkit_wer": null,
+      "winner": "TinyASR"
+    },
+    {
+      "lang": "Bengali (bn)",
+      "size_mb": 34.2,
+      "tinyasr_wer": 14.4,
+      "tinyasr_cer": 4.6,
+      "apple_wer": 71.4,
+      "mlkit_wer": null,
+      "winner": "TinyASR"
+    },
+    {
+      "lang": "Punjabi (pa)",
+      "size_mb": 36.5,
+      "tinyasr_wer": 16.6,
+      "tinyasr_cer": 6.9,
+      "apple_wer": 61.6,
+      "mlkit_wer": null,
+      "winner": "TinyASR"
+    },
+    {
+      "lang": "Gujarati (gu)",
+      "size_mb": 36.5,
+      "tinyasr_wer": 17.6,
+      "tinyasr_cer": 5.0,
+      "apple_wer": 44.7,
+      "mlkit_wer": null,
+      "winner": "TinyASR"
+    },
+    {
+      "lang": "Marathi (mr)",
+      "size_mb": 30.4,
+      "tinyasr_wer": 18.2,
+      "tinyasr_cer": 5.5,
+      "apple_wer": 38.1,
+      "mlkit_wer": null,
+      "winner": "TinyASR"
+    },
+    {
+      "lang": "Malayalam (ml)",
+      "size_mb": 37.0,
+      "tinyasr_wer": 18.7,
+      "tinyasr_cer": 5.7,
+      "apple_wer": 83.0,
+      "mlkit_wer": null,
+      "winner": "TinyASR"
+    },
+    {
+      "lang": "Kannada (kn)",
+      "size_mb": 37.0,
+      "tinyasr_wer": 19.0,
+      "tinyasr_cer": 6.1,
+      "apple_wer": 37.7,
+      "mlkit_wer": null,
+      "winner": "TinyASR"
+    },
+    {
+      "lang": "Assamese (as)",
+      "size_mb": 36.5,
+      "tinyasr_wer": 19.5,
+      "tinyasr_cer": 5.4,
+      "apple_wer": null,
+      "mlkit_wer": null,
+      "winner": "TinyASR"
+    },
+    {
+      "lang": "Odia (or)",
+      "size_mb": 36.5,
+      "tinyasr_wer": 19.7,
+      "tinyasr_cer": 4.7,
+      "apple_wer": 50.6,
+      "mlkit_wer": null,
+      "winner": "TinyASR"
+    },
+    {
+      "lang": "Telugu (te)",
+      "size_mb": 37.0,
+      "tinyasr_wer": 21.2,
+      "tinyasr_cer": 5.9,
+      "apple_wer": 61.1,
+      "mlkit_wer": null,
+      "winner": "TinyASR"
+    },
+    {
+      "lang": "Tamil (ta)",
+      "size_mb": 37.0,
+      "tinyasr_wer": 25.0,
+      "tinyasr_cer": 8.2,
+      "apple_wer": 85.9,
+      "mlkit_wer": null,
+      "winner": "TinyASR"
+    },
+    {
+      "lang": "English (en)",
+      "size_mb": 31.9,
+      "tinyasr_wer": 7.8,
+      "tinyasr_cer": 3.4,
+      "apple_wer": 7.4,
+      "mlkit_wer": 11.6,
+      "winner": "Apple tiny edge"
+    }
+  ],
+  "yt_hinglish_compare": [
+    {
+      "file": "yt_hFtKK9M_F3E_chunk000.wav",
+      "tinyasr": "पहले समझने होता है क्या है पहले क्योंकि अब कई लोग सोच रहे होंगे सर digital twin technology क्या है बहुत important है ये future नहीं है ये present में use हो रहा है AI और machine le",
+      "indic": "पहले समझने होता क्या है पहले क्योंकि अब कई लोग सोच रहेग सर डिजिटल टू टेक्नोलॉजी क्या है बहुत इम्पोर्तंट है ये फूत्रे नहीं है प्रसेट में उसे हो रहा है एई और मशीन लनि फूत्रे नहीं है"
+    },
+    {
+      "file": "yt_hFtKK9M_F3E_chunk001.wav",
+      "tinyasr": "Present में use हो रहा है, बोलो कि सर कैसे आओ देखते हैं, कैसे सबसे पहले समझो कि AI होता है क्या है, ये वो लोग समझे जो अभी एकदम से AI से aware नहीं है. कुछ लोग सोचेंगे कि सर ChatGPT",
+      "indic": "मेंसे हो र है वो कैसे आओ देखते हैं कैसे सबसे पहले समझ लो कीई होता है क्या है य वो लोग समझे जो अभी एकदम सेई से आवारे नहीं है कुछ लोग सोच रहेग सिर चगब्त मुझे आता है अरे दोस् वो एक टू"
+    },
+    {
+      "file": "yt_hFtKK9M_F3E_chunk002.wav",
+      "tinyasr": "क्या Artificial Intelligence? आप देख रहे हैं selection क्या है, आज के time में guys आप सबको पता है कि अगर हमें AI के बारे में नहीं पता है, मशीन लर्निंग के बारे में नहीं पता है, Dig",
+      "indic": "क्या आर्टिफिशियल इनटेलीजेंसल दोस्त मैं आप देख हल्फ आज के टाइम में गाइस आप सबको पता है कि अगर हमें एई के बारे में नहीं पता है मशीन लर्निंग के बारे में नहीं पता है डिजिटल ट्न टेक्नोल"
+    },
+    {
+      "file": "yt_hFtKK9M_F3E_chunk003.wav",
+      "tinyasr": "टाइम के अकॉर्डिंग अपने आप को नई लर्निंग की तरफ adopt करना चाहिए और आप सबको पता है कि सिविल इंजीनियरिंग में अगर कुछ भी नया आता है Unique Civil के प्लेटफॉर्म पे आपको मिलेगा इसलिए चैन",
+      "indic": "टाइम के एोर्डिंगने आप को नए ल्र्निंग के तरफ एडॉप्ट करना चाहिए और आप सबको पता है की सिविल इंजीनियरिंग में अगर कुछ भी नया आता है यूनिक सिविल के प्लेटफार्म पे आपको मिलेगा इसलिए चैनल क"
+    },
+    {
+      "file": "yt_hFtKK9M_F3E_chunk004.wav",
+      "tinyasr": "इस तरह से आप इसको सीख सकते हो, बहुत ही आसान और बहुत ही अच्छे तरीके से. पहले समझने होता है क्या है पहले क्योंकि अब कई लोग सोच रहे हैं कि सर digital twin technology क्या है, बहुत imp",
+      "indic": "किस तरह से आप इसको सीख सकते हो बहुत ही आसान और बहुत ही अच्छे तरीके से पहले समझने होता क्या है पहले क्योंकि अब कई लोग सोच रहेग सरी डिजिटल टू टेक्नोलॉजी क्या है बहुत इम्पोर्टेंट है य"
+    }
+  ],
+  "stt_finetune_story": [
+    {
+      "step": "1. Data Collection",
+      "badge": "RIGHTS-CLEAN",
+      "detail": "FLEURS hi-IN (200) + en-US (4, CC-BY-4.0) + Spoken Digits en-IN (2, CC0-1.0) + OpenSLR-28 noises (Apache-2.0). Earlier 130 YT CC-BY Hinglish clips put on HOLD (never fed to supervised train without rights+human check!)."
+    },
+    {
+      "step": "2. V1–V2 Baseline",
+      "badge": "81.19%",
+      "detail": "Qwen3-ASR 1.7B forced to Hindi prompt -> WordAcc 81.19% (EN crashed to 48.21%!)."
+    },
+    {
+      "step": "3. V3 auto-lang Fix",
+      "badge": "+6.94 pts WIN",
+      "detail": "Removed forced Hindi prompt -> auto-lang jumped 81.19% → 88.13% (EN 48.21% → 98.33%, EN-IN 100%, HI 87.80%). Free pipeline win — NOT LoRA!"
+    },
+    {
+      "step": "4. V4 → V5 Bugfix",
+      "badge": "ROOT CAUSE FIXED",
+      "detail": "V4 crashed (TypeError: _forward_unimplemented) because wrapper delegates to base_m.thinker. V5 attached PEFT LoRA directly to base_m.thinker + 1-step forward/backward probe."
+    },
+    {
+      "step": "5. V5 Real GPU LoRA",
+      "badge": "588 STEPS",
+      "detail": "Kaggle GPU T4 x2 (2,233.1s): LoRA r=16, alpha=32, dropout=0.05, q/k/v/o_proj, -100 masked loss, AdamW lr=3e-5 cosine -> 5e-6, grad_accum=8, clip=1.0."
+    },
+    {
+      "step": "6. Honest Eval & Revert",
+      "badge": "REVERTED",
+      "detail": "EN rose 98.33% → 100.0%, EN-IN held 100.0%, BUT HI dipped 87.80% → 87.43% (-0.37 pts) → Overall 87.80% (-0.33). Strictly reverted to 88.13% baseline (v2 Guide §20)!"
+    }
   ]
 }

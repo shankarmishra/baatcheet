@@ -89,7 +89,18 @@
     .badge.info { background: #DBEAFE; color: #1E40AF; }
     .bar { height: 8px; border-radius: 999px; background: #EAE2D8; overflow: hidden; margin-top: 4px; min-width: 90px; }
     .bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--ember-a), var(--ember-b)); }
-    @media (max-width: 820px) { .grid2, .stat-row { grid-template-columns: 1fr; } }
+    .win-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .win-card { background: linear-gradient(160deg, #FFFFFF 0%, #FFF7F2 100%); border: 1.5px solid var(--ember-bd); border-radius: 18px; padding: 14px; }
+    .win-card .wl { font-size: 11px; font-weight: 800; color: var(--ember-ink); text-transform: uppercase; letter-spacing: .04em; }
+    .win-card .wm { font-size: 15px; font-weight: 800; margin: 4px 0; color: var(--ink); }
+    .win-card .ws { font-size: 12px; font-weight: 700; color: #166534; background: #DCFCE7; display: inline-block; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+    .win-card .ww { font-size: 11.5px; color: var(--ink2); line-height: 1.4; }
+    .step-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .step-card { background: #FAF7F3; border: 1px solid var(--border); border-left: 4px solid var(--ember-b); border-radius: 14px; padding: 12px 14px; }
+    .step-card h4 { margin: 0 0 4px; font-size: 13.5px; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .step-card p { margin: 0; font-size: 12px; color: var(--ink2); line-height: 1.45; }
+    @media (max-width: 900px) { .win-grid, .step-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 820px) { .grid2, .stat-row, .win-grid, .step-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -125,10 +136,30 @@
         </div>
       </div>
 
+      <div class="win-grid" id="mxWinners"></div>
+
       <div class="card">
         <h3>1. STT 206-Clip Benchmark — Telegram TinyASR vs IndicConformer vs Qwen3 vs Whisper</h3>
         <div class="table-wrap" id="mxStt206">Loading…</div>
         <p class="sub" id="mxExtraLangs" style="margin:10px 0 0; font-size:12px;"></p>
+      </div>
+
+      <div class="card">
+        <h3>1b. Real YouTube Hinglish Audio Side-by-Side (TinyASR vs IndicConformer-HI)</h3>
+        <p class="sub" style="font-size:12px;">Same real 130-clip YT CC-BY Hinglish queue (kept on <b>HOLD</b> for rights gate — never mixed into supervised training!). Notice how <code>TinyASR</code> keeps English words cleanly.</p>
+        <div class="table-wrap" id="mxYtCmp">Loading…</div>
+      </div>
+
+      <div class="card">
+        <h3>1c. All 13 Indian + English Languages — Telegram TinyASR Official FLEURS WER</h3>
+        <p class="sub" style="font-size:12px;"><i>Source: official <code>dkaraush/tinyasr</code> README (lower WER = better! Not locally re-measured except HI &amp; EN above.)</i></p>
+        <div class="table-wrap" id="mxOfficial13">Loading…</div>
+      </div>
+
+      <div class="card">
+        <h3>1d. How We Fine-Tuned Our First STT Model (Qwen3-ASR 1.7B · V1 → V5 Journey)</h3>
+        <p class="sub" style="font-size:12px;">Easy story to explain to anyone: exact data, bugfix (<code>base_m.thinker</code>), LoRA settings, and why we reverted honestly.</p>
+        <div class="step-grid" id="mxFtStory">Loading…</div>
       </div>
 
       <div class="card">
@@ -349,6 +380,36 @@
         document.getElementById("matrixTimestamp").textContent = `Last measured: ${m.generated_at}`;
         document.getElementById("mxExtraLangs").textContent =
           "Additional TinyASR pack languages (unbenchmarked locally): " + (m.extra_tinyasr_pack_langs || []).join(" · ");
+
+        document.getElementById("mxWinners").innerHTML = (m.winners_per_language || []).map(w => `
+          <div class="win-card">
+            <div class="wl">🏆 ${w.lang}</div>
+            <div class="wm">${w.winner}</div>
+            <div class="ws">${w.score}</div>
+            <div class="ww">${w.why}</div>
+          </div>`).join("");
+
+        document.getElementById("mxYtCmp").innerHTML = `<table>
+          <thead><tr><th>YT Clip</th><th>Telegram TinyASR (30.4 MB)</th><th>IndicConformer-HI (131.3 MB)</th></tr></thead>
+          <tbody>${(m.yt_hinglish_compare || []).map(y => `<tr>
+            <td><code>${y.file}</code></td><td><b>${y.tinyasr}</b></td><td style="color:#4A433C;">${y.indic}</td>
+          </tr>`).join("")}</tbody></table>`;
+
+        document.getElementById("mxOfficial13").innerHTML = `<table>
+          <thead><tr><th>Language</th><th>Pack Size</th><th>TinyASR WER / CER</th><th>Apple Speech WER</th><th>Google MLKit WER</th><th>Winner</th></tr></thead>
+          <tbody>${(m.telegram_official_langs || []).map(l => `<tr>
+            <td><b>${l.lang}</b></td><td>${l.size_mb} MB</td>
+            <td><span class="badge ${l.tinyasr_wer <= 15 ? 'ok' : (l.tinyasr_wer <= 20 ? 'warn' : 'info')}">${l.tinyasr_wer}% / ${l.tinyasr_cer}%</span></td>
+            <td>${l.apple_wer != null ? l.apple_wer + "%" : "—"}</td>
+            <td>${l.mlkit_wer != null ? l.mlkit_wer + "%" : "—"}</td>
+            <td><span class="badge ok">${l.winner}</span></td>
+          </tr>`).join("")}</tbody></table>`;
+
+        document.getElementById("mxFtStory").innerHTML = (m.stt_finetune_story || []).map(s => `
+          <div class="step-card">
+            <h4><span>${s.step}</span><span class="badge ${s.badge.includes('WIN') ? 'ok' : (s.badge.includes('REVERT') ? 'bad' : 'info')}">${s.badge}</span></h4>
+            <p>${s.detail}</p>
+          </div>`).join("");
 
         document.getElementById("mxStt206").innerHTML = `<table>
           <thead><tr><th>Model</th><th>License / Size</th><th>Device</th><th>Overall</th><th>HI (200)</th><th>HI Non-Empty</th><th>EN (4)</th><th>EN-IN (2)</th><th>Speed</th><th>Honest Notes</th></tr></thead>

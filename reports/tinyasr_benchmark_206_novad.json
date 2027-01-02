@@ -1,0 +1,53 @@
+{
+  "schema": "baatcheet.tinyasr_benchmark_novad.v1",
+  "generated_at": "2027-01-02T06:04:12.184946+00:00",
+  "vad_enabled": false,
+  "total_audio_s": 2313.76,
+  "total_infer_s": 56.41,
+  "rtf": 0.0244,
+  "realtime_speed_x": 41.0,
+  "overall": {
+    "clips": 206,
+    "wer": 0.1513,
+    "cer": 0.1082,
+    "word_acc_pct": 84.87,
+    "char_acc_pct": 89.18,
+    "empty_hyps": 8
+  },
+  "slices": {
+    "en": {
+      "clips": 4,
+      "wer": 0.0167,
+      "cer": 0.0088,
+      "word_acc_pct": 98.33,
+      "char_acc_pct": 99.12,
+      "empty_hyps": 0
+    },
+    "en-in": {
+      "clips": 2,
+      "wer": 1.0,
+      "cer": 1.0,
+      "word_acc_pct": 0.0,
+      "char_acc_pct": 0.0,
+      "empty_hyps": 2
+    },
+    "hi": {
+      "clips": 200,
+      "wer": 0.1455,
+      "cer": 0.1013,
+      "word_acc_pct": 85.45,
+      "char_acc_pct": 89.87,
+      "empty_hyps": 6
+    }
+  },
+  "en_in_samples": [
+    {
+      "ref": "ten",
+      "hyp": ""
+    },
+    {
+      "ref": "six",
+      "hyp": ""
+    }
+  ]
+}

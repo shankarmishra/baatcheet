@@ -1397,10 +1397,10 @@ def resolve_tts_plan(text: str, voice: str, lang: str | None = None) -> dict[str
                 "fallback_engine": "syspin_maithili",
                 "fallback_voice": "syspin_mai_female",
             }
-        # Winning per-language routing (HI + Hinglish + EN scope):
+        # Winning per-language routing (HI + Hinglish + EN scope, verified by TinyASR + IndicConformer!):
         #  - HI & HI-EN -> native Indian Indic-Tiny (`indic_hi_male`, 100.0%/100.0% round-trip, 0.18s, 94.3% 20-line!)
-        #  - EN -> fast crisp Kokoro-82M (`hf_alpha`, 0.77s)
-        # `indic_hi_female` & studio Indic-Parler-TTS (`parler_*`) remain explicitly selectable.
+        #  - EN -> native Indian English Indic-Tiny (`indic_en_male`, 92.5% TinyASR EN round-trip vs Kokoro hf_alpha 32.6%!)
+        # `indic_hi_female`, `indic_en_female`, `hf_alpha` & `parler_*` remain explicitly selectable.
         if eff_lang in {"hi", "hi-en"} and get_indic_tiny_tts().is_available():
             return {
                 "effective_lang": eff_lang,
@@ -1410,6 +1410,16 @@ def resolve_tts_plan(text: str, voice: str, lang: str | None = None) -> dict[str
                 "primary_voice": "indic_hi_male",
                 "fallback_engine": "indic_tiny",
                 "fallback_voice": "indic_hi_male",
+            }
+        if eff_lang == "en" and "indic_en_male" in get_indic_tiny_tts().available_voices():
+            return {
+                "effective_lang": eff_lang,
+                "try_parler": False,
+                "parler_voice": None,
+                "primary_engine": "indic_tiny",
+                "primary_voice": "indic_en_male",
+                "fallback_engine": "indic_tiny",
+                "fallback_voice": "indic_en_male",
             }
         return {
             "effective_lang": eff_lang,
@@ -1988,10 +1998,7 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
             if parsed.path == "/api/stt/transcribe":
                 qs = urllib.parse.parse_qs(parsed.query)
                 lang = (qs.get("lang") or ["hi"])[0].strip().lower()
-                stt = get_indic_stt(lang=lang)
-                if not stt.is_available():
-                    self._send_json({"error": f"IndicConformer int8 ONNX ({lang}) not available"}, 503)
-                    return
+                engine_req = (qs.get("engine") or ["indicconformer"])[0].strip().lower()
                 try:
                     if ctype.startswith("application/json"):
                         req_obj = json.loads(body_bytes.decode("utf-8"))
@@ -2006,6 +2013,20 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                         max_chunk_s = 20.0
                     if not audio_raw:
                         self._send_json({"error": "Empty audio payload"}, 400)
+                        return
+                    if engine_req == "tinyasr":
+                        from baatcheet_stt.tinyasr_engine import get_tinyasr_stt
+
+                        t_stt = get_tinyasr_stt()
+                        if not t_stt.is_available(lang=lang):
+                            self._send_json({"error": f"Telegram TinyASR ({lang}) not installed"}, 503)
+                            return
+                        res = t_stt.transcribe_bytes(audio_raw, lang=lang)
+                        self._send_json(res)
+                        return
+                    stt = get_indic_stt(lang=lang)
+                    if not stt.is_available():
+                        self._send_json({"error": f"IndicConformer int8 ONNX ({lang}) not available"}, 503)
                         return
                     res = stt.transcribe_bytes(audio_raw, max_chunk_s=max_chunk_s)
                     self._send_json(res)

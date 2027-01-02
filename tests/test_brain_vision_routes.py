@@ -450,12 +450,16 @@ class TestTtsAutoAndParlerRouting:
             else:
                 assert p["primary_engine"] == "kokoro_onnx"
 
-        # auto + English -> fast crisp kokoro hf_alpha (0.77s)
+        # auto + English -> Indic-Tiny EN `indic_en_male` (92.5% TinyASR EN vs Kokoro hf_alpha 32.6%!)
         p_en = vls.resolve_tts_plan("Good morning everyone", "auto")
         assert p_en["effective_lang"] == "en"
         assert p_en["try_parler"] is False
-        assert p_en["primary_engine"] == "kokoro_onnx"
-        assert p_en["primary_voice"] == "hf_alpha"
+        if "indic_en_male" in vls.get_indic_tiny_tts().available_voices():
+            assert p_en["primary_engine"] == "indic_tiny"
+            assert p_en["primary_voice"] == "indic_en_male"
+        else:
+            assert p_en["primary_engine"] == "kokoro_onnx"
+            assert p_en["primary_voice"] == "hf_alpha"
 
         # Maithili removed from active scope (2027-01-01): HI + Hinglish + EN ONLY.
         # Devanagari or explicit lang="mai" must stay inside active scope (never route to syspin_maithili).

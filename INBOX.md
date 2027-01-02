@@ -14,6 +14,15 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 11:36 IST`:** **Telegram `TinyASR v0.3.0` (`Apache-2.0`) Set Up + Benchmarked on ALL `206` Clips + Caught MASSIVE English TTS Bug (`32.6% → 92.5%`!!)**
+  1. **Telegram `TinyASR` (`models/stt/tinyasr/`, `30.37 MB` HI + `30.71 MB` EN + `3.70 MB` `tinylid` + `1.85 MB` VAD = `66.63 MB`, `Apache-2.0`)** wired live on `/api/stt/transcribe?engine=tinyasr&lang=hi|en` (`src/baatcheet_stt/tinyasr_engine.py`).
+  2. **206-Clip Exact Apples-to-Apples (`data/manifests/benchmark.jsonl`, `reports/tinyasr_benchmark_206.json`):**
+     - **`41.8×` Realtime CPU (`RTF 0.0239`, `2,313.8s` audio in `55.41s`! — `8×` faster than `IndicConformer-HI`!)**
+     - **`HI (200)`:** `85.45%` overall (`194/200` non-empty = **`88.10%`!!** — beats BOTH `IndicConformer-HI` `87.81%` & `Qwen3-ASR` `87.80%`!; `6` long clips empty-decoded)
+     - **`EN (4)`:** **`98.33%` WordAcc / `99.12%` CharAcc** (tied with cloud `Qwen3-ASR` `98.33%`!)
+     - **`EN-IN (2)`:** `0.0%` (`"ten"`, `"six"` single-word empty-decoded — `IndicConformer-HI` fallback covers empty output!)
+  3. **Real Voice Commands (6 HI/Hinglish):** **`TinyASR 89.0%` (`175 ms`)** vs **`IndicConformer-HI 78.5%` (`1,375 ms`)** — outputs **real digits (`9876543210`), punctuation, and English words (`WhatsApp`, `GST`)!**
+  4. **MASSIVE ENGLISH TTS BUG CAUGHT BY `TinyASR` (`+59.9 pts`!!):** `kokoro hf_alpha` (old EN default!) scored only **`32.6%`** on `TinyASR EN` (garbled Hindi phonemes!). **`indic_en_male` / `indic_en_female` (`Indic-Tiny EN`, `CC-BY-4.0`)** scored **`92.5%` (`3/4` perfect `100%`!)** → **flipped `voice="auto"` EN default to `indic_en_male` (`47/47` pytest PASS, `:8787` restarted live!).**
 - **`2027-01-02 11:29 IST`:** **Textract-Style 6-Stage OCR Pipeline LIVE + `24`-Doc Benchmark + `Brain v9` Dataset (`1,821` rows, `0` Maithili, `5×` OCR Boost!)**
   1. **Live 6-Stage Pipeline Wired in `voice_lab_server.py` (`/api/ocr/read_docgraph`):**
      - `DocQuadNet-256` (`12.78 MB`) → `PP-OCRv5` Hybrid ONNX (`19.63 MB`) → **`layout_graph.py` (`0.00 MB`, `0.72 ms/doc`!)** → `verifiers.py` (`₹→7` GST-slab detector)!

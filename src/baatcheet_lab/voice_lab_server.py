@@ -1903,6 +1903,11 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
 
                 self._send_json(get_votes_summary())
                 return
+            if path == "/api/arena/rankings":
+                from baatcheet_lab.arena_api import get_long_rankings
+
+                self._send_json(get_long_rankings())
+                return
             if path == "/assets/baatcheet-logo.svg":
                 self._send_file(LOGO_PATH, "image/svg+xml")
                 return
@@ -1989,6 +1994,7 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                     (REPO_ROOT / "data" / "audio" / "processed").resolve(),
                     (REPO_ROOT / "data" / "audio" / "arena_10").resolve(),
                     (REPO_ROOT / "data" / "audio" / "ccby_conversations_10").resolve(),
+                    (REPO_ROOT / "data" / "audio" / "long_10_multilang").resolve(),
                 )
                 if not any(root in target.parents for root in allowed_roots) or not target.is_file():
                     self._send_json({"error": "Audio path not allowed or missing"}, 403)
@@ -2004,6 +2010,13 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
             body_bytes = self.rfile.read(length) if length > 0 else b"{}"
             ctype = (self.headers.get("Content-Type") or "").lower()
 
+            if parsed.path == "/api/arena/rankings/clear":
+                from baatcheet_lab.arena_api import clear_long_runs
+
+                clear_long_runs()
+                self._send_json({"ok": True})
+                return
+
             if parsed.path == "/api/arena/stt":
                 from baatcheet_lab.arena_api import resolve_arena_clip, run_all_stt
                 from email.parser import BytesParser
@@ -2014,6 +2027,12 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                     filename = "clip.wav"
                     lang_hint = "auto"
                     ref_text = ""
+                    max_seconds: float | None = None
+                    include_whisper = True
+                    save_run = True
+                    clip_id = None
+                    clip_label = None
+                    category = None
                     if ctype.startswith("multipart/form-data"):
                         raw_msg = (
                             f"Content-Type: {self.headers.get('Content-Type')}\r\nMIME-Version: 1.0\r\n\r\n".encode("utf-8")
@@ -2025,15 +2044,29 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                             if name == "file":
                                 raw_audio = part.get_payload(decode=True) or b""
                                 filename = part.get_filename() or "upload.wav"
+                                clip_id = filename
+                                clip_label = filename
                             elif name == "lang_hint":
                                 lang_hint = (part.get_content() or "auto").strip()
+                            elif name == "category":
+                                category = (part.get_content() or "").strip() or None
                             elif name == "ref_text":
                                 ref_text = (part.get_content() or "").strip()
+                            elif name == "max_seconds":
+                                ms_v = (part.get_content() or "").strip()
+                                max_seconds = float(ms_v) if ms_v and float(ms_v) > 0 else None
+                            elif name == "include_whisper":
+                                include_whisper = (part.get_content() or "1").strip().lower() in ("1", "true", "yes")
                     else:
                         req_obj = json.loads(body_bytes.decode("utf-8"))
                         cid = str(req_obj.get("clip_id") or "").strip()
                         lang_hint = str(req_obj.get("lang_hint") or "auto").strip()
                         ref_text = str(req_obj.get("ref_text") or "").strip()
+                        category = str(req_obj.get("category") or "").strip() or None
+                        ms_raw = req_obj.get("max_seconds")
+                        max_seconds = float(ms_raw) if (ms_raw is not None and float(ms_raw) > 0) else None
+                        include_whisper = bool(req_obj.get("include_whisper", True))
+                        save_run = bool(req_obj.get("save_run", True))
                         if cid:
                             clip = resolve_arena_clip(cid)
                             if not clip:
@@ -2045,6 +2078,9 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                                 return
                             raw_audio = ap.read_bytes()
                             filename = ap.name
+                            clip_id = clip["id"]
+                            clip_label = clip.get("label") or clip["id"]
+                            category = category or clip.get("category")
                             if not ref_text:
                                 ref_text = str(clip.get("ref_text") or "")
                             if lang_hint == "auto":
@@ -2054,7 +2090,20 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                     if not raw_audio:
                         self._send_json({"error": "No audio provided"}, 400)
                         return
-                    self._send_json(run_all_stt(raw_audio, filename=filename, lang_hint=lang_hint, ref_text=ref_text))
+                    self._send_json(
+                        run_all_stt(
+                            raw_audio,
+                            filename=filename,
+                            lang_hint=lang_hint,
+                            ref_text=ref_text,
+                            max_seconds=max_seconds,
+                            include_whisper=include_whisper,
+                            clip_id=clip_id,
+                            clip_label=clip_label,
+                            category=category,
+                            save_run=save_run,
+                        )
+                    )
                 except Exception as exc:
                     self._send_json({"error": f"Arena STT failed: {exc}"}, 500)
                 return

@@ -14,6 +14,14 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 12:46 IST`:** **Clean STT-Only Long-Audio Arena + 3 Real Hindi Calls Full Quality Report & Spoken TTS Playback!**
+  - **UI (`http://127.0.0.1:8787/arena`):** Simplified to **100% STT-only** (4-model roster bar, zero TTS clutter, drag/drop upload, **`10` real `CC-BY-4.0` stereo calls: `3 HI · 3 EN · 2 Hinglish · 2 Other: Italian & Russian`, `157.3 min`**). Auto dual-stereo L/R split + 28s chunked Whisper-Small + loop guard!
+  - **3 Real Hindi Calls (`hi_01`, `hi_02`, `hi_03`, `reports/hindi_3calls_stt_tts_report.md`):**
+    - **🥇 #1 `Telegram TinyASR HI` (`30.4 MB`):** **`2.75s/min` (`22.0× RT`)**, `99.3%` Devanagari purity, **`0` foreign leaks**, **`25` punctuation marks + `4` digits**, `21.6%` cross-model agreement, **`100.0%`** self-round-trip TTS readability!
+    - **🥈 #2 `IndicConformer-HI 120M` (`131.3 MB`):** `43.44s/min` (`1.5× RT` — `16×` slower!), `100.0%` Deva purity, **`0` punctuation + `0` digits**, dropped syllables, `22.1%` agreement, `67.3%` readability.
+    - **🥉 #3 `Whisper-Small 244M` (`922.2 MB`):** `67.4s/min` (`0.9× RT` — slower than realtime!), `97.5%` Deva purity, **`2` foreign-script leaks**, garbled spellings, `9.5%` agreement, `43.1%` readability.
+    - **#4 `TinyASR EN/IT` (`30.7 MB`):** `1.93s/min` (`31.2× RT`), English/Italian pack only.
+  - **Spoken TTS Playback Saved:** `data/audio/tts_compare/1_tinyasr_hi_stt_tts.wav` .. `4_tinyasr_en_stt_tts.wav` (played sequentially on PC speaker with spoken labels!).
 - **`2027-01-02 12:21 IST`:** **Interactive `STT → TTS Live Arena` LIVE (`http://127.0.0.1:8787/arena`) + Full 10-Clip Multi-Language Benchmark (`3 HI · 3 EN · 2 Hinglish · 2 Extra`, `412/412` pytest PASS!)**
   - **10 Legal Clips (`reports/arena_10_manifest.json`):** `3` Hindi (`CC-BY-4.0`), `3` English (`CC-BY-4.0`), `2` Real Hinglish (`Apache-2.0`, `addyo07/noisy-hinglish-asr`), `1` Indian EN Digit (`CC0-1.0`), `1` Real Phone Call (`CC-BY-4.0`). Plus browser **Upload WAV/MP3** + **Live Mic Record**!
   - **4 Local STT Models Compared Head-to-Head (`reports/arena_10_results.json`):**

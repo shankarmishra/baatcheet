@@ -14,6 +14,13 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 13:21 IST`:** **Unified English STT & TTS Benchmark Report Complete (`reports/Baatcheet_Full_STT_TTS_Benchmark_Report.md`) + English-Only Web UI!**
+  - **English (`en_02_call.mp3`, `11.11 min` stereo L/R):**
+    - **#1 `tinyasr_en` (`30.7 MB`, `Apache-2.0`):** Full `11.11 min` in **`24.01s` (`27.8× RT`)**, **`1,018w`**, **`100.0%` Latin**, **`246` punct**, **`62` digits**, Full TTS **`6.89 min`** (`indic_en_male`, `CC-BY-4.0`).
+    - **#2 `tinyasr_hi` (`30.4 MB`, `Apache-2.0`):** Full `11.11 min` in **`30.86s` (`21.6× RT`)**, `619w`, `99.6%` Latin, `128` punct, `27` digits, Full TTS **`3.84 min`** (`indic_en_male`, `CC-BY-4.0`).
+    - **#3 `whisper_small` (`922.2 MB`, `MIT`):** `2.00 min` sample in `80.87s` (`1.5× RT`), `266w`, `100.0%` Latin, `62` punct, `9` digits, no loops.
+    - **#4 `indicconformer_hi` (`131.3 MB`, `MIT`):** `2.00 min` sample in `62.88s` (`1.9× RT`), `40w`, `0.0%` Latin (Hindi-only).
+  - **Strict English policy applied** across `src/baatcheet_lab/static/arena.html` and the master benchmark report (zero Hinglish).
 - **`2027-01-02 13:14 IST`:** **EXACT FULL `10.39 min` Apples-to-Apples Top-2 Comparison (`hi_01_call`, Stereo L/R) + BOTH FULL TTS WAVs Built!**
   - **🥇 #1 `Telegram TinyASR HI` (`30.4 MB`):** **`14.10s` (`44.2× RT`)**, `1,123w`, **`142` punct**, **`11` digits**, FULL TTS **`6.88 min`** (`18.90 MB`).
   - **🥈 #2 `IndicConformer-HI 120M` (`131.3 MB`):** `218.46s` (`2.85× RT` — **`15.5×` slower!**), `1,174w`, **`0` punct**, **`0` digits**, FULL TTS **`6.51 min`** (`17.88 MB`).

@@ -1,0 +1,113 @@
+{
+  "schema": "baatcheet.en_02_full_top2_compare.v1",
+  "generated_at": "2027-01-02T07:51:30.950860+00:00",
+  "clip_id": "en_02_call",
+  "duration_min": 11.11,
+  "license": "CC-BY-4.0",
+  "source": "datahiveai/english-conversations-sample",
+  "top2_lexical_agreement_pct": 44.4,
+  "models": [
+    {
+      "id": "tinyasr_en",
+      "name": "Telegram TinyASR v0.3.0 INT4 (EN/ES/IT/PT)",
+      "size_mb": 30.7,
+      "license": "Apache-2.0",
+      "window_min": 11.11,
+      "stt_time_s": 24.01,
+      "sec_per_min": 2.16,
+      "realtime_x": 27.8,
+      "channel_words": {
+        "Spk A (L)": 447,
+        "Spk B (R)": 571
+      },
+      "transcript_rel": "reports/full_transcripts/en_02_call_FULL_tinyasr_en.txt",
+      "words": 1018,
+      "en_tokens": 937,
+      "latin_pct": 100.0,
+      "punct": 246,
+      "digits": 62,
+      "is_loop": false,
+      "rank": 1
+    },
+    {
+      "id": "tinyasr_hi",
+      "name": "Telegram TinyASR v0.3.0 INT4 (HI/Hinglish)",
+      "size_mb": 30.4,
+      "license": "Apache-2.0",
+      "window_min": 11.11,
+      "stt_time_s": 30.86,
+      "sec_per_min": 2.78,
+      "realtime_x": 21.6,
+      "channel_words": {
+        "Spk A (L)": 209,
+        "Spk B (R)": 410
+      },
+      "transcript_rel": "reports/full_transcripts/en_02_call_FULL_tinyasr_hi.txt",
+      "words": 619,
+      "en_tokens": 566,
+      "latin_pct": 99.6,
+      "punct": 128,
+      "digits": 27,
+      "is_loop": false,
+      "rank": 2
+    },
+    {
+      "id": "whisper_small",
+      "name": "OpenAI Whisper-Small (244M, chunked 28s)",
+      "size_mb": 922.2,
+      "license": "MIT",
+      "window_min": 2.0,
+      "stt_time_s": 80.87,
+      "sec_per_min": 40.44,
+      "realtime_x": 1.5,
+      "preview": "Hello, please. Good afternoon. Okay. I am Yoshi 24 seven. If you want to make generational wealth is from the old. I think I'm using Not telegram on WhatsApp. Oh, sorry. You need to hold it in your wallet. Is he man-baiting? I've not seen Victor ask, sorry, th",
+      "words": 266,
+      "en_tokens": 238,
+      "latin_pct": 100.0,
+      "punct": 62,
+      "digits": 9,
+      "is_loop": false,
+      "rank": 3
+    },
+    {
+      "id": "indicconformer_hi",
+      "name": "AI4Bharat IndicConformer-HI (120M int8)",
+      "size_mb": 131.3,
+      "license": "MIT",
+      "window_min": 2.0,
+      "stt_time_s": 62.88,
+      "sec_per_min": 31.44,
+      "realtime_x": 1.9,
+      "preview": "हैलोलीस जनेरेश हुआ फ्र थे अभी अभी अभी अभी न टेलीग्रम बस मंद अव अ व तो सॉरी थे गो अस मस् व म व थे म ते हवे ब प्रॉब्लम हैलोत म था बे बेसे तोे ड् लॉकओ चेक",
+      "words": 40,
+      "en_tokens": 0,
+      "latin_pct": 0.0,
+      "punct": 0,
+      "digits": 0,
+      "is_loop": false,
+      "rank": 4
+    }
+  ],
+  "tts_top2": {
+    "tinyasr_en": {
+      "voice": "indic_en_male",
+      "engine": "Indic-Tiny TTS ONNX (CC-BY-4.0)",
+      "chunks": 23,
+      "tts_duration_s": 413.5,
+      "tts_duration_min": 6.89,
+      "build_time_s": 28.7,
+      "size_mb": 18.93,
+      "wav_rel": "data/audio/tts_compare/en_02_call_FULL_tinyasr_en_tts.wav"
+    },
+    "tinyasr_hi": {
+      "voice": "indic_en_male",
+      "engine": "Indic-Tiny TTS ONNX (CC-BY-4.0)",
+      "chunks": 14,
+      "tts_duration_s": 230.3,
+      "tts_duration_min": 3.84,
+      "build_time_s": 9.2,
+      "size_mb": 10.54,
+      "wav_rel": "data/audio/tts_compare/en_02_call_FULL_tinyasr_hi_tts.wav"
+    }
+  }
+}

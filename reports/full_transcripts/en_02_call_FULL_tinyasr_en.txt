@@ -1,5 +1,4 @@
-# English Call #2 (2-person stereo) (en_02_call)
-# Category: en | Duration: 11.11 min (666.5s) | Stereo L/R: True (corr=-0.002) | Model: tinyasr_en | Time: 18.07s (36.9x RT)
+# English Call #2 (en_02_call) | FULL 11.11 min | Model: tinyasr_en | Time: 24.01s
 # License: CC-BY-4.0 | Source: datahiveai/english-conversations-sample
 
 === Spk A (L) (447 words) ===

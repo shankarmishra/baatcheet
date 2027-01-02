@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Baatcheet — Clean STT Model Ranking Arena</title>
+  <title>Baatcheet — STT Model Ranking Arena</title>
   <style>
     :root {
       --bg: #f8f5f0; --surface: #ffffff; --ink: #1a1714; --muted: #6c635a;
@@ -41,21 +41,14 @@
     h2 { font-size: 16px; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     h3 { font-size: 14px; margin: 14px 0 6px; }
     .sub { color: var(--muted); font-size: 12.5px; margin: 0; }
-
-    /* 4-Model Roster Bar */
     .roster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
     @media (max-width: 900px) { .roster { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .roster { grid-template-columns: 1fr; } }
-    .m-chip {
-      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: #faf7f3;
-    }
+    .m-chip { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: #faf7f3; }
     .m-chip .title { font-weight: 800; font-size: 13px; color: var(--ink); }
     .m-chip .meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-
-    /* Main 2-column grid */
     .grid { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start; }
     @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
-
     .drop-zone {
       display: block; width: 100%; border: 2px dashed #cfc3b5; border-radius: 12px;
       padding: 13px 12px; text-align: center; background: #faf7f3; font-size: 12.5px;
@@ -64,18 +57,15 @@
     .drop-zone.drag { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     select { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 12.5px; font-weight: 700; color: var(--ink); }
-
     .filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 10px; }
     .chip { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
     .chip.active { background: var(--dark); color: #fff; border-color: var(--dark); }
-
     .clip-list { display: flex; flex-direction: column; gap: 7px; max-height: 540px; overflow-y: auto; padding-right: 4px; }
     .clip-item { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; cursor: pointer; background: #fff; transition: .12s; }
     .clip-item:hover { border-color: #cfc3b5; }
     .clip-item.selected { border-color: var(--accent); background: var(--accent-soft); }
     .clip-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; }
     .clip-bot { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-
     .badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
     .b-hi { background: #fff0e5; color: #c2410c; }
     .b-en { background: #e8f1ff; color: #1d4ed8; }
@@ -85,14 +75,9 @@
     .b-warn { background: var(--warn-bg); color: var(--warn-fg); }
     .b-err { background: var(--err-bg); color: var(--err-fg); }
     .b-info { background: var(--info-bg); color: var(--info-fg); }
-
     audio { width: 100%; height: 38px; margin-top: 8px; }
-
-    /* Ranked Model Output Rows */
     .out-list { display: flex; flex-direction: column; gap: 12px; }
-    .out-card {
-      border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #fff;
-    }
+    .out-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; background: #fff; }
     .out-card.rank1 { border-color: #16a34a; background: #f4fdf6; }
     .out-card.rank2 { border-color: #60a5fa; background: #f6faff; }
     .out-head {
@@ -105,8 +90,6 @@
       background: #faf7f3; border-radius: 10px; padding: 11px 13px; font-size: 13px; line-height: 1.55;
       max-height: 220px; overflow-y: auto; white-space: pre-wrap; word-break: break-word;
     }
-
-    /* Tables */
     .lb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 920px) { .lb-grid { grid-template-columns: 1fr; } }
     .table-wrap { overflow-x: auto; }
@@ -123,8 +106,8 @@
   <header>
     <div class="brand">
       <div class="dot">B</div>
-      <span>Baatcheet — STT Only Ranking Arena</span>
-      <span class="pill">4 Local STT Models · Zero Clutter</span>
+      <span>Baatcheet — STT Ranking Arena</span>
+      <span class="pill">4 Local STT Models · English UI</span>
     </div>
     <div class="nav" style="display:flex;gap:8px;flex-wrap:wrap;">
       <a href="/">← All Models Matrix</a>
@@ -133,47 +116,45 @@
   </header>
 
   <div class="wrap">
-    <!-- 4 STT MODELS ROSTER -->
     <div class="card">
-      <h1>Kaun-Kaun Se STT Models Compare Ho Rahe Hain? (Sirf STT — Clean View)</h1>
-      <p class="sub">Har stereo 2-person call automatically <b>Speaker A (Left)</b> aur <b>Speaker B (Right)</b> mein split hota hai taaki speech drop na ho.</p>
+      <h1>Speech-to-Text Model Comparison (STT Only)</h1>
+      <p class="sub">Dual-channel stereo calls are automatically split into <b>Speaker A (Left)</b> and <b>Speaker B (Right)</b> with anti-aliased 16 kHz resampling and peak normalization.</p>
       <div class="roster">
         <div class="m-chip">
-          <div class="title">1. Telegram TinyASR (HI/Hinglish)</div>
-          <div class="meta"><code>hi-mr-ur.tzf.gz</code> · 30.4 MB · Apache-2.0<br/>Digits, punctuation &amp; English words in Hindi!</div>
+          <div class="title">1. Telegram TinyASR (HI / Code-Mix)</div>
+          <div class="meta"><code>hi-mr-ur.tzf.gz</code> · 30.4 MB · Apache-2.0<br/>Preserves digits, punctuation, and English words.</div>
         </div>
         <div class="m-chip">
-          <div class="title">2. Telegram TinyASR (EN/ES/IT/PT)</div>
-          <div class="meta"><code>en-es-it-pt.tzf.gz</code> · 30.7 MB · Apache-2.0<br/>Ultra-fast English &amp; Italian CPU decoding.</div>
+          <div class="title">2. Telegram TinyASR (EN / ES / IT / PT)</div>
+          <div class="meta"><code>en-es-it-pt.tzf.gz</code> · 30.7 MB · Apache-2.0<br/>Fast local English and Italian CPU decoding.</div>
         </div>
         <div class="m-chip">
           <div class="title">3. AI4Bharat IndicConformer-HI</div>
-          <div class="meta"><code>120M int8 ONNX</code> · 131.3 MB · MIT<br/>Hindi-only model (good fallback for single words).</div>
+          <div class="meta"><code>120M int8 ONNX</code> · 131.3 MB · MIT<br/>Hindi-only CTC model (fallback for short words).</div>
         </div>
         <div class="m-chip">
           <div class="title">4. OpenAI Whisper-Small</div>
-          <div class="meta"><code>244M PyTorch</code> · 922.2 MB · MIT<br/>Multilingual, 28s chunked + loop guard enabled.</div>
+          <div class="meta"><code>244M PyTorch</code> · 922.2 MB · MIT<br/>Multilingual, 28s chunked with repetition guard.</div>
         </div>
       </div>
     </div>
 
-    <!-- PICK / UPLOAD + SIDE-BY-SIDE STT OUTPUT -->
     <div class="grid">
       <div class="card">
-        <h2><span>1. Audio Chuno (10 Long Calls)</span></h2>
+        <h2><span>1. Select or Upload Audio (10 Long Calls)</span></h2>
         <label class="drop-zone" id="dropZone">
-          <b>📁 Apna Audio Upload Karo</b><br/>WAV / MP3 / M4A / OGG (drag &amp; drop ya click)
+          <b>Upload Custom Audio</b><br/>WAV / MP3 / M4A / OGG (drag &amp; drop or click)
           <input type="file" id="fileUpload" accept="audio/*" style="display:none;" />
         </label>
         <div class="row" style="margin-bottom:8px;">
           <select id="uploadCat" title="Leaderboard category">
             <option value="hi">Hindi</option>
             <option value="en">English</option>
-            <option value="hinglish">Hinglish</option>
-            <option value="other">Other Lang</option>
+            <option value="hinglish">Code-Mixed (HI-EN)</option>
+            <option value="other">Other Language</option>
           </select>
-          <select id="customLang" title="Whisper language hint">
-            <option value="auto">Auto Lang</option>
+          <select id="customLang" title="Language hint">
+            <option value="auto">Auto Language</option>
             <option value="hi">hi</option>
             <option value="en">en</option>
             <option value="it">it</option>
@@ -185,7 +166,7 @@
           <button class="chip active" data-cat="all">All (10)</button>
           <button class="chip" data-cat="hi">Hindi (3)</button>
           <button class="chip" data-cat="en">English (3)</button>
-          <button class="chip" data-cat="hinglish">Hinglish (2)</button>
+          <button class="chip" data-cat="hinglish">HI-EN (2)</button>
           <button class="chip" data-cat="other">Other (2)</button>
         </div>
         <div class="clip-list" id="clipList">Loading 10 calls…</div>
@@ -194,7 +175,7 @@
       <div>
         <div class="card">
           <h2>
-            <span id="selTitle">Select any audio on the left</span>
+            <span id="selTitle">Select any audio recording on the left</span>
             <span id="selBadges"></span>
           </h2>
           <audio id="srcAudio" controls preload="none"></audio>
@@ -203,38 +184,37 @@
               <option value="60">First 1 min (Fastest — 4 models)</option>
               <option value="120" selected>First 2 min (Balanced)</option>
               <option value="300">First 5 min</option>
-              <option value="0">FULL Call (6–55 min)</option>
+              <option value="0">Full Call (6–55 min)</option>
             </select>
             <label style="font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
               <input type="checkbox" id="chkWhisper" checked /> Include Whisper-Small
             </label>
-            <button class="btn primary" id="btnRunAll" disabled>▶ Run All 4 STT Models</button>
+            <button class="btn primary" id="btnRunAll" disabled>Run All 4 STT Models</button>
           </div>
-          <p id="runStatus" class="sub" style="margin-top:8px;font-weight:600;">Click a call → Run All 4 STT Models → exact output &amp; #1–#4 rank appear below.</p>
+          <p id="runStatus" class="sub" style="margin-top:8px;font-weight:600;">Choose a recording and click Run All 4 STT Models to compare outputs and rankings.</p>
         </div>
 
         <div class="card">
           <h2>
-            <span>2. Har Model Ka Output (#1 → #4 Ranked)</span>
+            <span>2. Model Outputs (Ranked #1 to #4)</span>
             <span id="runMeta" class="sub" style="font-weight:700;"></span>
           </h2>
           <div class="out-list" id="sttResults">
-            <div class="empty">Abhi koi audio run nahi hua — left se koi call select karo (ya upload karo) aur <b>▶ Run All 4 STT Models</b> dabao. Niche saved Leaderboard mein already tested calls dikh rahe hain!</div>
+            <div class="empty">No active run selected. Select a call on the left or inspect a saved run in the leaderboard below.</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- CLEAN PER-LANGUAGE LEADERBOARD -->
     <div class="card">
       <h2>
-        <span>3. Overall Per-Language Ranking Board (#1 → #4)</span>
-        <button class="btn" id="btnRefreshRank" style="padding:5px 12px;font-size:12px;">↻ Refresh Leaderboard</button>
+        <span>3. Per-Language Ranking Leaderboard (#1 to #4)</span>
+        <button class="btn" id="btnRefreshRank" style="padding:5px 12px;font-size:12px;">Refresh Leaderboard</button>
       </h2>
-      <p class="sub" style="margin-bottom:12px;">Unscripted real calls ke paas reference transcript nahi hota, isliye hum honest <b>Agreement % (no ref)</b>, <b>Avg Words</b>, <b>Speed (s/min audio &amp; × RT)</b>, aur <b>Loop count</b> dikhate hain — zero fake %!</p>
+      <p class="sub" style="margin-bottom:12px;">Unscripted real telephone recordings have no ground-truth reference transcript. Metrics shown are honest <b>Cross-Model Agreement % (no ref)</b>, <b>Average Words</b>, <b>Processing Speed (s/min &amp; × RT)</b>, and <b>Repetition Loop Count</b>.</p>
       <div class="lb-grid" id="lbGrid"><div class="empty">Loading saved rankings…</div></div>
 
-      <h3>4. Tested Audios History (Click Any Row to View Exact Saved Output Previews)</h3>
+      <h3>4. Saved Benchmark History</h3>
       <div class="table-wrap" id="runsTable"><div class="empty">Loading…</div></div>
     </div>
   </div>
@@ -250,7 +230,7 @@
     const CAT = {
       hi: ["b-hi", "Hindi"],
       en: ["b-en", "English"],
-      hinglish: ["b-hinglish", "Hinglish"],
+      hinglish: ["b-hinglish", "HI-EN Mix"],
       other: ["b-other", "Other"],
       custom: ["b-info", "Custom"],
     };
@@ -268,7 +248,7 @@
           </div>
           <div class="clip-bot">
             <span><b>${c.duration_min} min</b> · ${c.size_mb} MB</span>
-            <span>${tested ? `<span class="badge b-ok">✓ Ranked</span>` : `<code>${esc(c.id)}</code>`}</span>
+            <span>${tested ? `<span class="badge b-ok">Ranked</span>` : `<code>${esc(c.id)}</code>`}</span>
           </div>
         </div>`;
       }).join("");
@@ -282,13 +262,13 @@
       document.getElementById("runMeta").textContent = `${data.duration_min}m tested (of ${(data.full_duration_s/60).toFixed(1)}m) · ${stereoNote}`;
       const results = data.results || [];
       document.getElementById("sttResults").innerHTML = results.map(r => {
-        const medal = r.rank === 1 ? "🥇 #1 BEST" : r.rank === 2 ? "🥈 #2" : r.rank === 3 ? "🥉 #3" : `#${r.rank}`;
+        const medal = r.rank === 1 ? "#1 BEST" : `#${r.rank}`;
         const cls = r.rank === 1 ? "rank1" : (r.rank === 2 ? "rank2" : "");
         const txt = r.text != null ? r.text : (r.text_preview || "");
         const accBadge = data.has_ref
           ? `<span class="badge b-ok">Word ${r.word_acc_pct}%</span>`
           : (r.agreement_pct != null ? `<span class="badge b-info">Agree ${r.agreement_pct}%</span>` : `<span class="badge b-warn">No ref</span>`);
-        const loopBadge = r.is_loop ? `<span class="badge b-err">⚠ Loop</span>` : "";
+        const loopBadge = r.is_loop ? `<span class="badge b-err">Loop</span>` : "";
         return `<div class="out-card ${cls}">
           <div class="out-head">
             <div class="out-title">
@@ -297,7 +277,7 @@
               <small style="color:var(--muted);font-weight:600;">(${esc(r.license)} · ${r.size_mb} MB)</small>
             </div>
             <div class="out-stats">
-              <span class="badge b-warn">⏱ ${r.latency_s}s (${r.sec_per_min_audio}s/min · ${r.realtime_x || "?"}× RT)</span>
+              <span class="badge b-warn">${r.latency_s}s (${r.sec_per_min_audio}s/min · ${r.realtime_x || "?"}× RT)</span>
               <span class="badge b-info">${r.words} words · ${r.en_tokens} EN</span>
               ${accBadge} ${loopBadge}
             </div>
@@ -318,14 +298,13 @@
       document.getElementById("srcAudio").src = `/api/audio?path=${encodeURIComponent(c.audio_rel)}`;
       document.getElementById("btnRunAll").disabled = false;
 
-      // Show saved result immediately if this call was already tested!
       const hit = savedRuns.find(r => r.clip_id === c.id);
       if (hit) {
         renderModelOutputs(hit);
-        document.getElementById("runStatus").textContent = `Showing saved ranking for ${c.id} (${hit.duration_min}m tested). Click Run to re-test with another window.`;
+        document.getElementById("runStatus").textContent = `Showing saved ranking for ${c.id} (${hit.duration_min}m tested). Click Run to re-evaluate with another window.`;
       } else {
         document.getElementById("runMeta").textContent = "";
-        document.getElementById("sttResults").innerHTML = `<div class="empty">Click <b>▶ Run All 4 STT Models</b> above to compare outputs &amp; rank #1 → #4.</div>`;
+        document.getElementById("sttResults").innerHTML = `<div class="empty">Click <b>Run All 4 STT Models</b> above to compare outputs and rankings.</div>`;
         document.getElementById("runStatus").textContent = `Ready — ${c.id} (${c.duration_min} min).`;
       }
     }
@@ -337,7 +316,7 @@
       const incW = document.getElementById("chkWhisper").checked;
       btn.disabled = true;
       status.innerHTML = `<span class="spinner"></span> Running ${incW ? 4 : 3} STT models sequentially (stereo L/R auto-split)…`;
-      document.getElementById("sttResults").innerHTML = `<div class="empty"><span class="spinner"></span> Comparing outputs across all models (${maxSec > 0 ? (maxSec/60) + " min" : "FULL call"})…</div>`;
+      document.getElementById("sttResults").innerHTML = `<div class="empty"><span class="spinner"></span> Evaluating models (${maxSec > 0 ? (maxSec/60) + " min" : "full call"})…</div>`;
 
       try {
         let resp;
@@ -360,7 +339,7 @@
         const data = await resp.json();
         if (data.error) throw new Error(data.error);
         renderModelOutputs(data);
-        status.textContent = `Done! Ranked ${data.results.length} STT models and updated Leaderboard below.`;
+        status.textContent = `Completed. Ranked ${data.results.length} STT models and updated leaderboard below.`;
         await loadRankings();
       } catch (e) {
         status.textContent = "Error: " + e.message;
@@ -378,7 +357,7 @@
         const lb = d.leaderboard || {};
         const order = ["hi", "en", "hinglish", "other", "custom"].filter(k => lb[k]);
         if (!order.length) {
-          document.getElementById("lbGrid").innerHTML = `<div class="empty">Abhi benchmark chal raha hai — thodi der mein <b>↻ Refresh Leaderboard</b> dabao!</div>`;
+          document.getElementById("lbGrid").innerHTML = `<div class="empty">No benchmark runs saved yet.</div>`;
           document.getElementById("runsTable").innerHTML = `<div class="empty">No runs saved yet.</div>`;
           return;
         }
@@ -405,14 +384,14 @@
         }).join("");
 
         document.getElementById("runsTable").innerHTML = `<table>
-          <thead><tr><th>Audio</th><th>Lang</th><th>Tested</th><th>#1 Winner</th><th>#1–#4 Comparison (Time · Words · Agree)</th><th>View</th></tr></thead>
+          <thead><tr><th>Audio</th><th>Language</th><th>Tested</th><th>#1 Winner</th><th>#1–#4 Comparison (Time · Words · Agree)</th><th>View</th></tr></thead>
           <tbody>${savedRuns.map((run, idx) => `<tr>
             <td><b>${esc(run.clip_label)}</b><br/><small><code>${esc(run.clip_id)}</code></small></td>
-            <td><span class="badge ${(CAT[run.category]||["b-info"])[0]}">${esc(run.category)}</span></td>
+            <td><span class="badge ${(CAT[run.category]||["b-info"])[0]}">${esc((CAT[run.category]||["",run.category])[1])}</span></td>
             <td><b>${run.duration_min}m</b><br/><small>${run.is_dual_stereo ? "L/R" : "Mono"}</small></td>
             <td><b>${esc(run.winner_id || "—")}</b></td>
             <td style="font-size:12px;">${(run.results || []).map(r => `<b>#${r.rank} ${esc(r.id)}</b>: ${r.latency_s}s (${r.words}w${r.agreement_pct != null ? `, ${r.agreement_pct}%` : ""}${r.is_loop ? ", LOOP" : ""})`).join("<br/>")}</td>
-            <td><button class="btn" style="padding:4px 10px;font-size:11.5px;" data-view-run="${idx}">See Output</button></td>
+            <td><button class="btn" style="padding:4px 10px;font-size:11.5px;" data-view-run="${idx}">View Output</button></td>
           </tr>`).join("")}</tbody></table>`;
 
         document.querySelectorAll("[data-view-run]").forEach(b => {
@@ -438,7 +417,7 @@
       document.getElementById("selBadges").innerHTML = `<span class="badge b-info">${(f.size/1048576).toFixed(2)} MB</span>`;
       document.getElementById("srcAudio").src = URL.createObjectURL(f);
       document.getElementById("btnRunAll").disabled = false;
-      document.getElementById("runStatus").textContent = `Loaded ${f.name} — pick window & click Run All 4 STT Models!`;
+      document.getElementById("runStatus").textContent = `Loaded ${f.name}. Choose a window and click Run All 4 STT Models.`;
     }
 
     const dz = document.getElementById("dropZone");

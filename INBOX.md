@@ -14,6 +14,15 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 12:21 IST`:** **Interactive `STT → TTS Live Arena` LIVE (`http://127.0.0.1:8787/arena`) + Full 10-Clip Multi-Language Benchmark (`3 HI · 3 EN · 2 Hinglish · 2 Extra`, `412/412` pytest PASS!)**
+  - **10 Legal Clips (`reports/arena_10_manifest.json`):** `3` Hindi (`CC-BY-4.0`), `3` English (`CC-BY-4.0`), `2` Real Hinglish (`Apache-2.0`, `addyo07/noisy-hinglish-asr`), `1` Indian EN Digit (`CC0-1.0`), `1` Real Phone Call (`CC-BY-4.0`). Plus browser **Upload WAV/MP3** + **Live Mic Record**!
+  - **4 Local STT Models Compared Head-to-Head (`reports/arena_10_results.json`):**
+    - **Hindi (3):** 🏆 **`TinyASR HI` `82.6%` (`349ms`)** > `IndicConformer-HI` `74.8%` (`3,541ms`) > `Whisper-Small` `24.6%` (`12,497ms`)
+    - **English (3):** 🏆 **`TinyASR EN` `100.0%` (`127ms`)** = `Whisper-Small` `100.0%` (`3,565ms`, `28×` slower) > `TinyASR HI` `95.2%` (`263ms`) > `IndicConformer-HI` `0.0%`
+    - **Hinglish (2):** 🏆 **`TinyASR HI` `76.4%` (`219ms`)** (keeps `mail`, `send`, `button`, `click`, `slide`, `transition`!) > `Whisper-Small` `31.8%` (`25.6s`, looped `44s` on #2!) > `IndicConformer-HI` `26.1%` (`1,894ms`)
+    - **Extra:** On single-word `"ten"`, `TinyASR` dropped empty while `IndicConformer-HI` wrote `"तेन"` and `Whisper-Small` wrote `"10."` (confirms our auto-fallback design!). On 18s real phone call, `TinyASR HI` (`448ms`) beat `Whisper-Small` (`42.3s` loop!).
+  - **TTS Round-Trip:** `8/8` local voices (`Indic-Tiny HI/EN` + `Kokoro`) verified OK on winning Hindi, English, and Hinglish STT outputs + sequential **"Play All One-by-One"** player + persistent `data/arena_votes.jsonl`.
+  - **Added Whisper loop guard** (`max_new_tokens=128, no_repeat_ngram_size=3`) in `arena_api.py`.
 - **`2027-01-02 12:10 IST`:** **10 Real 2-Person Hindi/Hinglish Phone Calls (`CC-BY-4.0`, `108.0 min` total) Downloaded + Stereo L/R Split Recovery (`138w → 412w`, `3.0×`!!) LIVE on `http://127.0.0.1:8787/`!**
   - Source: `datahiveai/hindi-conversations-sample` (`CC-BY-4.0` — 100% legal alternative to arbitrary YouTube scraping per `docs/DATA_RIGHTS_REGISTER.md`).
   - Saved locally (gitignored): `data/audio/ccby_conversations_10/hi_000001..000010.mp3` + `first45s.wav` + `first45s_L.wav` + `first45s_R.wav`.

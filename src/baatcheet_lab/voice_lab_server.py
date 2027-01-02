@@ -1890,6 +1890,19 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
             if path in ("/", "/index.html"):
                 self._send_file(STATIC_DIR / "index.html", "text/html; charset=utf-8")
                 return
+            if path in ("/arena", "/arena.html"):
+                self._send_file(STATIC_DIR / "arena.html", "text/html; charset=utf-8")
+                return
+            if path == "/api/arena/clips":
+                from baatcheet_lab.arena_api import list_arena_clips
+
+                self._send_json(list_arena_clips())
+                return
+            if path == "/api/arena/votes":
+                from baatcheet_lab.arena_api import get_votes_summary
+
+                self._send_json(get_votes_summary())
+                return
             if path == "/assets/baatcheet-logo.svg":
                 self._send_file(LOGO_PATH, "image/svg+xml")
                 return
@@ -1974,6 +1987,7 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                 target = (REPO_ROOT / rel).resolve()
                 allowed_roots = (
                     (REPO_ROOT / "data" / "audio" / "processed").resolve(),
+                    (REPO_ROOT / "data" / "audio" / "arena_10").resolve(),
                     (REPO_ROOT / "data" / "audio" / "ccby_conversations_10").resolve(),
                 )
                 if not any(root in target.parents for root in allowed_roots) or not target.is_file():
@@ -1989,6 +2003,129 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
             length = int(self.headers.get("Content-Length") or "0")
             body_bytes = self.rfile.read(length) if length > 0 else b"{}"
             ctype = (self.headers.get("Content-Type") or "").lower()
+
+            if parsed.path == "/api/arena/stt":
+                from baatcheet_lab.arena_api import resolve_arena_clip, run_all_stt
+                from email.parser import BytesParser
+                from email import policy as email_policy
+
+                try:
+                    raw_audio = b""
+                    filename = "clip.wav"
+                    lang_hint = "auto"
+                    ref_text = ""
+                    if ctype.startswith("multipart/form-data"):
+                        raw_msg = (
+                            f"Content-Type: {self.headers.get('Content-Type')}\r\nMIME-Version: 1.0\r\n\r\n".encode("utf-8")
+                            + body_bytes
+                        )
+                        msg = BytesParser(policy=email_policy.default).parsebytes(raw_msg)
+                        for part in msg.iter_parts():
+                            name = part.get_param("name", header="content-disposition")
+                            if name == "file":
+                                raw_audio = part.get_payload(decode=True) or b""
+                                filename = part.get_filename() or "upload.wav"
+                            elif name == "lang_hint":
+                                lang_hint = (part.get_content() or "auto").strip()
+                            elif name == "ref_text":
+                                ref_text = (part.get_content() or "").strip()
+                    else:
+                        req_obj = json.loads(body_bytes.decode("utf-8"))
+                        cid = str(req_obj.get("clip_id") or "").strip()
+                        lang_hint = str(req_obj.get("lang_hint") or "auto").strip()
+                        ref_text = str(req_obj.get("ref_text") or "").strip()
+                        if cid:
+                            clip = resolve_arena_clip(cid)
+                            if not clip:
+                                self._send_json({"error": f"Unknown arena clip: {cid}"}, 404)
+                                return
+                            ap = (REPO_ROOT / clip["audio_rel"]).resolve()
+                            if not ap.is_file():
+                                self._send_json({"error": f"Audio file missing: {clip['audio_rel']}"}, 404)
+                                return
+                            raw_audio = ap.read_bytes()
+                            filename = ap.name
+                            if not ref_text:
+                                ref_text = str(clip.get("ref_text") or "")
+                            if lang_hint == "auto":
+                                lang_hint = str(clip.get("lang_hint") or "auto")
+                        elif req_obj.get("audio_b64"):
+                            raw_audio = base64.b64decode(str(req_obj["audio_b64"]))
+                    if not raw_audio:
+                        self._send_json({"error": "No audio provided"}, 400)
+                        return
+                    self._send_json(run_all_stt(raw_audio, filename=filename, lang_hint=lang_hint, ref_text=ref_text))
+                except Exception as exc:
+                    self._send_json({"error": f"Arena STT failed: {exc}"}, 500)
+                return
+
+            if parsed.path == "/api/arena/tts":
+                from baatcheet_lab.arena_api import detect_text_lang, list_arena_tts_voices
+
+                try:
+                    req_obj = json.loads(body_bytes.decode("utf-8"))
+                    text = str(req_obj.get("text") or "").strip()
+                    if not text:
+                        self._send_json({"error": "Missing text"}, 400)
+                        return
+                    lang_hint = str(req_obj.get("lang_hint") or "auto").strip().lower()
+                    scope = str(req_obj.get("scope") or "top4").strip().lower()
+                    speed = float(req_obj.get("speed") if req_obj.get("speed") is not None else 0.96)
+                    det_lang = detect_text_lang(text)
+                    eff_lang = det_lang if lang_hint == "auto" else ("hi" if det_lang in ("hi", "hi-en") else lang_hint)
+                    voices = list_arena_tts_voices("en" if eff_lang == "en" else "hi")
+                    if scope == "top4":
+                        voices = voices[:4]
+                    norm_text = normalize_for_tts(text).normalized_text or text
+                    indic_tts = get_indic_tiny_tts()
+                    kokoro_tts = get_kokoro_tts()
+                    out = []
+                    for v in voices:
+                        vid = v["id"]
+                        t0 = time.perf_counter()
+                        try:
+                            if v["engine"] == "indic_tiny":
+                                if not indic_tts.is_available():
+                                    raise RuntimeError("Indic-Tiny TTS unavailable")
+                                res = indic_tts.synthesize_wav(text, voice=vid, speed=speed, normalize=True)
+                            else:
+                                if not kokoro_tts.is_available():
+                                    raise RuntimeError("Kokoro ONNX unavailable")
+                                res = kokoro_tts.synthesize_wav(text, voice=vid, speed=speed, normalize=True)
+                            dt_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+                            out.append(
+                                {
+                                    **v,
+                                    "latency_ms": dt_ms,
+                                    "duration_s": round(float(res.get("duration_sec") or 0.0), 2),
+                                    "normalized_text": res.get("normalized_text") or norm_text,
+                                    "audio_b64_wav": base64.b64encode(res["wav_bytes"]).decode("ascii"),
+                                }
+                            )
+                        except Exception as exc:
+                            out.append({**v, "latency_ms": 0, "error": str(exc)})
+                    self._send_json(
+                        {
+                            "text": text,
+                            "detected_lang": det_lang,
+                            "effective_lang": eff_lang,
+                            "scope": scope,
+                            "results": out,
+                        }
+                    )
+                except Exception as exc:
+                    self._send_json({"error": f"Arena TTS failed: {exc}"}, 500)
+                return
+
+            if parsed.path == "/api/arena/vote":
+                from baatcheet_lab.arena_api import record_vote
+
+                try:
+                    req_obj = json.loads(body_bytes.decode("utf-8"))
+                    self._send_json(record_vote(req_obj))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, 400)
+                return
 
             if parsed.path == "/api/wake/score":
                 det = get_wake_detector()

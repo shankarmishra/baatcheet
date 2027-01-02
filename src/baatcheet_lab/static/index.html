@@ -77,6 +77,18 @@
     .stat { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; }
     .stat .k { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
     .stat .v { font-size: 24px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+    th { text-align: left; background: #141210; color: #fff; padding: 9px 10px; font-weight: 700; white-space: nowrap; }
+    td { padding: 8px 10px; border-bottom: 1px solid #EAE2D8; vertical-align: top; }
+    tr:nth-child(even) td { background: #FAF7F3; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .badge.ok { background: #DCFCE7; color: #166534; }
+    .badge.warn { background: #FEF3C7; color: #92400E; }
+    .badge.bad { background: #FEE2E2; color: #991B1B; }
+    .badge.info { background: #DBEAFE; color: #1E40AF; }
+    .bar { height: 8px; border-radius: 999px; background: #EAE2D8; overflow: hidden; margin-top: 4px; min-width: 90px; }
+    .bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--ember-a), var(--ember-b)); }
     @media (max-width: 820px) { .grid2, .stat-row { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -88,9 +100,10 @@
       <span class="pill">Private Localhost Only</span>
     </div>
     <nav class="tabs">
-      <button class="tab active" data-tab="tts">1. TTS Pronunciation</button>
-      <button class="tab" data-tab="stt">2. STT Accuracy Lab</button>
-      <button class="tab" data-tab="chat">3. Auto-Switch Chat</button>
+      <button class="tab active" data-tab="matrix">All Models &amp; Languages</button>
+      <button class="tab" data-tab="tts">TTS Pronunciation</button>
+      <button class="tab" data-tab="stt">STT Accuracy Lab</button>
+      <button class="tab" data-tab="chat">Auto-Switch Chat</button>
     </nav>
   </header>
 
@@ -101,8 +114,52 @@
       <div class="stat"><div class="k">GPU Accuracy Status</div><div class="v" id="stAcc" style="font-size:17px;">Awaiting Kaggle Run</div></div>
     </div>
 
+    <!-- TAB 0: ALL MODELS & LANGUAGES MATRIX -->
+    <section class="view active" id="view-matrix">
+      <div class="card">
+        <h1>All Models &amp; Multi-Language Accuracy Matrix</h1>
+        <p class="sub">100% real measured numbers across every model (STT, TTS, OCR, Brain, Wake) and active language (<strong>Hindi · Hinglish · Indian English</strong>). Zero fabricated metrics.</p>
+        <div class="row">
+          <button class="btn ember" id="btnRefreshMatrix">Refresh Live Matrix</button>
+          <span id="matrixTimestamp" style="font-size:12px; color:var(--muted);">Loading…</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>1. STT 206-Clip Benchmark — Telegram TinyASR vs IndicConformer vs Qwen3 vs Whisper</h3>
+        <div class="table-wrap" id="mxStt206">Loading…</div>
+        <p class="sub" id="mxExtraLangs" style="margin:10px 0 0; font-size:12px;"></p>
+      </div>
+
+      <div class="card">
+        <h3>2. Live Multi-Language STT Round-Trip Summary (Multiple Tests per Language!)</h3>
+        <div class="table-wrap" id="mxLangSum">Loading…</div>
+      </div>
+
+      <div class="card">
+        <h3>3. TTS Voices &amp; Pronunciation Accuracy (Indic-Tiny vs Kokoro)</h3>
+        <div class="table-wrap" id="mxTts">Loading…</div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>4. 6-Stage Offline OCR (Textract-Style)</h3>
+          <div id="mxOcr" style="font-size:13px;">Loading…</div>
+        </div>
+        <div class="card">
+          <h3>5. AI Brain &amp; Wake Word (Private)</h3>
+          <div id="mxBrainWake" style="font-size:13px;">Loading…</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>6. Every Single Live Multi-Language Test Transcript (14 Prompts!)</h3>
+        <div class="table-wrap" id="mxLiveRows">Loading…</div>
+      </div>
+    </section>
+
     <!-- TAB 1: TTS -->
-    <section class="view active" id="view-tts">
+    <section class="view" id="view-tts">
       <div class="card">
         <h1>Test Pronunciation &amp; Text Brain (T1)</h1>
         <p class="sub">Type any Hindi, Hinglish, or English sentence. Inspect normalized speech text, phonemes, hear a quick voice preview, and save ratings for future DPO training.</p>
@@ -279,9 +336,85 @@
       log.scrollTop = log.scrollHeight;
     };
 
+    function pctBadge(v) {
+      if (v == null) return '<span class="badge info">N/A</span>';
+      const cls = v >= 90 ? "ok" : (v >= 80 ? "warn" : "bad");
+      return `<span class="badge ${cls}">${v}%</span><div class="bar"><i style="width:${Math.min(100, Math.max(0, v))}%"></i></div>`;
+    }
+
+    async function loadMatrix() {
+      try {
+        const m = await (await fetch("/api/matrix")).json();
+        if (m.error) { document.getElementById("matrixTimestamp").textContent = m.error; return; }
+        document.getElementById("matrixTimestamp").textContent = `Last measured: ${m.generated_at}`;
+        document.getElementById("mxExtraLangs").textContent =
+          "Additional TinyASR pack languages (unbenchmarked locally): " + (m.extra_tinyasr_pack_langs || []).join(" · ");
+
+        document.getElementById("mxStt206").innerHTML = `<table>
+          <thead><tr><th>Model</th><th>License / Size</th><th>Device</th><th>Overall</th><th>HI (200)</th><th>HI Non-Empty</th><th>EN (4)</th><th>EN-IN (2)</th><th>Speed</th><th>Honest Notes</th></tr></thead>
+          <tbody>${(m.stt_scoreboard_206 || []).map(r => `<tr>
+            <td><b>${r.model}</b></td><td>${r.license}<br/><small>${r.size_mb} MB</small></td><td>${r.device}</td>
+            <td>${pctBadge(r.overall_word_pct)}</td><td>${pctBadge(r.hi_word_pct)}</td><td>${pctBadge(r.hi_nonempty_word_pct)}</td>
+            <td>${pctBadge(r.en_word_pct)}</td><td>${pctBadge(r.en_in_word_pct)}</td><td><b>${r.speed}</b></td><td style="font-size:11.5px;">${r.notes}</td>
+          </tr>`).join("")}</tbody></table>`;
+
+        document.getElementById("mxLangSum").innerHTML = `<table>
+          <thead><tr><th>Language</th><th>Tests</th><th>TinyASR Avg</th><th>TinyASR Speed</th><th>IndicConformer-HI Avg</th><th>Indic Speed</th></tr></thead>
+          <tbody>${(m.live_lang_summary || []).map(r => `<tr>
+            <td><b>${r.label}</b> <code>(${r.lang})</code></td><td>${r.tests}</td>
+            <td>${pctBadge(r.tinyasr_avg_pct)}</td><td><b>${r.tinyasr_avg_ms} ms</b></td>
+            <td>${pctBadge(r.indic_avg_pct)}</td><td>${r.indic_avg_ms != null ? r.indic_avg_ms + " ms" : "—"}</td>
+          </tr>`).join("")}</tbody></table>`;
+
+        document.getElementById("mxTts").innerHTML = `<table>
+          <thead><tr><th>Voice</th><th>Engine / Size</th><th>License</th><th>Role</th><th>Verified Score</th></tr></thead>
+          <tbody>${(m.tts_summary || []).map(r => `<tr>
+            <td><code><b>${r.voice}</b></code></td><td>${r.engine} (${r.size_mb} MB)</td><td>${r.license}</td>
+            <td><span class="badge ${r.role.includes('DEFAULT') ? 'ok' : (r.role.includes('Legacy') ? 'bad' : 'info')}">${r.role}</span></td><td>${r.score}</td>
+          </tr>`).join("")}</tbody></table>`;
+
+        const o = m.ocr_summary || {};
+        const fc = o.flat_clean || {}, td = o.tilted_desk || {}, lg = o.layout_graph || {};
+        const cats = Object.entries(o.by_category || {}).map(([k, v]) =>
+          `<li><code>${k}</code>: <b>${v.ordered_char_pct}%</b> Char / <b>${v.ordered_word_pct}%</b> Word (${v.kv_pairs} KV, ${v.tables} tbl)</li>`
+        ).join("");
+        document.getElementById("mxOcr").innerHTML = `
+          <p><b>Pipeline:</b> ${o.pipeline || ""}</p>
+          <ul style="padding-left:18px; margin:6px 0;">
+            <li><b>Flat Clean (24 docs):</b> ${fc.before_char_pct}% Char / ${fc.before_word_pct}% Word (<b>${fc.warped_count}/24</b> false warps!)</li>
+            <li><b>Tilted Phone Photo:</b> ${td.before_char_pct}% → <b>${td.after_char_pct}% (+${td.char_delta_pts} pts!)</b> · ${td.before_word_pct}% → <b>${td.after_word_pct}% (+${td.word_delta_pts} pts!)</b></li>
+            <li><b>Layout Graph:</b> <b>${lg.total_kv_pairs_extracted} KV pairs</b> · <b>${lg.total_tables_detected} tables</b> · <b>${lg.avg_graph_ms} ms/doc</b></li>
+            <li><b>GST/₹ Verifier:</b> GSTIN ${lg.gstin_pass} pass / ${lg.gstin_review} review · Math ${lg.math_pass} pass / ${lg.math_review} review · ₹→7 caught: <b>${lg.rupee_confusion_suspects}</b></li>
+            ${cats}
+          </ul>`;
+
+        const bw = m.brain_summary || {}, w = m.wake_summary || {};
+        const v8 = bw.lora_v8 || {};
+        document.getElementById("mxBrainWake").innerHTML = `
+          <p><b>Wake Word:</b> <code>${w.model}</code> (${w.size_mb} MB) · F1 <b>${w.f1_pct}%</b> · AUC <b>${w.auc}</b></p>
+          <p><b>Brain v8 LoRA (294 eval):</b> JSON <b>${v8.valid_json_pct}%</b> · Action <b>${v8.action_accuracy_pct}%</b> · Negation <b>${v8.negation_accuracy_pct}%</b> · Screen <b>${v8.screen_action_accuracy_pct}%</b> · Safety <b>${v8.safety_refusal_accuracy_pct}%</b></p>
+          <table><thead><tr><th>Local Ollama</th><th>JSON</th><th>Action</th><th>ReplyLang</th><th>Speed</th></tr></thead>
+          <tbody>${(bw.local_4model || []).map(b => `<tr>
+            <td><b>${b.model}</b></td><td>${b.json_pct}%</td><td>${b.action_pct}%</td><td>${b.reply_lang_pct}%</td><td>${b.avg_s}s</td>
+          </tr>`).join("")}</tbody></table>`;
+
+        document.getElementById("mxLiveRows").innerHTML = `<table>
+          <thead><tr><th>Lang</th><th>Voice</th><th>Reference</th><th>TinyASR Output</th><th>IndicConformer-HI</th></tr></thead>
+          <tbody>${(m.live_multi_tests || []).map(r => `<tr>
+            <td><code>${r.lang}</code></td><td><code>${r.voice}</code></td><td>${r.ref}</td>
+            <td>${pctBadge(r.tinyasr_acc_pct)}<br/><small>${r.tinyasr_ms}ms · ${r.tinyasr_hyp || "<i>(empty)</i>"}</small></td>
+            <td>${r.indic_acc_pct != null ? pctBadge(r.indic_acc_pct) + `<br/><small>${r.indic_ms}ms · ${r.indic_hyp}</small>` : "—"}</td>
+          </tr>`).join("")}</tbody></table>`;
+      } catch (e) {
+        document.getElementById("matrixTimestamp").textContent = "Error: " + e;
+      }
+    }
+    document.getElementById("btnRefreshMatrix").onclick = loadMatrix;
+
     refreshStatus();
     runTtsCheck();
     loadClips();
+    loadMatrix();
   </script>
 </body>
 </html>

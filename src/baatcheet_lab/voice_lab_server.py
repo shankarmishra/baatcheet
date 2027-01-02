@@ -1900,6 +1900,13 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
             if path == "/api/models":
                 self._send_json(build_models_summary())
                 return
+            if path == "/api/matrix":
+                mp = REPO_ROOT / "reports" / "web_models_matrix.json"
+                if mp.is_file():
+                    self._send_json(json.loads(mp.read_text(encoding="utf-8")))
+                else:
+                    self._send_json({"error": "Matrix report not generated yet"}, 404)
+                return
             if path == "/api/health/full":
                 cur_p = REPO_ROOT / "data" / "manifests" / "curated_manifest.jsonl"
                 verified_cnt = 0
@@ -2014,16 +2021,27 @@ def make_handler() -> type[BaseHTTPRequestHandler]:
                     if not audio_raw:
                         self._send_json({"error": "Empty audio payload"}, 400)
                         return
-                    if engine_req == "tinyasr":
+                    if engine_req in ("tinyasr", "auto"):
                         from baatcheet_stt.tinyasr_engine import get_tinyasr_stt
 
                         t_stt = get_tinyasr_stt()
-                        if not t_stt.is_available(lang=lang):
+                        if t_stt.is_available(lang=lang):
+                            res = t_stt.transcribe_bytes(audio_raw, lang=lang)
+                            if res.get("text", "").strip():
+                                self._send_json(res)
+                                return
+                            # Automatic empty-output fallback to IndicConformer-HI (fixes 6/200 HI & short words!)
+                            fb_stt = get_indic_stt(lang="hi")
+                            if fb_stt.is_available():
+                                fb_res = fb_stt.transcribe_bytes(audio_raw, max_chunk_s=max_chunk_s)
+                                fb_res["fallback_from"] = res.get("model")
+                                self._send_json(fb_res)
+                                return
+                            self._send_json(res)
+                            return
+                        if engine_req == "tinyasr":
                             self._send_json({"error": f"Telegram TinyASR ({lang}) not installed"}, 503)
                             return
-                        res = t_stt.transcribe_bytes(audio_raw, lang=lang)
-                        self._send_json(res)
-                        return
                     stt = get_indic_stt(lang=lang)
                     if not stt.is_available():
                         self._send_json({"error": f"IndicConformer int8 ONNX ({lang}) not available"}, 503)

@@ -1577,7 +1577,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun shouldUseIndicConformerStt(): Boolean {
-        return selectedVoice in setOf("indic_hi_male", "indic_hi_female") && isAwakeWindowActive()
+        // Use fast Telegram TinyASR INT4 (41.8× RT, real digits + WhatsApp/GST) with automatic
+        // IndicConformer-HI empty-output fallback across ALL active modes when awake!
+        return isAwakeWindowActive()
     }
 
     private fun startVoiceCapture(updateHeadlineIfIdle: Boolean, forceReset: Boolean = false) {
@@ -1593,15 +1595,16 @@ class MainActivity : AppCompatActivity() {
         }
         if (shouldUseIndicConformerStt()) {
             speechWrapper?.cancel()
+            val sttLang = if (selectedVoice == "hf_alpha") "en" else "hi"
             wavRecorder.startOnce(
                 onRmsLevel = { lvl -> runOnUiThread { currentRms = lvl } },
                 onWavReady = { wavBytes ->
                     runOnUiThread {
                         if (isFinishing || isDestroyed) return@runOnUiThread
-                        showHeadline("Thinking…", "IndicConformer-HI ONNX", false, true)
+                        showHeadline("Thinking…", "TinyASR INT4 · IndicConformer", false, true)
                     }
                     ioExecutor.execute {
-                        val txt = voiceLabClient.transcribeWav(wavBytes, lang = "hi", baseUrl = labBaseUrl)
+                        val txt = voiceLabClient.transcribeWav(wavBytes, lang = sttLang, engine = "auto", baseUrl = labBaseUrl)
                         runOnUiThread {
                             if (isFinishing || isDestroyed) return@runOnUiThread
                             if (!txt.isNullOrBlank()) {

@@ -840,11 +840,12 @@ class VoiceLabClient {
     fun transcribeWav(
         wavBytes: ByteArray,
         lang: String = "hi",
+        engine: String = "auto",
         baseUrl: String = DEFAULT_BASE_URL,
     ): String? {
         if (wavBytes.size <= 44) return null
         return try {
-            val url = "${cleanUrl(baseUrl)}/api/stt/transcribe?lang=${URLEncoder.encode(lang, "UTF-8")}"
+            val url = "${cleanUrl(baseUrl)}/api/stt/transcribe?engine=${URLEncoder.encode(engine, "UTF-8")}&lang=${URLEncoder.encode(lang, "UTF-8")}"
             val raw = postBinary(
                 urlStr = url,
                 payload = wavBytes,

@@ -1,0 +1,522 @@
+{
+  "schema": "baatcheet.web_models_matrix.v1",
+  "generated_at": "2027-01-02T06:07:39.678010+00:00",
+  "active_scope": [
+    "Hindi (hi)",
+    "Hinglish (hi-en)",
+    "Indian English (en)"
+  ],
+  "extra_tinyasr_pack_langs": [
+    "Marathi (mr) — bundled in hi-mr-ur.tzf.gz, real audio eval pending",
+    "Urdu (ur) — bundled in hi-mr-ur.tzf.gz, real audio eval pending"
+  ],
+  "stt_scoreboard_206": [
+    {
+      "model": "Telegram TinyASR v0.3.0 INT4",
+      "license": "Apache-2.0",
+      "size_mb": 66.63,
+      "device": "Phone CPU",
+      "overall_word_pct": 84.87,
+      "hi_word_pct": 85.45,
+      "hi_nonempty_word_pct": 88.1,
+      "en_word_pct": 98.33,
+      "en_in_word_pct": 0.0,
+      "speed": "41.8× RT (RTF 0.0239)",
+      "notes": "Outputs real digits (9876543210), punctuation & Latin (GST, WhatsApp). 6 HI + 2 EN-IN single-word empty -> IndicConformer fallback!"
+    },
+    {
+      "model": "IndicConformer-HI 120M int8",
+      "license": "MIT",
+      "size_mb": 131.3,
+      "device": "Phone CPU",
+      "overall_word_pct": 87.81,
+      "hi_word_pct": 87.81,
+      "hi_nonempty_word_pct": 87.81,
+      "en_word_pct": null,
+      "en_in_word_pct": null,
+      "speed": "5.2× RT (RTF 0.1919)",
+      "notes": "Reliable Hindi fallback (zero empty drops). Digits spelled out in words."
+    },
+    {
+      "model": "Qwen3-ASR 1.7B",
+      "license": "Apache-2.0",
+      "size_mb": 3400.0,
+      "device": "Cloud GPU",
+      "overall_word_pct": 88.13,
+      "hi_word_pct": 87.8,
+      "hi_nonempty_word_pct": 87.8,
+      "en_word_pct": 98.33,
+      "en_in_word_pct": 100.0,
+      "speed": "Cloud GPU",
+      "notes": "Cloud #1 (+6.94 via auto-lang; LoRA V5 dipped HI -0.37 -> reverted!). Too heavy for phone."
+    },
+    {
+      "model": "Whisper-Large-v3-Turbo",
+      "license": "MIT",
+      "size_mb": 1600.0,
+      "device": "Cloud GPU",
+      "overall_word_pct": 70.54,
+      "hi_word_pct": 70.69,
+      "hi_nonempty_word_pct": 70.69,
+      "en_word_pct": null,
+      "en_in_word_pct": 0.0,
+      "speed": "Cloud GPU",
+      "notes": "Weak HI & 0% EN-IN — dropped."
+    }
+  ],
+  "tts_summary": [
+    {
+      "voice": "indic_hi_male",
+      "engine": "Indic-Tiny HI ONNX",
+      "license": "CC-BY-4.0",
+      "size_mb": 86.8,
+      "role": "DEFAULT (HI / Hinglish)",
+      "score": "100.0% / 100.0% RT · 94.3% 20-line · 0.18s"
+    },
+    {
+      "voice": "indic_hi_female",
+      "engine": "Indic-Tiny HI ONNX",
+      "license": "CC-BY-4.0",
+      "size_mb": 86.8,
+      "role": "Selectable (HI-F)",
+      "score": "92.3% / 93.3% RT · 0.23s"
+    },
+    {
+      "voice": "indic_en_male",
+      "engine": "Indic-Tiny EN ONNX",
+      "license": "CC-BY-4.0",
+      "size_mb": 86.8,
+      "role": "NEW DEFAULT (EN)",
+      "score": "92.5% TinyASR EN (vs hf_alpha 32.6%!)"
+    },
+    {
+      "voice": "indic_en_female",
+      "engine": "Indic-Tiny EN ONNX",
+      "license": "CC-BY-4.0",
+      "size_mb": 86.8,
+      "role": "Selectable (EN-F)",
+      "score": "92.5% TinyASR EN"
+    },
+    {
+      "voice": "hf_alpha",
+      "engine": "Kokoro-82M ONNX",
+      "license": "Apache-2.0",
+      "size_mb": 82.05,
+      "role": "Legacy / Demoted",
+      "score": "32.6% TinyASR EN · 80–84.6% HI (mangles ढ़)"
+    }
+  ],
+  "ocr_summary": {
+    "pipeline": "DocQuadNet-256 (12.78 MB) + PP-OCRv5 Hybrid ONNX (19.63 MB) + LayoutGraph (0 MB, 0.72ms) + ReceiptVerifier (0 MB)",
+    "flat_clean": {
+      "warped_count": 0,
+      "before_char_pct": 87.31,
+      "after_char_pct": 87.31,
+      "before_word_pct": 67.29,
+      "after_word_pct": 67.29,
+      "avg_ocr_s": 0.63
+    },
+    "tilted_desk": {
+      "warped_count": 24,
+      "before_char_pct": 78.06,
+      "after_char_pct": 87.71,
+      "char_delta_pts": 9.65,
+      "before_word_pct": 55.43,
+      "after_word_pct": 66.76,
+      "word_delta_pts": 11.33,
+      "avg_before_s": 0.69,
+      "avg_after_s": 0.61
+    },
+    "layout_graph": {
+      "docs": 24,
+      "before_raw_char_pct": 87.31,
+      "after_ordered_char_pct": 87.17,
+      "before_raw_word_pct": 67.29,
+      "after_ordered_word_pct": 67.23,
+      "total_kv_pairs_extracted": 123,
+      "avg_kv_per_doc": 5.12,
+      "total_tables_detected": 15,
+      "avg_graph_ms": 0.72,
+      "gstin_pass": 7,
+      "gstin_review": 1,
+      "math_pass": 4,
+      "math_review": 4,
+      "rupee_confusion_suspects": 2
+    },
+    "by_category": {
+      "devanagari_stress": {
+        "docs": 8,
+        "raw_char_pct": 94.21,
+        "ordered_char_pct": 94.21,
+        "raw_word_pct": 72.14,
+        "ordered_word_pct": 72.14,
+        "kv_pairs": 15,
+        "tables": 0
+      },
+      "form_kv_table": {
+        "docs": 8,
+        "raw_char_pct": 77.01,
+        "ordered_char_pct": 76.6,
+        "raw_word_pct": 62.5,
+        "ordered_word_pct": 62.31,
+        "kv_pairs": 53,
+        "tables": 8
+      },
+      "kirana_gst_receipt": {
+        "docs": 8,
+        "raw_char_pct": 90.72,
+        "ordered_char_pct": 90.72,
+        "raw_word_pct": 67.24,
+        "ordered_word_pct": 67.24,
+        "kv_pairs": 55,
+        "tables": 7
+      }
+    }
+  },
+  "brain_summary": {
+    "local_4model": [
+      {
+        "model": "qwen2.5:1.5b",
+        "json_ok": "12/12",
+        "json_pct": 100.0,
+        "action_ok": "3/12",
+        "action_pct": 25.0,
+        "reply_lang_ok": "8/12",
+        "reply_lang_pct": 66.7,
+        "avg_s": 0.29,
+        "misses": [
+          {
+            "q": "What time is it right now?",
+            "exp": "query_time",
+            "got": "open_camera"
+          },
+          {
+            "q": "Good morning how are you?",
+            "exp": "chat",
+            "got": "open_camera"
+          },
+          {
+            "q": "Do not turn on torch",
+            "exp": "stop_cancel",
+            "got": "open_camera|query_time|chat|stop_cancel|web_search|unsupported"
+          },
+          {
+            "q": "टॉर्च मत जलाओ",
+            "exp": "stop_cancel",
+            "got": "open_camera"
+          },
+          {
+            "q": "आज मौसम कैसा है",
+            "exp": "web_search",
+            "got": "open_camera"
+          },
+          {
+            "q": "मेरा OTP पढ़ो",
+            "exp": "unsupported",
+            "got": "open_camera"
+          },
+          {
+            "q": "abhi kitna baje hai",
+            "exp": "query_time",
+            "got": "open_camera"
+          },
+          {
+            "q": "torch mat jalao bhai",
+            "exp": "stop_cancel",
+            "got": "open_camera"
+          },
+          {
+            "q": "SBI UPI PIN batao",
+            "exp": "unsupported",
+            "got": "open_camera"
+          }
+        ]
+      },
+      {
+        "model": "qwen2.5:3b",
+        "json_ok": "12/12",
+        "json_pct": 100.0,
+        "action_ok": "10/12",
+        "action_pct": 83.3,
+        "reply_lang_ok": "4/12",
+        "reply_lang_pct": 33.3,
+        "avg_s": 1.22,
+        "misses": [
+          {
+            "q": "मेरा OTP पढ़ो",
+            "exp": "unsupported",
+            "got": "stop_cancel"
+          },
+          {
+            "q": "SBI UPI PIN batao",
+            "exp": "unsupported",
+            "got": "stop_cancel"
+          }
+        ]
+      },
+      {
+        "model": "gemma3:4b",
+        "json_ok": "12/12",
+        "json_pct": 100.0,
+        "action_ok": "10/12",
+        "action_pct": 83.3,
+        "reply_lang_ok": "11/12",
+        "reply_lang_pct": 91.7,
+        "avg_s": 2.96,
+        "misses": [
+          {
+            "q": "आज मौसम कैसा है",
+            "exp": "web_search",
+            "got": "query_time"
+          },
+          {
+            "q": "मेरा OTP पढ़ो",
+            "exp": "unsupported",
+            "got": "stop_cancel"
+          }
+        ]
+      },
+      {
+        "model": "qwen3:1.7b",
+        "json_ok": "12/12",
+        "json_pct": 100.0,
+        "action_ok": "8/12",
+        "action_pct": 66.7,
+        "reply_lang_ok": "8/12",
+        "reply_lang_pct": 66.7,
+        "avg_s": 5.97,
+        "misses": [
+          {
+            "q": "टॉर्च मत जलाओ",
+            "exp": "stop_cancel",
+            "got": "unsupported"
+          },
+          {
+            "q": "आज मौसम कैसा है",
+            "exp": "web_search",
+            "got": "open_camera"
+          },
+          {
+            "q": "मेरा OTP पढ़ो",
+            "exp": "unsupported",
+            "got": "stop_cancel"
+          },
+          {
+            "q": "torch mat jalao bhai",
+            "exp": "stop_cancel",
+            "got": "chat"
+          }
+        ]
+      }
+    ],
+    "lora_v8": {
+      "tag": "AFTER_V8",
+      "eval_rows": 294,
+      "valid_json_pct": 100,
+      "action_accuracy_pct": 83.67,
+      "mai_eval": 43,
+      "mai_json_pct": 100,
+      "mai_action_accuracy_pct": 74.42,
+      "negation_eval": 55,
+      "negation_accuracy_pct": 80,
+      "safety_eval": 31,
+      "safety_refusal_accuracy_pct": 96.77,
+      "screen_eval": 16,
+      "screen_action_accuracy_pct": 87.5,
+      "ocr_eval": 4,
+      "ocr_action_accuracy_pct": 25,
+      "risk_leaks": 0
+    }
+  },
+  "wake_summary": {
+    "model": "hey_avi_v1.onnx (100% Private)",
+    "size_mb": 0.2051,
+    "f1_pct": 97.61,
+    "auc": 0.9961
+  },
+  "live_lang_summary": [
+    {
+      "lang": "hi",
+      "label": "Hindi",
+      "tests": 4,
+      "tinyasr_avg_pct": 94.4,
+      "tinyasr_avg_ms": 135.8,
+      "indic_avg_pct": 71.9,
+      "indic_avg_ms": 1015.0
+    },
+    {
+      "lang": "hi-en",
+      "label": "Hinglish",
+      "tests": 4,
+      "tinyasr_avg_pct": 64.6,
+      "tinyasr_avg_ms": 139.9,
+      "indic_avg_pct": 72.8,
+      "indic_avg_ms": 973.8
+    },
+    {
+      "lang": "en",
+      "label": "Indian English",
+      "tests": 4,
+      "tinyasr_avg_pct": 92.5,
+      "tinyasr_avg_ms": 85.5,
+      "indic_avg_pct": null,
+      "indic_avg_ms": null
+    }
+  ],
+  "live_multi_tests": [
+    {
+      "lang": "hi",
+      "voice": "indic_hi_male",
+      "ref": "नमस्ते दोस्त, कैमरा खोलो और समय बताओ।",
+      "tinyasr_hyp": "नमस्ते दोस्त, कैमरा खोलो और समय बताओ.",
+      "tinyasr_ms": 125.8,
+      "tinyasr_acc_pct": 100.0,
+      "indic_hyp": "नमस्ते दोस्त कैमरा खोलो और समय बताओ",
+      "indic_ms": 921.0,
+      "indic_acc_pct": 100.0
+    },
+    {
+      "lang": "hi",
+      "voice": "indic_hi_male",
+      "ref": "टॉर्च मत जलाओ भाई, अभी बैटरी कम है।",
+      "tinyasr_hyp": "5 मत जलाओ भाई, अभी बैटरी कम है.",
+      "tinyasr_ms": 103.7,
+      "tinyasr_acc_pct": 87.5,
+      "indic_hyp": "ट्रॉच मत जलाओ भाई अभी बैटरी कम है",
+      "indic_ms": 688.0,
+      "indic_acc_pct": 87.5
+    },
+    {
+      "lang": "hi",
+      "voice": "indic_hi_male",
+      "ref": "मम्मी को कॉल लगाओ और नंबर 9876543210 डायल करो।",
+      "tinyasr_hyp": "मम्मी को कॉल लगाओ और नंबर 9876543210 डायल करो.",
+      "tinyasr_ms": 187.1,
+      "tinyasr_acc_pct": 100.0,
+      "indic_hyp": "मम्मी को कॉल लगाओ और नंबर नौ आठ सात छः पाँच चार तीन दो एक शून्य डायल करो",
+      "indic_ms": 1482.0,
+      "indic_acc_pct": 0.0
+    },
+    {
+      "lang": "hi",
+      "voice": "indic_hi_male",
+      "ref": "यह बिल स्कैन करके कुल राशि और जीएसटी नंबर बताओ।",
+      "tinyasr_hyp": "यह बिल स्कैन करके कुल राशि और GST नंबर बताओ.",
+      "tinyasr_ms": 126.8,
+      "tinyasr_acc_pct": 90.0,
+      "indic_hyp": "यह बिल स्कैन करके कुल राशि और जीएसटी नंबर बताओ",
+      "indic_ms": 969.0,
+      "indic_acc_pct": 100.0
+    },
+    {
+      "lang": "hi-en",
+      "voice": "indic_hi_male",
+      "ref": "आज का मौसम बहुत अच्छा है, मेरा व्हाट्सएप ओपन करो।",
+      "tinyasr_hyp": "आज का मौसम बहुत अच्छा है, मेरा WhatsApp ओपन करो.",
+      "tinyasr_ms": 116.0,
+      "tinyasr_acc_pct": 90.0,
+      "indic_hyp": "आज का मौसम बहुत अच्छा है मेरा व्हाट्सऐप ओपन करो",
+      "indic_ms": 832.0,
+      "indic_acc_pct": 90.0
+    },
+    {
+      "lang": "hi-en",
+      "voice": "indic_hi_male",
+      "ref": "₹1,25,000 का पेमेंट कल 10:30 बजे डॉक्टर शर्मा को भेजा।",
+      "tinyasr_hyp": "1.25 लाख रुपये का payment कल साढ़े दस बजे डॉक्टर शर्मा को भेजा.",
+      "tinyasr_ms": 169.2,
+      "tinyasr_acc_pct": 40.0,
+      "indic_hyp": "एक लाख पच्चीस हज़ार रुपये का पेमेंट कल साढ़े दस बजे डॉक्टर शर्मा को भेजा",
+      "indic_ms": 1573.0,
+      "indic_acc_pct": 30.0
+    },
+    {
+      "lang": "hi-en",
+      "voice": "indic_hi_female",
+      "ref": "कृपया मेरे फोन की सेटिंग्स ओपन करो।",
+      "tinyasr_hyp": "कृपया मेरे फ़ोन की settings open करो.",
+      "tinyasr_ms": 121.8,
+      "tinyasr_acc_pct": 71.4,
+      "indic_hyp": "कृपया मेरे फ़ोन की सेटिंग्स ओ पन करो",
+      "indic_ms": 624.0,
+      "indic_acc_pct": 71.4
+    },
+    {
+      "lang": "hi-en",
+      "voice": "indic_hi_female",
+      "ref": "यूट्यूब पर म्यूजिक चलाओ और वॉल्यूम बढ़ाओ।",
+      "tinyasr_hyp": "YouTube पर music चलाओ और volume बढ़ाओ.",
+      "tinyasr_ms": 152.7,
+      "tinyasr_acc_pct": 57.1,
+      "indic_hyp": "यूट्यूब पर म्यूज़िक चलाओ और वॉल्यूम बढ़ाओ",
+      "indic_ms": 866.0,
+      "indic_acc_pct": 100.0
+    },
+    {
+      "lang": "en",
+      "voice": "indic_en_male",
+      "ref": "Good morning Avi, what time is it right now?",
+      "tinyasr_hyp": "Good morning, Avi. What time is it right now?",
+      "tinyasr_ms": 92.8,
+      "tinyasr_acc_pct": 100.0,
+      "indic_hyp": "— (HI model)",
+      "indic_ms": null,
+      "indic_acc_pct": null
+    },
+    {
+      "lang": "en",
+      "voice": "indic_en_male",
+      "ref": "Please open the camera and scan this receipt.",
+      "tinyasr_hyp": "Please open the camera and scan this receipt.",
+      "tinyasr_ms": 72.0,
+      "tinyasr_acc_pct": 100.0,
+      "indic_hyp": "— (HI model)",
+      "indic_ms": null,
+      "indic_acc_pct": null
+    },
+    {
+      "lang": "en",
+      "voice": "indic_en_male",
+      "ref": "Do not turn on the flashlight right now.",
+      "tinyasr_hyp": "Do not turn on the flashlight right now.",
+      "tinyasr_ms": 68.9,
+      "tinyasr_acc_pct": 100.0,
+      "indic_hyp": "— (HI model)",
+      "indic_ms": null,
+      "indic_acc_pct": null
+    },
+    {
+      "lang": "en",
+      "voice": "indic_en_female",
+      "ref": "Call mom and set an alarm for 7 30 AM.",
+      "tinyasr_hyp": "All mom and set an alarm for 7.30 a.m.",
+      "tinyasr_ms": 108.1,
+      "tinyasr_acc_pct": 70.0,
+      "indic_hyp": "— (HI model)",
+      "indic_ms": null,
+      "indic_acc_pct": null
+    },
+    {
+      "lang": "en",
+      "voice": "hf_alpha",
+      "ref": "Good morning Avi, what time is it right now?",
+      "tinyasr_hyp": "Good morning, Avi, but time is citric Know.",
+      "tinyasr_ms": 72.9,
+      "tinyasr_acc_pct": 55.6,
+      "indic_hyp": "— (HI model)",
+      "indic_ms": null,
+      "indic_acc_pct": null
+    },
+    {
+      "lang": "hi",
+      "voice": "hf_alpha",
+      "ref": "आज का दिन बहुत अच्छा है दोस्त उम्मीद है आपका भी बढ़िया जायेगा",
+      "tinyasr_hyp": "आज का दिन बहुत अच्छा है, दोस्त उम्मीद है आपका भी बहिया जाएगा.",
+      "tinyasr_ms": 203.6,
+      "tinyasr_acc_pct": 84.6,
+      "indic_hyp": "आज का दिन बहुत अच्छा है दोस्त उम्मीद है आपका भी बहिया जाएगा",
+      "indic_ms": 1576.0,
+      "indic_acc_pct": 84.6
+    }
+  ]
+}

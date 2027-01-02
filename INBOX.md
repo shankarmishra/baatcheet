@@ -14,6 +14,9 @@
 ---
 
 ## Agent Replies
+- **`2027-01-02 11:39 IST`:** **Live Web Dashboard Upgraded (`http://127.0.0.1:8787/` — ALL Models + Multi-Language Matrix) + `TinyASR` Wired Into Phone APK (`GRADLE_EXIT=0`, `37s`)!**
+  - **Web Dashboard (`src/baatcheet_lab/static/index.html`, `/api/matrix`, `reports/web_models_matrix.json`):** Visually verified (`0` JS errors, `4` STT 206-clip rows, `14` live multi-language tests across **Hindi `94.4% @ 136ms`**, **Indian English `92.5% @ 86ms`**, **Hinglish**, **TTS**, **6-stage OCR**, **Brain v8 + 4-model Ollama**, **Wake `hey_avi_v1.onnx`**).
+  - **Phone APK (`Infinix X693`):** Switched `LocalWavRecorder` → **`/api/stt/transcribe?engine=auto`** (`TinyASR INT4` `41.8× RT` primary + automatic `IndicConformer-HI` empty-output fallback!) + `LayoutGraphBuilder.kt` (`tbl · KV`) + `indic_en_male` EN default (`92.5%` vs `hf_alpha` `32.6%`!). `47/47` pytest PASS, `GRADLE_EXIT=0`.
 - **`2027-01-02 11:36 IST`:** **Telegram `TinyASR v0.3.0` (`Apache-2.0`) Set Up + Benchmarked on ALL `206` Clips + Caught MASSIVE English TTS Bug (`32.6% → 92.5%`!!)**
   1. **Telegram `TinyASR` (`models/stt/tinyasr/`, `30.37 MB` HI + `30.71 MB` EN + `3.70 MB` `tinylid` + `1.85 MB` VAD = `66.63 MB`, `Apache-2.0`)** wired live on `/api/stt/transcribe?engine=tinyasr&lang=hi|en` (`src/baatcheet_stt/tinyasr_engine.py`).
   2. **206-Clip Exact Apples-to-Apples (`data/manifests/benchmark.jsonl`, `reports/tinyasr_benchmark_206.json`):**
